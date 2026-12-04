@@ -99,17 +99,22 @@
       bottom: 0;
       left: 50%;
       width: 2px;
-      background: #ffffff;
+      background: #38bdf8;
       z-index: 30;
       pointer-events: none;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    }
+
+    .story-ring {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+      padding: 2px;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
   </style>
 </head>
-<body class="transition-colors duration-300 flex flex-col relative min-h-screen">
+<body class="transition-colors duration-300 flex flex-col relative min-h-screen pb-20 md:pb-6">
 
   <!-- SPLASH SCREEN -->
   <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white transition-opacity duration-700 px-4">
@@ -127,7 +132,7 @@
     <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl">
       <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mx-auto mb-4 border border-blue-500/40 object-cover">
       <h2 class="text-2xl font-extrabold text-white mb-2">Welcome to Photobs</h2>
-      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to use your channel, following feed, messages, likes, photo studio, and video editor.</p>
+      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to use your channel, following feed, stories, messages, likes, photo studio, and video editor.</p>
       <button id="gate-google-btn" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center gap-3 shadow-lg transition">
         <i class="fa-brands fa-google text-lg"></i>
         <span>Sign in with Google</span>
@@ -231,8 +236,10 @@
     <!-- CHANNEL BAR & GOOGLE PROFILE -->
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/60 mt-2">
       <div id="active-channel-strip" class="flex items-center gap-2 text-xs text-slate-300">
-        <img id="channel-strip-avatar" src="image.png" class="w-6 h-6 rounded-full object-cover border border-slate-600">
-        <span id="channel-strip-name" class="font-bold text-white">Channel</span>
+        <button type="button" onclick="window.openMyChannelView()" class="flex items-center gap-2 text-left hover:text-blue-300">
+          <img id="channel-strip-avatar" src="image.png" class="w-6 h-6 rounded-full object-cover border border-slate-600">
+          <span id="channel-strip-name" class="font-bold text-white">Channel</span>
+        </button>
         <span id="channel-strip-link-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-blue-300"></span>
         <button id="open-profile-btn" class="ml-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300 border border-slate-700">
           <i class="fa-solid fa-user-pen mr-1"></i>Edit Channel & Profile Pic
@@ -253,7 +260,7 @@
       </div>
     </div>
 
-    <!-- FEED MODE & CATEGORIES BAR -->
+    <!-- DESKTOP FEED MODE & CATEGORIES BAR -->
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 py-2 mt-1 text-xs font-medium">
       <div class="flex items-center gap-2 overflow-x-auto">
         <button id="feed-explore-btn" onclick="window.setFeedMode('explore')" class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition">
@@ -261,6 +268,9 @@
         </button>
         <button id="feed-following-btn" onclick="window.setFeedMode('following')" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition">
           <i class="fa-solid fa-user-check mr-1"></i>following
+        </button>
+        <button id="feed-mychannel-btn" onclick="window.openMyChannelView()" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-500/30 font-semibold transition">
+          <i class="fa-solid fa-tv mr-1"></i>Channel
         </button>
         <span class="text-slate-600">|</span>
         <button class="category-btn px-3 py-1.5 rounded-full bg-blue-600 text-white transition" data-cat="all">All</button>
@@ -275,7 +285,24 @@
   </header>
 
   <!-- MAIN GALLERY AREA -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+  <main class="max-w-7xl mx-auto px-4 py-5 flex-1 w-full">
+
+    <!-- VIDEO STORIES STRIP -->
+    <section id="stories-strip" class="mb-5 bg-card border border-slate-800 rounded-2xl p-3">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-pink-400"><i class="fa-solid fa-clapperboard mr-1"></i>Channel Video Stories</span>
+        <span class="text-[11px] text-slate-400">Tap + to post a video story</span>
+      </div>
+      <div id="stories-list" class="flex items-center gap-3 overflow-x-auto pb-1">
+        <button type="button" id="add-story-trigger-btn" class="flex flex-col items-center gap-1 shrink-0 group">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition border-2 border-dashed border-blue-200">
+            <i class="fa-solid fa-plus"></i>
+          </div>
+          <span class="text-[11px] font-semibold text-blue-300">Add Story</span>
+        </button>
+      </div>
+    </section>
+
     <section id="creator-channel-panel" class="hidden mb-6 bg-card border border-blue-500/40 rounded-2xl p-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -306,14 +333,78 @@
     <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
   </main>
 
-  <!-- FLOATING BUTTONS -->
-  <div class="fixed bottom-6 right-6 z-20 flex flex-col items-center gap-2">
+  <!-- MOBILE DEDICATED BOTTOM BAR (FOLLOWING, CHANNEL, EXPLORE, +) -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex items-center justify-around">
+    <button type="button" onclick="window.setFeedMode('following')" class="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-amber-300 px-2 py-1">
+      <i class="fa-solid fa-user-check text-base"></i>
+      <span>Following</span>
+    </button>
+    <button type="button" onclick="window.openMyChannelView()" class="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-blue-300 px-2 py-1">
+      <i class="fa-solid fa-tv text-base"></i>
+      <span>Channel</span>
+    </button>
+    <button type="button" onclick="window.setFeedMode('explore')" class="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-indigo-300 px-2 py-1">
+      <i class="fa-solid fa-compass text-base"></i>
+      <span>Explore</span>
+    </button>
+    <button type="button" onclick="document.getElementById('open-upload-modal-btn').click()" class="w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center text-xl">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+  </nav>
+
+  <!-- DESKTOP FLOATING BUTTONS -->
+  <div class="hidden md:flex fixed bottom-6 right-6 z-20 flex-col items-center gap-2">
     <button id="open-tune-modal-btn" title="Change Background Tune" class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-400 border border-slate-700 shadow-lg flex items-center justify-center text-base transition-transform hover:scale-105">
       <i class="fa-solid fa-headphones"></i>
     </button>
     <button id="open-upload-modal-btn" title="Upload Photo" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
       <i class="fa-solid fa-plus"></i>
     </button>
+  </div>
+
+  <!-- ADD VIDEO STORY MODAL -->
+  <div id="story-upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-2"></i>Post Channel Video Story</h3>
+        <button id="close-story-upload-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Choose Short Video</label>
+          <input type="file" id="story-video-file" accept="video/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-2 text-slate-300">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Story Caption</label>
+          <input type="text" id="story-caption-input" placeholder="Write a quick story caption..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="publish-story-btn" class="px-5 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 font-semibold text-white">Post Story</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW VIDEO STORY MODAL -->
+  <div id="story-viewer-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md hidden px-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl text-white relative">
+      <div class="flex items-center justify-between p-3 bg-slate-950/90 border-b border-slate-800">
+        <div class="flex items-center gap-2 min-w-0">
+          <img id="story-viewer-avatar" src="image.png" class="w-8 h-8 rounded-full object-cover border border-pink-400">
+          <div class="min-w-0">
+            <p id="story-viewer-channel" class="text-xs font-bold text-white truncate"></p>
+            <p id="story-viewer-caption" class="text-[11px] text-slate-400 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="delete-story-btn" class="hidden text-rose-400 hover:text-rose-300 text-xs px-2 py-1" title="Delete Story"><i class="fa-solid fa-trash"></i></button>
+          <button type="button" id="close-story-viewer-btn" class="text-slate-300 hover:text-white text-lg px-1"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="bg-black flex items-center justify-center aspect-[9/16] max-h-[72vh]">
+        <video id="story-viewer-video" class="w-full h-full object-contain" controls playsinline autoplay></video>
+      </div>
+    </div>
   </div>
 
   <!-- CHANNEL & PROFILE PIC MODAL -->
@@ -466,43 +557,51 @@
     </div>
   </div>
 
-  <!-- VN-STYLE VIDEO EDITOR MODAL -->
+  <!-- VN-STYLE VIDEO EDITOR MODAL (REAL CANVAS RENDER + TRIM + SPLIT + SPEED + EXPORT) -->
   <div id="video-editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-[#12131a]/95 backdrop-blur-md hidden px-2 sm:px-4">
     <div class="bg-[#181a24] border border-slate-800 w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl text-white max-h-[95vh] flex flex-col">
-      <div class="flex items-center justify-between px-4 py-3 bg-[#1e202d] border-b border-slate-800">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#1e202d] border-b border-slate-800 gap-2 flex-wrap">
         <button id="close-video-editor-btn" class="text-slate-300 hover:text-white text-lg"><i class="fa-solid fa-chevron-left"></i></button>
-        <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-2 text-xs flex-wrap">
           <span class="text-slate-400">Ratio:</span>
-          <select id="ve-ratio-select" onchange="setVideoFrameRatio(this.value)" class="bg-[#2a2d3d] border border-slate-700 rounded-lg px-2.5 py-1 text-white font-semibold">
+          <select id="ve-ratio-select" onchange="setVideoFrameRatio(this.value)" class="bg-[#2a2d3d] border border-slate-700 rounded-lg px-2 py-1 text-white font-semibold">
             <option value="16:9">16:9</option>
-            <option value="1:1">1:1</option>
             <option value="9:16">9:16</option>
+            <option value="1:1">1:1</option>
             <option value="4:5">4:5</option>
           </select>
+          <span class="text-slate-400 ml-1">Speed:</span>
+          <select id="ve-speed-select" onchange="setVideoSpeed(this.value)" class="bg-[#2a2d3d] border border-slate-700 rounded-lg px-2 py-1 text-white font-semibold">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
         </div>
-        <button id="ve-export-btn" class="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-white shadow" title="Export Video">
-          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        <button id="ve-export-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 flex items-center gap-1.5 text-xs font-bold text-white shadow" title="Render & Export Video">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i> <span id="ve-export-label">Export</span>
         </button>
       </div>
 
-      <div class="bg-[#11131a] p-4 flex flex-col items-center justify-center min-h-[240px] sm:min-h-[280px] relative">
+      <div class="bg-[#11131a] p-4 flex flex-col items-center justify-center min-h-[240px] sm:min-h-[290px] relative">
         <div id="video-frame-box" class="relative bg-black border border-slate-800 rounded-md overflow-hidden flex items-center justify-center transition-all duration-200" style="width: 340px; height: 191px;">
-          <video id="ve-video-player" class="w-full h-full object-contain hidden" playsinline></video>
-          <p id="ve-empty-hint" class="text-xs text-slate-500 px-3 text-center">Tap "+ Video" below to load clip on timeline</p>
-          <span id="ve-sticker-layer" class="absolute top-2.5 right-2.5 text-2xl pointer-events-none select-none"></span>
-          <div id="ve-text-layer" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded bg-black/70 text-white font-bold text-xs pointer-events-none whitespace-nowrap"></div>
+          <canvas id="ve-render-canvas" class="w-full h-full object-contain"></canvas>
+          <video id="ve-video-player" class="hidden" playsinline crossorigin="anonymous"></video>
+          <p id="ve-empty-hint" class="absolute inset-0 flex items-center justify-center text-xs text-slate-400 px-3 text-center pointer-events-none">Tap "+ Video" below to load clip on VN timeline</p>
         </div>
-        <audio id="ve-music-player" class="hidden"></audio>
+        <audio id="ve-music-player" class="hidden" crossorigin="anonymous"></audio>
+        <p id="ve-trim-status" class="text-[11px] text-sky-300 mt-2 font-mono">Trim Range: Start 0.00s → End Full</p>
       </div>
 
       <div class="flex items-center justify-between px-4 py-2 bg-[#1e202d] border-y border-slate-800 text-xs">
-        <span id="ve-time-display" class="font-mono text-slate-300">00.00 / 00.00</span>
+        <span id="ve-time-display" class="font-mono text-slate-300">0.00s / 0.00s</span>
         <div class="flex items-center gap-4 text-base">
-          <button type="button" id="ve-rewind-btn" class="text-slate-300 hover:text-white" title="Start"><i class="fa-solid fa-backward-step"></i></button>
+          <button type="button" id="ve-rewind-btn" class="text-slate-300 hover:text-white" title="Trim Start"><i class="fa-solid fa-backward-step"></i></button>
           <button type="button" id="ve-play-toggle-btn" class="w-8 h-8 rounded-full bg-white text-slate-950 flex items-center justify-center hover:scale-105 transition" title="Play/Pause">
             <i id="ve-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
           </button>
-          <button type="button" id="ve-end-btn" class="text-slate-300 hover:text-white" title="End"><i class="fa-solid fa-forward-step"></i></button>
+          <button type="button" id="ve-end-btn" class="text-slate-300 hover:text-white" title="Trim End"><i class="fa-solid fa-forward-step"></i></button>
         </div>
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-volume-high text-slate-400"></i>
@@ -519,14 +618,14 @@
           </label>
           <div id="ve-audio-clip-bar" class="h-7 flex-1 rounded bg-purple-700/80 border border-purple-400/40 px-2.5 flex items-center justify-between text-[11px] truncate">
             <span id="ve-music-name" class="truncate">No music added</span>
-            <span class="text-[10px] text-purple-200">Audio</span>
+            <span class="text-[10px] text-purple-200">Audio Track</span>
           </div>
         </div>
         <div class="flex items-center gap-2 mb-2">
-          <button type="button" id="ve-focus-text-btn" class="w-8 h-7 rounded bg-[#262938] hover:bg-blue-600 flex items-center justify-center text-xs shrink-0" title="Add Text">
+          <button type="button" id="ve-focus-text-btn" onclick="document.getElementById('ve-text-input').focus()" class="w-8 h-7 rounded bg-[#262938] hover:bg-blue-600 flex items-center justify-center text-xs shrink-0" title="Add Text">
             <span class="font-bold">T+</span>
           </button>
-          <input type="text" id="ve-text-input" placeholder="Tap to add subtitle / text..." class="h-7 flex-1 rounded bg-[#242736] border border-slate-700 px-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+          <input type="text" id="ve-text-input" placeholder="Tap to add subtitle / text on video..." class="h-7 flex-1 rounded bg-[#242736] border border-slate-700 px-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
         </div>
         <div class="flex items-center gap-2 mb-2">
           <div class="w-8 h-7 rounded bg-[#262938] flex items-center justify-center text-xs shrink-0" title="Sticker">
@@ -550,33 +649,26 @@
           </label>
           <div id="ve-video-clip-box" class="h-12 flex-1 rounded-md border-2 border-amber-400 bg-slate-900 relative overflow-hidden flex items-center px-3">
             <span id="ve-video-clip-label" class="text-[11px] font-semibold text-amber-200 truncate">Main Video Track</span>
-            <input type="range" id="ve-timeline-slider" min="0" max="100" value="0" step="0.05" class="w-full opacity-0 cursor-pointer absolute inset-0 z-20">
+            <input type="range" id="ve-timeline-slider" min="0" max="100" value="0" step="0.02" class="w-full opacity-0 cursor-pointer absolute inset-0 z-20">
           </div>
-        </div>
-        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1.5 px-10">
-          <span>00:00</span>
-          <span>00:01</span>
-          <span>00:02</span>
-          <span>00:03</span>
-          <span>00:04+</span>
         </div>
       </div>
 
       <div class="grid grid-cols-5 gap-1 px-2 py-2.5 bg-[#1e202d] border-t border-slate-800 text-[11px] text-slate-300">
-        <button type="button" id="ve-trim-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
-          <i class="fa-solid fa-crop text-sm"></i><span>Trim</span>
+        <button type="button" id="ve-trim-start-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-arrow-right-to-bracket text-sm text-sky-400"></i><span>Set In</span>
+        </button>
+        <button type="button" id="ve-trim-end-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-arrow-right-from-bracket text-sm text-amber-400"></i><span>Set Out</span>
         </button>
         <button type="button" id="ve-split-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
-          <i class="fa-solid fa-scissors text-sm"></i><span>Split</span>
+          <i class="fa-solid fa-scissors text-sm text-rose-400"></i><span>Split</span>
         </button>
         <button type="button" id="ve-filter-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
-          <i class="fa-solid fa-wand-sparkles text-sm"></i><span>FX</span>
+          <i class="fa-solid fa-wand-sparkles text-sm text-purple-400"></i><span>FX Filter</span>
         </button>
-        <button type="button" id="ve-sticker-dock-btn" onclick="setVideoSticker('🔥')" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
-          <i class="fa-solid fa-face-grin-stars text-sm"></i><span>Sticker</span>
-        </button>
-        <button type="button" id="ve-text-dock-btn" onclick="document.getElementById('ve-text-input').focus()" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
-          <i class="fa-solid fa-font text-sm"></i><span>Text</span>
+        <button type="button" id="ve-reset-trim-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-rotate-left text-sm text-emerald-400"></i><span>Reset</span>
         </button>
       </div>
     </div>
@@ -676,6 +768,8 @@
     };
     let allUsersMap = {};
     let allPhotos = [];
+    let allStories = [];
+    let activeViewingStory = null;
     let selectedChatUser = null;
     let activeChatId = null;
     let unsubscribeMessages = null;
@@ -700,10 +794,24 @@
       return guestId;
     }
 
-    function isSelfCreator(creatorKey) {
-      if (!creatorKey) return false;
-      if (currentUser?.uid && creatorKey === currentUser.uid) return true;
-      return creatorKey === getActorKey();
+    function isSelfCreator(itemOrKey) {
+      const uid = currentUser?.uid || "";
+      const email = (currentUser?.email || "").toLowerCase().trim();
+      const actor = getActorKey();
+
+      if (typeof itemOrKey === "object" && itemOrKey !== null) {
+        if (uid && itemOrKey.uploaderUid && itemOrKey.uploaderUid === uid) return true;
+        if (email && itemOrKey.uploaderEmail && itemOrKey.uploaderEmail.toLowerCase().trim() === email) return true;
+        const key = itemOrKey.uploaderUid || itemOrKey.channelName || "";
+        return Boolean(key && key === actor);
+      }
+
+      if (!itemOrKey) return false;
+      if (uid && itemOrKey === uid) return true;
+      if (itemOrKey === actor) return true;
+      const targetCh = allUsersMap[itemOrKey];
+      if (targetCh && email && (targetCh.email || "").toLowerCase().trim() === email) return true;
+      return false;
     }
 
     function checkInstalledAppState() {
@@ -894,6 +1002,7 @@
         }
       }
       renderFilteredPhotos();
+      renderStoriesStrip();
     });
 
     onSnapshot(collection(db, "channels"), (snap) => {
@@ -912,6 +1021,129 @@
       }
       if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
       renderFilteredPhotos();
+    });
+
+    // VIDEO STORIES
+    document.getElementById('add-story-trigger-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Please sign in with Google first!");
+      document.getElementById('story-upload-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-story-upload-btn').addEventListener('click', () => {
+      document.getElementById('story-upload-modal').classList.add('hidden');
+    });
+
+    document.getElementById('publish-story-btn').addEventListener('click', async () => {
+      if (!currentUser) return alert("Sign in required!");
+      const file = document.getElementById('story-video-file').files[0];
+      const caption = document.getElementById('story-caption-input').value.trim();
+      if (!file) return alert("Please select a video file!");
+      if (file.size > 12 * 1024 * 1024) {
+        return alert("Please pick a short story video under 12 MB.");
+      }
+
+      const btn = document.getElementById('publish-story-btn');
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      try {
+        const reader = new FileReader();
+        const dataUrl = await new Promise((resolve, reject) => {
+          reader.onerror = reject;
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+
+        await addDoc(collection(db, "stories"), {
+          uploaderUid: currentUser.uid,
+          uploaderEmail: (currentUser.email || "").toLowerCase(),
+          channelName: currentChannel.channelName || currentUser.displayName || "Channel",
+          avatar: currentChannel.avatar || currentUser.photoURL || "image.png",
+          videoUrl: dataUrl,
+          caption: caption || "Channel Story",
+          createdAt: Date.now()
+        });
+
+        document.getElementById('story-video-file').value = "";
+        document.getElementById('story-caption-input').value = "";
+        document.getElementById('story-upload-modal').classList.add('hidden');
+        alert("Video story posted to your channel!");
+      } catch (err) {
+        alert("Story upload failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Post Story";
+      }
+    });
+
+    function listenStoriesRealtime() {
+      onSnapshot(collection(db, "stories"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allStories = list;
+        renderStoriesStrip();
+      });
+    }
+
+    function renderStoriesStrip() {
+      const container = document.getElementById('stories-list');
+      const addBtnHtml = `
+        <button type="button" onclick="document.getElementById('add-story-trigger-btn').click()" class="flex flex-col items-center gap-1 shrink-0 group">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition border-2 border-dashed border-blue-200">
+            <i class="fa-solid fa-plus"></i>
+          </div>
+          <span class="text-[11px] font-semibold text-blue-300">Add Story</span>
+        </button>
+      `;
+
+      const storyItemsHtml = allStories.map(st => {
+        const ch = allUsersMap[st.uploaderUid] || {};
+        const name = ch.channelName || st.channelName || "Channel";
+        const av = ch.avatar || st.avatar || "image.png";
+        return `
+          <button type="button" onclick="window.openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0 group max-w-[74px]">
+            <div class="w-14 h-14 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
+              <img src="${av}" class="w-full h-full rounded-full object-cover border-2 border-slate-950">
+            </div>
+            <span class="text-[11px] text-slate-200 truncate w-full text-center">${name}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = addBtnHtml + storyItemsHtml;
+    }
+
+    window.openStoryViewer = (storyId) => {
+      const st = allStories.find(s => s.id === storyId);
+      if (!st) return;
+      activeViewingStory = st;
+      const ch = allUsersMap[st.uploaderUid] || {};
+      document.getElementById('story-viewer-avatar').src = ch.avatar || st.avatar || "image.png";
+      document.getElementById('story-viewer-channel').textContent = ch.channelName || st.channelName || "Channel";
+      document.getElementById('story-viewer-caption').textContent = st.caption || "";
+      const vid = document.getElementById('story-viewer-video');
+      vid.src = st.videoUrl;
+      vid.play().catch(() => {});
+
+      const canDel = currentUser && (isHeadAdmin() || st.uploaderUid === currentUser.uid);
+      document.getElementById('delete-story-btn').classList.toggle('hidden', !canDel);
+      document.getElementById('story-viewer-modal').classList.remove('hidden');
+    };
+
+    document.getElementById('close-story-viewer-btn').addEventListener('click', () => {
+      const vid = document.getElementById('story-viewer-video');
+      vid.pause();
+      vid.src = "";
+      activeViewingStory = null;
+      document.getElementById('story-viewer-modal').classList.add('hidden');
+    });
+
+    document.getElementById('delete-story-btn').addEventListener('click', async () => {
+      if (!activeViewingStory) return;
+      if (!confirm("Delete this video story?")) return;
+      await deleteDoc(doc(db, "stories", activeViewingStory.id));
+      document.getElementById('close-story-viewer-btn').click();
     });
 
     // PROFILE & CHANNEL MODAL
@@ -1074,6 +1306,16 @@
         document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition";
       }
       renderFilteredPhotos();
+    };
+
+    window.openMyChannelView = () => {
+      if (!currentUser) return alert("Please sign in first!");
+      window.openCreatorChannelPanel(
+        currentUser.uid,
+        currentChannel.channelName || currentUser.displayName || "My Channel",
+        currentChannel.avatar || currentUser.photoURL || "image.png",
+        currentChannel.bio || "My Photobs Channel"
+      );
     };
 
     // OPEN CREATOR CHANNEL VIEW WHEN TAPPING NAME OR AVATAR
@@ -1406,7 +1648,7 @@
         const hasLiked = currentUser ? likedBy.includes(currentUser.uid) : false;
         const followers = ownerData.followers || [];
         const isFollowing = followers.includes(actor);
-        const selfCard = isSelfCreator(creatorKey);
+        const selfCard = isSelfCreator(photo) || isSelfCreator(creatorKey);
         const isJustUploaded = photo.id === newlyUploadedId;
 
         const safeName = encodeURIComponent(channelName);
@@ -1831,27 +2073,106 @@
       link.click();
     });
 
-    // VN-STYLE VIDEO EDITOR CONTROLS
+    // VN-STYLE VIDEO EDITOR WITH REAL CANVAS RENDER + TRIM + SPLIT + SPEED + EXPORT
     const veVideo = document.getElementById('ve-video-player');
+    const veCanvas = document.getElementById('ve-render-canvas');
+    const veCtx = veCanvas.getContext('2d');
     const veMusic = document.getElementById('ve-music-player');
     const veSlider = document.getElementById('ve-timeline-slider');
     const veTimeDisplay = document.getElementById('ve-time-display');
     const vePlayIcon = document.getElementById('ve-play-icon');
+
     let veFilterIndex = 0;
+    let veSticker = "";
+    let veSubtitleText = "";
+    let veSpeed = 1;
+    let veTrimStart = 0;
+    let veTrimEnd = null;
+    let veSplitPoints = [];
+    let veAnimFrameId = null;
+
     const veFilters = [
-      "none",
-      "contrast(1.2) saturate(1.35)",
-      "brightness(1.08) contrast(1.15)",
-      "grayscale(1)"
+      { name: "Normal", css: "none" },
+      { name: "Vivid", css: "contrast(1.22) saturate(1.4)" },
+      { name: "Cinema", css: "contrast(1.18) brightness(0.95) saturate(0.85)" },
+      { name: "B&W", css: "grayscale(1) contrast(1.15)" }
     ];
+
+    function setCanvasResolutionForRatio(ratio) {
+      if (ratio === '9:16') { veCanvas.width = 540; veCanvas.height = 960; }
+      else if (ratio === '1:1') { veCanvas.width = 720; veCanvas.height = 720; }
+      else if (ratio === '4:5') { veCanvas.width = 640; veCanvas.height = 800; }
+      else { veCanvas.width = 960; veCanvas.height = 540; }
+      drawVideoEditorFrame();
+    }
+    setCanvasResolutionForRatio('16:9');
+
+    function drawVideoEditorFrame() {
+      veCtx.fillStyle = "#090b10";
+      veCtx.fillRect(0, 0, veCanvas.width, veCanvas.height);
+
+      if (veVideo.src && veVideo.readyState >= 2) {
+        veCtx.save();
+        veCtx.filter = veFilters[veFilterIndex].css;
+        const vw = veVideo.videoWidth || veCanvas.width;
+        const vh = veVideo.videoHeight || veCanvas.height;
+        const scale = Math.min(veCanvas.width / vw, veCanvas.height / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        const dx = (veCanvas.width - dw) / 2;
+        const dy = (veCanvas.height - dh) / 2;
+        veCtx.drawImage(veVideo, dx, dy, dw, dh);
+        veCtx.restore();
+      }
+
+      if (veSticker) {
+        veCtx.save();
+        veCtx.font = `${Math.round(veCanvas.height * 0.11)}px sans-serif`;
+        veCtx.textAlign = "right";
+        veCtx.textBaseline = "top";
+        veCtx.fillText(veSticker, veCanvas.width - 24, 20);
+        veCtx.restore();
+      }
+
+      if (veSubtitleText.trim()) {
+        veCtx.save();
+        const fontSize = Math.max(22, Math.round(veCanvas.height * 0.048));
+        veCtx.font = `bold ${fontSize}px sans-serif`;
+        veCtx.textAlign = "center";
+        veCtx.textBaseline = "bottom";
+        const yPos = veCanvas.height - 28;
+        veCtx.strokeStyle = "rgba(0,0,0,0.85)";
+        veCtx.lineWidth = Math.max(4, Math.round(fontSize * 0.18));
+        veCtx.strokeText(veSubtitleText.trim(), veCanvas.width / 2, yPos);
+        veCtx.fillStyle = "#ffffff";
+        veCtx.fillText(veSubtitleText.trim(), veCanvas.width / 2, yPos);
+        veCtx.restore();
+      }
+    }
+
+    function startRenderLoop() {
+      if (veAnimFrameId) cancelAnimationFrame(veAnimFrameId);
+      const step = () => {
+        drawVideoEditorFrame();
+        if (veTrimEnd !== null && veVideo.currentTime >= veTrimEnd && !veVideo.paused) {
+          veVideo.pause();
+          veMusic.pause();
+          vePlayIcon.className = "fa-solid fa-play text-xs ml-0.5";
+        }
+        veAnimFrameId = requestAnimationFrame(step);
+      };
+      step();
+    }
 
     document.getElementById('open-video-editor-btn').addEventListener('click', () => {
       document.getElementById('video-editor-modal').classList.remove('hidden');
+      startRenderLoop();
     });
 
     document.getElementById('close-video-editor-btn').addEventListener('click', () => {
       veVideo.pause();
       veMusic.pause();
+      if (veAnimFrameId) cancelAnimationFrame(veAnimFrameId);
       vePlayIcon.className = "fa-solid fa-play text-xs ml-0.5";
       document.getElementById('video-editor-modal').classList.add('hidden');
     });
@@ -1862,28 +2183,49 @@
       else if (ratio === '16:9') { box.style.width = '340px'; box.style.height = '191px'; }
       else if (ratio === '1:1') { box.style.width = '240px'; box.style.height = '240px'; }
       else if (ratio === '4:5') { box.style.width = '210px'; box.style.height = '262px'; }
+      setCanvasResolutionForRatio(ratio);
+    };
+
+    window.setVideoSpeed = (val) => {
+      veSpeed = Number(val) || 1;
+      veVideo.playbackRate = veSpeed;
     };
 
     window.setVideoSticker = (sticker) => {
-      document.getElementById('ve-sticker-layer').textContent = sticker;
+      veSticker = sticker;
+      drawVideoEditorFrame();
     };
 
     document.getElementById('ve-text-input').addEventListener('input', (e) => {
-      document.getElementById('ve-text-layer').textContent = e.target.value;
+      veSubtitleText = e.target.value;
+      drawVideoEditorFrame();
     });
+
+    function updateTrimStatusLabel() {
+      const endLabel = veTrimEnd !== null ? `${veTrimEnd.toFixed(2)}s` : "Full";
+      const splitLabel = veSplitPoints.length ? ` • Splits: ${veSplitPoints.map(x => x.toFixed(1) + 's').join(', ')}` : "";
+      document.getElementById('ve-trim-status').textContent = `Trim Range: Start ${veTrimStart.toFixed(2)}s → End ${endLabel}${splitLabel}`;
+    }
 
     document.getElementById('ve-video-input').addEventListener('change', (e) => {
       const f = e.target.files[0];
       if (!f) return;
       veVideo.src = URL.createObjectURL(f);
-      veVideo.classList.remove('hidden');
+      veVideo.playbackRate = veSpeed;
+      veTrimStart = 0;
+      veTrimEnd = null;
+      veSplitPoints = [];
       document.getElementById('ve-empty-hint').classList.add('hidden');
       document.getElementById('ve-video-clip-label').textContent = f.name;
       veVideo.onloadedmetadata = () => {
         veSlider.max = veVideo.duration || 100;
         veSlider.value = 0;
+        veTrimEnd = veVideo.duration || null;
         updateVideoTimeLabel();
+        updateTrimStatusLabel();
+        drawVideoEditorFrame();
       };
+      veVideo.onseeked = drawVideoEditorFrame;
     });
 
     document.getElementById('ve-music-input').addEventListener('change', (e) => {
@@ -1927,6 +2269,10 @@
     document.getElementById('ve-play-toggle-btn').addEventListener('click', () => {
       if (!veVideo.src) return;
       if (veVideo.paused) {
+        if (veTrimEnd !== null && veVideo.currentTime >= veTrimEnd) {
+          veVideo.currentTime = veTrimStart;
+        }
+        veVideo.playbackRate = veSpeed;
         veVideo.play().catch(() => {});
         if (veMusic.src) {
           veMusic.currentTime = veVideo.currentTime || 0;
@@ -1941,42 +2287,137 @@
     });
 
     document.getElementById('ve-rewind-btn').addEventListener('click', () => {
-      veVideo.currentTime = 0;
-      if (veMusic.src) veMusic.currentTime = 0;
+      veVideo.currentTime = veTrimStart || 0;
+      if (veMusic.src) veMusic.currentTime = veVideo.currentTime;
       updateVideoTimeLabel();
     });
 
     document.getElementById('ve-end-btn').addEventListener('click', () => {
-      if (veVideo.duration) {
-        veVideo.currentTime = veVideo.duration;
-        updateVideoTimeLabel();
-      }
+      const targetEnd = veTrimEnd !== null ? veTrimEnd : (veVideo.duration || 0);
+      veVideo.currentTime = targetEnd;
+      updateVideoTimeLabel();
     });
 
-    document.getElementById('ve-trim-btn').addEventListener('click', () => {
+    document.getElementById('ve-trim-start-btn').addEventListener('click', () => {
       if (!veVideo.src) return alert("Select a video first.");
-      alert(`Trim marker set at ${veVideo.currentTime.toFixed(2)}s`);
+      veTrimStart = Number(veVideo.currentTime || 0);
+      if (veTrimEnd !== null && veTrimStart >= veTrimEnd) {
+        veTrimEnd = Math.min(veVideo.duration || veTrimStart + 5, veTrimStart + 2);
+      }
+      updateTrimStatusLabel();
+    });
+
+    document.getElementById('ve-trim-end-btn').addEventListener('click', () => {
+      if (!veVideo.src) return alert("Select a video first.");
+      const cur = Number(veVideo.currentTime || 0);
+      veTrimEnd = Math.max(veTrimStart + 0.5, cur);
+      updateTrimStatusLabel();
     });
 
     document.getElementById('ve-split-btn').addEventListener('click', () => {
       if (!veVideo.src) return alert("Select a video first.");
-      const clipBox = document.getElementById('ve-video-clip-box');
-      clipBox.classList.toggle('border-dashed');
-      alert(`Clip split marked at ${veVideo.currentTime.toFixed(2)}s`);
+      const pt = Number(veVideo.currentTime || 0);
+      if (!veSplitPoints.includes(pt)) veSplitPoints.push(pt);
+      document.getElementById('ve-video-clip-box').classList.add('border-dashed');
+      updateTrimStatusLabel();
     });
 
     document.getElementById('ve-filter-btn').addEventListener('click', () => {
       veFilterIndex = (veFilterIndex + 1) % veFilters.length;
-      veVideo.style.filter = veFilters[veFilterIndex];
+      drawVideoEditorFrame();
     });
 
-    document.getElementById('ve-export-btn').addEventListener('click', () => {
+    document.getElementById('ve-reset-trim-btn').addEventListener('click', () => {
+      veTrimStart = 0;
+      veTrimEnd = veVideo.duration || null;
+      veSplitPoints = [];
+      veFilterIndex = 0;
+      veSpeed = 1;
+      document.getElementById('ve-speed-select').value = "1";
+      veVideo.playbackRate = 1;
+      document.getElementById('ve-video-clip-box').classList.remove('border-dashed');
+      updateTrimStatusLabel();
+      drawVideoEditorFrame();
+    });
+
+    document.getElementById('ve-export-btn').addEventListener('click', async () => {
       if (!veVideo.src) return alert("Please select a video first!");
-      const link = document.createElement('a');
-      link.href = veVideo.src;
-      link.download = "photobs-vn-edit.mp4";
-      link.click();
-      alert("Exported video with your selected ratio, audio, text, and sticker.");
+      if (typeof MediaRecorder === "undefined") {
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = veVideo.src;
+        fallbackLink.download = "photobs-video.mp4";
+        fallbackLink.click();
+        return;
+      }
+
+      const exportBtn = document.getElementById('ve-export-btn');
+      const exportLabel = document.getElementById('ve-export-label');
+      exportBtn.disabled = true;
+      exportLabel.textContent = "Rendering...";
+
+      try {
+        const stream = veCanvas.captureStream(30);
+        const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+          ? "video/webm;codecs=vp9"
+          : (MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "");
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        const chunks = [];
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const donePromise = new Promise((resolve) => {
+          recorder.onstop = resolve;
+        });
+
+        veVideo.pause();
+        veVideo.currentTime = veTrimStart || 0;
+        veVideo.playbackRate = veSpeed;
+
+        await new Promise((res) => {
+          const onSeek = () => { veVideo.removeEventListener('seeked', onSeek); res(); };
+          veVideo.addEventListener('seeked', onSeek);
+        });
+
+        recorder.start();
+        await veVideo.play();
+        if (veMusic.src) {
+          veMusic.currentTime = veVideo.currentTime || 0;
+          veMusic.play().catch(() => {});
+        }
+
+        const endLimit = veTrimEnd !== null ? veTrimEnd : (veVideo.duration || 5);
+        await new Promise((resolve) => {
+          const checkDone = () => {
+            if (veVideo.ended || veVideo.paused || veVideo.currentTime >= endLimit) {
+              veVideo.pause();
+              veMusic.pause();
+              resolve();
+            } else {
+              requestAnimationFrame(checkDone);
+            }
+          };
+          requestAnimationFrame(checkDone);
+        });
+
+        recorder.stop();
+        await donePromise;
+
+        const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "photobs-vn-render.webm";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch (err) {
+        alert("Export note: " + (err.message || "Could not record canvas."));
+      } finally {
+        exportBtn.disabled = false;
+        exportLabel.textContent = "Export";
+        vePlayIcon.className = "fa-solid fa-play text-xs ml-0.5";
+      }
     });
 
     // CATEGORY & SEARCH
@@ -2002,6 +2443,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       runTypewriterSplash();
       listenPhotosRealtime();
+      listenStoriesRealtime();
     });
   </script>
 </body>
