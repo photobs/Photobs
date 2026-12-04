@@ -88,12 +88,15 @@
 <body class="transition-colors duration-300 flex flex-col relative min-h-screen">
 
   <!-- ANIMATION.MP4 SPLASH SCREEN -->
-  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-700 px-4">
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500 px-4">
     <div class="text-center max-w-xl w-full">
-      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
+      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline preload="auto" class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
       <p id="author-text" class="text-sm md:text-base text-slate-300 opacity-60 font-medium mt-3 created-by-fade">
         Created by Souptik Panda
       </p>
+      <button type="button" id="skip-splash-btn" class="mt-4 px-4 py-1.5 text-xs rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+        Skip
+      </button>
     </div>
   </div>
 
@@ -579,11 +582,14 @@
     function initAnimationSplash() {
       const splash = document.getElementById('splash-screen');
       const vid = document.getElementById('intro-animation-video');
+      const skipBtn = document.getElementById('skip-splash-btn');
       let finished = false;
+      let fallbackTimer = null;
 
       const closeSplash = () => {
         if (finished) return;
         finished = true;
+        if (fallbackTimer) clearTimeout(fallbackTimer);
         splash.style.opacity = "0";
         setTimeout(() => {
           splash.style.display = "none";
@@ -592,12 +598,20 @@
           } else if (!localStorage.getItem('photobs_selected_tune')) {
             document.getElementById('tune-modal').classList.remove('hidden');
           }
-        }, 500);
+        }, 400);
       };
 
+      if (skipBtn) skipBtn.addEventListener('click', closeSplash);
       vid.addEventListener('ended', closeSplash);
-      vid.addEventListener('error', () => setTimeout(closeSplash, 1200));
-      setTimeout(closeSplash, 5000);
+      vid.addEventListener('error', () => setTimeout(closeSplash, 800));
+
+      fallbackTimer = setTimeout(() => {
+        if (vid.readyState < 2 || vid.paused) {
+          closeSplash();
+        }
+      }, 2500);
+
+      setTimeout(closeSplash, 7000);
     }
 
     const handleGoogleLogin = async () => {
@@ -1408,12 +1422,15 @@
 <body class="transition-colors duration-300 flex flex-col relative min-h-screen">
 
   <!-- ANIMATION.MP4 SPLASH SCREEN -->
-  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-700 px-4">
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500 px-4">
     <div class="text-center max-w-xl w-full">
-      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
+      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline preload="auto" class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
       <p id="author-text" class="text-sm md:text-base text-slate-300 opacity-60 font-medium mt-3 created-by-fade">
         Created by Souptik Panda
       </p>
+      <button type="button" id="skip-splash-btn" class="mt-4 px-4 py-1.5 text-xs rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+        Skip
+      </button>
     </div>
   </div>
 
@@ -1899,11 +1916,14 @@
     function initAnimationSplash() {
       const splash = document.getElementById('splash-screen');
       const vid = document.getElementById('intro-animation-video');
+      const skipBtn = document.getElementById('skip-splash-btn');
       let finished = false;
+      let fallbackTimer = null;
 
       const closeSplash = () => {
         if (finished) return;
         finished = true;
+        if (fallbackTimer) clearTimeout(fallbackTimer);
         splash.style.opacity = "0";
         setTimeout(() => {
           splash.style.display = "none";
@@ -1912,12 +1932,20 @@
           } else if (!localStorage.getItem('photobs_selected_tune')) {
             document.getElementById('tune-modal').classList.remove('hidden');
           }
-        }, 500);
+        }, 400);
       };
 
+      if (skipBtn) skipBtn.addEventListener('click', closeSplash);
       vid.addEventListener('ended', closeSplash);
-      vid.addEventListener('error', () => setTimeout(closeSplash, 1200));
-      setTimeout(closeSplash, 5000);
+      vid.addEventListener('error', () => setTimeout(closeSplash, 800));
+
+      fallbackTimer = setTimeout(() => {
+        if (vid.readyState < 2 || vid.paused) {
+          closeSplash();
+        }
+      }, 2500);
+
+      setTimeout(closeSplash, 7000);
     }
 
     const handleGoogleLogin = async () => {
@@ -2728,12 +2756,15 @@
 <body class="transition-colors duration-300 flex flex-col relative min-h-screen">
 
   <!-- ANIMATION.MP4 SPLASH SCREEN -->
-  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-700 px-4">
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500 px-4">
     <div class="text-center max-w-xl w-full">
-      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
+      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline preload="auto" class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
       <p id="author-text" class="text-sm md:text-base text-slate-300 opacity-60 font-medium mt-3 created-by-fade">
         Created by Souptik Panda
       </p>
+      <button type="button" id="skip-splash-btn" class="mt-4 px-4 py-1.5 text-xs rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+        Skip
+      </button>
     </div>
   </div>
 
@@ -3219,11 +3250,14 @@
     function initAnimationSplash() {
       const splash = document.getElementById('splash-screen');
       const vid = document.getElementById('intro-animation-video');
+      const skipBtn = document.getElementById('skip-splash-btn');
       let finished = false;
+      let fallbackTimer = null;
 
       const closeSplash = () => {
         if (finished) return;
         finished = true;
+        if (fallbackTimer) clearTimeout(fallbackTimer);
         splash.style.opacity = "0";
         setTimeout(() => {
           splash.style.display = "none";
@@ -3232,12 +3266,1354 @@
           } else if (!localStorage.getItem('photobs_selected_tune')) {
             document.getElementById('tune-modal').classList.remove('hidden');
           }
-        }, 500);
+        }, 400);
       };
 
+      if (skipBtn) skipBtn.addEventListener('click', closeSplash);
       vid.addEventListener('ended', closeSplash);
-      vid.addEventListener('error', () => setTimeout(closeSplash, 1200));
-      setTimeout(closeSplash, 5000);
+      vid.addEventListener('error', () => setTimeout(closeSplash, 800));
+
+      fallbackTimer = setTimeout(() => {
+        if (vid.readyState < 2 || vid.paused) {
+          closeSplash();
+        }
+      }, 2500);
+
+      setTimeout(closeSplash, 7000);
+    }
+
+    const handleGoogleLogin = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+        document.getElementById('auth-gate-modal').classList.add('hidden');
+      } catch (err) {
+        alert("Login failed: " + err.message);
+      }
+    };
+
+    document.getElementById('google-login-btn').addEventListener('click', handleGoogleLogin);
+    document.getElementById('gate-google-btn').addEventListener('click', handleGoogleLogin);
+    document.getElementById('google-logout-btn').addEventListener('click', async () => {
+      await signOut(auth);
+      location.reload();
+    });
+
+    async function syncUserChannel(user) {
+      const userRef = doc(db, "channels", user.uid);
+      const snap = await getDoc(userRef);
+      const defaultName = isHeadAdmin() ? "Souptik Panda Official" : (user.displayName || "My Channel");
+      if (!snap.exists()) {
+        const initialData = {
+          uid: user.uid,
+          email: (user.email || "").toLowerCase(),
+          displayName: user.displayName || "User",
+          channelName: defaultName,
+          bio: "",
+          socialLink: "",
+          avatar: user.photoURL || "image.png",
+          followers: []
+        };
+        await setDoc(userRef, initialData);
+        currentChannel = initialData;
+      } else {
+        currentChannel = { ...snap.data(), uid: user.uid };
+      }
+
+      document.getElementById('channel-strip-name').textContent = currentChannel.channelName || defaultName;
+      document.getElementById('channel-strip-avatar').src = currentChannel.avatar || user.photoURL || "image.png";
+
+      const badgeEl = document.getElementById('channel-strip-link-badge');
+      const platform = detectSocialPlatform(currentChannel.socialLink);
+      badgeEl.innerHTML = platform
+        ? `<i class="${platform.icon}"></i> <span>${platform.label}</span>`
+        : `<i class="fa-solid fa-tv text-slate-400"></i> <span>Channel</span>`;
+
+      document.getElementById('head-badge-top').classList.toggle('hidden', !isHeadAdmin());
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const loginBtn = document.getElementById('google-login-btn');
+      const userNav = document.getElementById('user-profile-nav');
+      const authGate = document.getElementById('auth-gate-modal');
+      const splashHidden = document.getElementById('splash-screen').style.display === 'none';
+
+      if (user) {
+        authGate.classList.add('hidden');
+        loginBtn.classList.add('hidden');
+        userNav.classList.remove('hidden');
+        userNav.classList.add('flex');
+        document.getElementById('nav-user-photo').src = user.photoURL || 'image.png';
+        document.getElementById('nav-user-name').textContent = user.displayName || 'User';
+        await syncUserChannel(user);
+      } else {
+        loginBtn.classList.remove('hidden');
+        userNav.classList.add('hidden');
+        userNav.classList.remove('flex');
+        if (splashHidden) {
+          authGate.classList.remove('hidden');
+        }
+      }
+      renderFilteredPhotos();
+    });
+
+    onSnapshot(collection(db, "channels"), (snap) => {
+      allUsersMap = {};
+      snap.forEach(d => {
+        allUsersMap[d.id] = { id: d.id, ...d.data() };
+      });
+      renderFilteredPhotos();
+    });
+
+    document.getElementById('open-profile-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Please sign in first!");
+      document.getElementById('profile-channel-name').value = currentChannel.channelName || "";
+      document.getElementById('profile-avatar-url').value = currentChannel.avatar || "";
+      document.getElementById('profile-bio').value = currentChannel.bio || "";
+      document.getElementById('profile-social-link').value = currentChannel.socialLink || "";
+      updateLinkPreview();
+      document.getElementById('profile-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-profile-btn').addEventListener('click', () => {
+      document.getElementById('profile-modal').classList.add('hidden');
+    });
+
+    function updateLinkPreview() {
+      const val = document.getElementById('profile-social-link').value.trim();
+      const info = detectSocialPlatform(val);
+      const box = document.getElementById('detected-link-preview');
+      box.innerHTML = info ? `<i class="${info.icon}"></i> <span>Detected: <strong>${info.label}</strong></span>` : "";
+    }
+    document.getElementById('profile-social-link').addEventListener('input', updateLinkPreview);
+
+    document.getElementById('save-profile-btn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      const channelName = document.getElementById('profile-channel-name').value.trim() || "My Channel";
+      const avatar = document.getElementById('profile-avatar-url').value.trim() || currentUser.photoURL || "image.png";
+      const bio = document.getElementById('profile-bio').value.trim();
+      const socialLink = document.getElementById('profile-social-link').value.trim();
+
+      await setDoc(doc(db, "channels", currentUser.uid), {
+        channelName, avatar, bio, socialLink
+      }, { merge: true });
+
+      await syncUserChannel(currentUser);
+      document.getElementById('profile-modal').classList.add('hidden');
+      alert("Channel updated!");
+    });
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    const isMobileDevice = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const triggerInstall = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          document.body.classList.add('is-installed-app');
+        }
+        deferredPrompt = null;
+      } else {
+        alert("Use 'Add to Home Screen' or 'Install App' from your browser menu.");
+      }
+    };
+
+    document.getElementById('install-mobile-btn').addEventListener('click', async () => {
+      if (!isMobileDevice) return alert("This is not a mobile device. Please try on mobile.");
+      await triggerInstall();
+    });
+
+    document.getElementById('install-pc-btn').addEventListener('click', async () => {
+      if (isMobileDevice) return alert("This is not a PC. Please try on a computer.");
+      await triggerInstall();
+    });
+
+    document.getElementById('open-tune-modal-btn').addEventListener('click', () => {
+      const saved = localStorage.getItem('photobs_selected_tune') || 'tune1.mp3';
+      const radio = document.querySelector(`input[name="tune-choice"][value="${saved}"]`);
+      if (radio) radio.checked = true;
+      document.getElementById('tune-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('save-tune-btn').addEventListener('click', () => {
+      const selected = document.querySelector('input[name="tune-choice"]:checked');
+      localStorage.setItem('photobs_selected_tune', selected ? selected.value : 'tune1.mp3');
+      if (activePreviewAudio) activePreviewAudio.pause();
+      document.getElementById('tune-modal').classList.add('hidden');
+    });
+
+    document.getElementById('cancel-tune-btn').addEventListener('click', () => {
+      if (!localStorage.getItem('photobs_selected_tune')) localStorage.setItem('photobs_selected_tune', 'tune1.mp3');
+      if (activePreviewAudio) activePreviewAudio.pause();
+      document.getElementById('tune-modal').classList.add('hidden');
+    });
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const icon = document.getElementById('theme-icon');
+      icon.className = document.body.classList.contains('light-mode')
+        ? "fa-solid fa-moon text-indigo-600"
+        : "fa-solid fa-sun text-yellow-400";
+    });
+
+    const uploadModal = document.getElementById('upload-modal');
+    document.getElementById('open-upload-modal-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Please sign in with Google first!");
+      uploadModal.classList.remove('hidden');
+    });
+    document.getElementById('close-upload-modal-btn').addEventListener('click', () => uploadModal.classList.add('hidden'));
+
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.getElementById('close-lightbox').addEventListener('click', () => lightboxModal.classList.add('hidden'));
+
+    document.getElementById('upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return alert("Sign in required!");
+
+      const fileInput = document.getElementById('file-input');
+      const picName = document.getElementById('pic-name').value.trim();
+      const picCategory = document.getElementById('pic-category').value;
+      const picDesc = document.getElementById('pic-desc').value.trim();
+      const addBtn = document.getElementById('add-photo-btn');
+
+      if (!fileInput.files.length) return alert("Please select a photo!");
+      let file = fileInput.files[0];
+
+      addBtn.textContent = "Optimizing...";
+      addBtn.disabled = true;
+
+      try {
+        if (file.name.toLowerCase().endsWith('.heic') || file.name.toLowerCase().endsWith('.heif')) {
+          const blob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.8 });
+          file = Array.isArray(blob) ? blob[0] : blob;
+        }
+
+        const base64String = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = reject;
+            img.src = ev.target.result;
+            img.onload = () => {
+              const c = document.createElement('canvas');
+              const maxW = 1024;
+              let w = img.width, h = img.height;
+              if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', 0.72));
+            };
+          };
+        });
+
+        const mid = Math.floor(base64String.length / 2);
+        const docRef = await addDoc(collection(db, "photos"), {
+          imagePart1: base64String.substring(0, mid),
+          imagePart2: base64String.substring(mid),
+          uploaderUid: currentUser.uid,
+          uploaderName: currentUser.displayName || "User",
+          channelName: currentChannel.channelName || currentUser.displayName || "Channel",
+          channelAvatar: currentChannel.avatar || currentUser.photoURL || "image.png",
+          uploaderEmail: (currentUser.email || "").toLowerCase(),
+          picName,
+          picCategory,
+          picDesc,
+          likes: 0,
+          likedBy: [],
+          views: 1,
+          comments: [],
+          timestamp: new Date()
+        });
+
+        newlyUploadedId = docRef.id;
+        e.target.reset();
+        uploadModal.classList.add('hidden');
+
+        const overlay = document.getElementById('upload-success-overlay');
+        const box = document.getElementById('upload-success-box');
+        document.getElementById('success-msg-title').textContent = `Thank you ${currentChannel.channelName || currentUser.displayName} for uploading photo!`;
+        overlay.classList.remove('hidden');
+        box.classList.add('animate-popup-text');
+
+        const chosenTune = localStorage.getItem('photobs_selected_tune') || 'tune1.mp3';
+        new Audio(chosenTune).play().catch(() => {});
+
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          box.classList.remove('animate-popup-text');
+        }, 3500);
+      } catch (err) {
+        alert(err.message || "Upload failed");
+      } finally {
+        addBtn.textContent = "Upload Photo";
+        addBtn.disabled = false;
+      }
+    });
+
+    async function toggleFollow(targetUid) {
+      if (!currentUser) return alert("Sign in first!");
+      if (currentUser.uid === targetUid) return;
+      const targetRef = doc(db, "channels", targetUid);
+      const targetData = allUsersMap[targetUid] || {};
+      const followers = targetData.followers || [];
+      const alreadyFollowing = followers.includes(currentUser.uid);
+
+      await setDoc(targetRef, {
+        followers: alreadyFollowing ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
+      }, { merge: true });
+    }
+
+    function renderFilteredPhotos() {
+      const grid = document.getElementById('photo-grid');
+      if (!grid) return;
+
+      const filtered = allPhotos.filter(photo => {
+        const matchCat = currentCategory === 'all' || photo.picCategory === currentCategory;
+        const matchSearch =
+          (photo.picName && photo.picName.toLowerCase().includes(searchQuery)) ||
+          (photo.channelName && photo.channelName.toLowerCase().includes(searchQuery)) ||
+          (photo.picCategory && photo.picCategory.toLowerCase().includes(searchQuery)) ||
+          (photo.picDesc && photo.picDesc.toLowerCase().includes(searchQuery));
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-10">No photos found!</p>';
+        return;
+      }
+
+      filtered.forEach(photo => {
+        const ownerData = allUsersMap[photo.uploaderUid] || {};
+        const channelName = ownerData.channelName || photo.channelName || photo.uploaderName || "Channel";
+        const avatar = ownerData.avatar || photo.channelAvatar || "image.png";
+        const isOwnerHead = (photo.uploaderEmail || "").toLowerCase() === HEAD_EMAIL;
+        const likedBy = photo.likedBy || [];
+        const hasLiked = currentUser ? likedBy.includes(currentUser.uid) : false;
+        const followers = ownerData.followers || [];
+        const isFollowing = currentUser ? followers.includes(currentUser.uid) : false;
+        const isSelf = currentUser && photo.uploaderUid === currentUser.uid;
+        const isJustUploaded = photo.id === newlyUploadedId;
+
+        const card = document.createElement('div');
+        card.className = "bg-card rounded-2xl overflow-hidden shadow-xl border border-slate-700/50 flex flex-col relative";
+        card.innerHTML = `
+          <div class="relative group h-48 overflow-hidden bg-slate-950 cursor-pointer">
+            <img src="${photo.imageUrl}" alt="${photo.picName}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 preview-trigger">
+            <span class="absolute top-2 right-2 px-2.5 py-1 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${photo.picCategory}</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] bg-black/40 backdrop-blur-md rounded-full text-slate-300 border border-white/10">
+              <i class="fa-regular fa-clock mr-1"></i>${timeAgo(photo.timestamp)}
+            </span>
+            <img src="stamp.png" alt="Authorized Stamp" class="official-stamp ${isJustUploaded ? 'opacity-0' : ''}" ${isJustUploaded ? 'onload="this.classList.add(\'animate-stamp\'); this.classList.remove(\'opacity-0\'); playStampSound();"' : ''}>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="${avatar}" class="w-8 h-8 rounded-full object-cover border border-blue-400/40 shrink-0">
+                  <div class="truncate">
+                    <p class="text-xs font-bold text-white truncate flex items-center gap-1">
+                      <span>${channelName}</span>
+                      ${isOwnerHead ? '<span class="px-1.5 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>' : ''}
+                    </p>
+                  </div>
+                </div>
+                ${!isSelf && photo.uploaderUid ? `
+                  <button class="follow-btn px-2.5 py-1 rounded-full text-[11px] font-semibold ${isFollowing ? 'bg-slate-700 text-slate-200' : 'bg-blue-600 hover:bg-blue-700 text-white'}">
+                    ${isFollowing ? 'Following' : 'Follow'}
+                  </button>
+                ` : ''}
+              </div>
+
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-base text-white truncate">${photo.picName}</h4>
+                <button class="text-xs text-red-400 hover:text-red-300 delete-btn" title="Delete Photo">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2">${photo.picDesc || 'No description'}</p>
+            </div>
+
+            <div class="comment-section hidden space-y-2 pt-2 border-t border-slate-700/50">
+              <div class="max-h-24 overflow-y-auto space-y-1 text-xs text-slate-300 comment-list">
+                ${(photo.comments || []).map(c => `<p class="bg-slate-800/80 p-1.5 rounded"><strong>${c.user}:</strong> ${c.text}</p>`).join('') || '<p class="text-slate-500">No comments yet.</p>'}
+              </div>
+              <div class="flex gap-1">
+                <input type="text" placeholder="Write comment..." class="flex-1 px-2 py-1 text-xs rounded bg-slate-800 border border-slate-700 text-white comment-input">
+                <button class="px-3 py-1 text-xs bg-blue-600 text-white rounded send-comment-btn">Post</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-700/50 text-sm text-slate-300">
+              <button class="flex items-center gap-1.5 hover:text-red-500 transition like-btn">
+                <i class="fa-${hasLiked ? 'solid' : 'regular'} fa-heart text-red-500"></i> <span>${likedBy.length}</span>
+              </button>
+              <button class="flex items-center gap-1.5 hover:text-blue-400 transition toggle-comment-btn">
+                <i class="fa-regular fa-comment"></i> <span>${photo.comments ? photo.comments.length : 0}</span>
+              </button>
+              <a href="${photo.imageUrl}" download="${photo.picName || 'photo'}.jpg" class="hover:text-emerald-400 transition" title="Download">
+                <i class="fa-solid fa-download"></i>
+              </a>
+              <button class="hover:text-indigo-400 transition share-btn" title="Share">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.preview-trigger').addEventListener('click', async () => {
+          lightboxImg.src = photo.imageUrl;
+          lightboxModal.classList.remove('hidden');
+          try {
+            await updateDoc(doc(db, "photos", photo.id), { views: increment(1) });
+          } catch (e) {}
+        });
+
+        const followBtn = card.querySelector('.follow-btn');
+        if (followBtn) followBtn.addEventListener('click', () => toggleFollow(photo.uploaderUid));
+
+        card.querySelector('.like-btn').addEventListener('click', async () => {
+          if (!currentUser) return alert("Sign in with Google to like!");
+          const docRef = doc(db, "photos", photo.id);
+          await updateDoc(docRef, {
+            likedBy: hasLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
+          });
+        });
+
+        card.querySelector('.toggle-comment-btn').addEventListener('click', () => {
+          card.querySelector('.comment-section').classList.toggle('hidden');
+        });
+
+        card.querySelector('.send-comment-btn').addEventListener('click', async () => {
+          if (!currentUser) return alert("Sign in first!");
+          const input = card.querySelector('.comment-input');
+          const text = input.value.trim();
+          if (!text) return;
+          await updateDoc(doc(db, "photos", photo.id), {
+            comments: arrayUnion({ user: currentChannel.channelName || currentUser.displayName || "User", text })
+          });
+          input.value = "";
+        });
+
+        card.querySelector('.delete-btn').addEventListener('click', async () => {
+          if (!currentUser) return alert("Error: Please sign in first!");
+          const userEmail = (currentUser.email || "").toLowerCase().trim();
+          const ownerEmail = (photo.uploaderEmail || "").toLowerCase().trim();
+          const canDelete = (userEmail === HEAD_EMAIL) || (currentUser.uid === photo.uploaderUid) || (userEmail && userEmail === ownerEmail);
+
+          if (!canDelete) {
+            alert("Error: You do not have permission to delete this photo. Only Head (souptikpanda16@gmail.com) or the photo owner can delete it.");
+            return;
+          }
+
+          if (confirm("Are you sure you want to delete this photo?")) {
+            await deleteDoc(doc(db, "photos", photo.id));
+          }
+        });
+
+        card.querySelector('.share-btn').addEventListener('click', () => {
+          if (navigator.share) {
+            navigator.share({ title: photo.picName, url: window.location.href });
+          } else {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Link copied!");
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function listenPhotosRealtime() {
+      const grid = document.getElementById('photo-grid');
+      grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-10">Loading photos...</p>';
+      onSnapshot(collection(db, "photos"), (snap) => {
+        const list = [];
+        snap.forEach(d => {
+          const data = d.data();
+          const imageUrl = (data.imagePart1 && data.imagePart2) ? (data.imagePart1 + data.imagePart2) : (data.imageUrl || "");
+          list.push({ id: d.id, ...data, imageUrl });
+        });
+        list.sort((a, b) => {
+          const ta = a.timestamp?.toDate ? a.timestamp.toDate().getTime() : 0;
+          const tb = b.timestamp?.toDate ? b.timestamp.toDate().getTime() : 0;
+          return tb - ta;
+        });
+        allPhotos = list;
+        renderFilteredPhotos();
+        newlyUploadedId = null;
+      }, (err) => {
+        grid.innerHTML = `<p class="col-span-full text-center text-red-400">Error: ${err.message}</p>`;
+      });
+    }
+
+    document.getElementById('open-analytics-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Sign in first!");
+      const cutoff = Date.now() - (28 * 24 * 60 * 60 * 1000);
+      const myPhotos = allPhotos.filter(p => p.uploaderUid === currentUser.uid);
+
+      let likes28 = 0, views28 = 0;
+      myPhotos.forEach(p => {
+        const t = p.timestamp?.toDate ? p.timestamp.toDate().getTime() : Date.now();
+        if (t >= cutoff) {
+          likes28 += (p.likedBy ? p.likedBy.length : (p.likes || 0));
+          views28 += (p.views || 1);
+        }
+      });
+
+      document.getElementById('stat-28-likes').textContent = likes28;
+      document.getElementById('stat-28-views').textContent = views28;
+      document.getElementById('stat-total-posts').textContent = myPhotos.length;
+      document.getElementById('stat-followers').textContent = (currentChannel.followers || []).length;
+      document.getElementById('analytics-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-analytics-btn').addEventListener('click', () => {
+      document.getElementById('analytics-modal').classList.add('hidden');
+    });
+
+    function canChatWith(otherUser) {
+      if (!currentUser || !otherUser || otherUser.id === currentUser.uid) return false;
+      const myEmail = (currentUser.email || "").toLowerCase();
+      const otherEmail = (otherUser.email || "").toLowerCase();
+      if (myEmail === HEAD_EMAIL || otherEmail === HEAD_EMAIL) return true;
+      const otherFollowers = otherUser.followers || [];
+      const myFollowers = currentChannel.followers || [];
+      return otherFollowers.includes(currentUser.uid) && myFollowers.includes(otherUser.id);
+    }
+
+    document.getElementById('open-messages-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Sign in first!");
+      const listEl = document.getElementById('chat-users-list');
+      listEl.innerHTML = "";
+      const users = Object.values(allUsersMap).filter(u => u.id !== currentUser.uid);
+      if (!users.length) listEl.innerHTML = '<p class="text-xs text-slate-500">No other channels found yet.</p>';
+
+      users.forEach(u => {
+        const allowed = canChatWith(u);
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left p-2 rounded-lg text-xs flex items-center justify-between ${allowed ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-900 text-slate-500 cursor-not-allowed'}`;
+        btn.innerHTML = `
+          <span class="truncate font-semibold">${u.channelName || u.displayName || 'User'}</span>
+          <span class="text-[10px]">${(u.email || '').toLowerCase() === HEAD_EMAIL ? 'Head' : (allowed ? 'Chat' : 'Follow')}</span>
+        `;
+        if (allowed) btn.addEventListener('click', () => openChatWithUser(u));
+        listEl.appendChild(btn);
+      });
+      document.getElementById('messages-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-messages-btn').addEventListener('click', () => {
+      document.getElementById('messages-modal').classList.add('hidden');
+      if (unsubscribeMessages) unsubscribeMessages();
+    });
+
+    function openChatWithUser(otherUser) {
+      selectedChatUser = otherUser;
+      document.getElementById('chat-active-header').textContent = `Chat with ${otherUser.channelName || otherUser.displayName}`;
+      const chatId = [currentUser.uid, otherUser.id].sort().join("_");
+      if (unsubscribeMessages) unsubscribeMessages();
+
+      unsubscribeMessages = onSnapshot(collection(db, "chats", chatId, "messages"), (snap) => {
+        const box = document.getElementById('chat-messages-box');
+        const msgs = [];
+        snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+        msgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        box.innerHTML = msgs.map(m => `
+          <div class="p-2 rounded-lg max-w-[80%] ${m.senderUid === currentUser.uid ? 'bg-blue-600 text-white ml-auto' : 'bg-slate-800 text-slate-200'}">
+            ${m.text}
+          </div>
+        `).join("") || '<p class="text-slate-500">Say hi!</p>';
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    document.getElementById('send-chat-btn').addEventListener('click', async () => {
+      if (!currentUser || !selectedChatUser) return;
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const chatId = [currentUser.uid, selectedChatUser.id].sort().join("_");
+      await addDoc(collection(db, "chats", chatId, "messages"), {
+        senderUid: currentUser.uid, text, createdAt: Date.now()
+      });
+      input.value = "";
+    });
+
+    const edCanvas = document.getElementById('editor-canvas');
+    const edCtx = edCanvas.getContext('2d');
+    let edImg = new Image();
+    let edRotation = 0;
+    let edFlipX = 1;
+
+    window.applyEditorPreset = (preset) => {
+      const b = document.getElementById('ed-bright');
+      const c = document.getElementById('ed-contrast');
+      const s = document.getElementById('ed-sat');
+      if (preset === 'normal') { b.value = 100; c.value = 100; s.value = 100; }
+      if (preset === 'vivid') { b.value = 108; c.value = 122; s.value = 155; }
+      if (preset === 'cinema') { b.value = 95; c.value = 125; s.value = 85; }
+      if (preset === 'bw') { b.value = 105; c.value = 120; s.value = 0; }
+      if (preset === 'warm') { b.value = 106; c.value = 108; s.value = 130; }
+      renderEditorCanvas();
+    };
+
+    function renderEditorCanvas() {
+      if (!edImg.src) return;
+      const b = document.getElementById('ed-bright').value;
+      const c = document.getElementById('ed-contrast').value;
+      const s = document.getElementById('ed-sat').value;
+      const bl = document.getElementById('ed-blur').value;
+      const txt = document.getElementById('ed-text').value;
+      const txtColor = document.getElementById('ed-text-color').value;
+
+      document.getElementById('val-bright').textContent = b + "%";
+      document.getElementById('val-contrast').textContent = c + "%";
+      document.getElementById('val-sat').textContent = s + "%";
+      document.getElementById('val-blur').textContent = bl + "px";
+
+      const maxDim = 650;
+      let w = edImg.width, h = edImg.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+
+      const swap = (edRotation % 180 !== 0);
+      edCanvas.width = swap ? h : w;
+      edCanvas.height = swap ? w : h;
+
+      edCtx.save();
+      edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
+      edCtx.translate(edCanvas.width / 2, edCanvas.height / 2);
+      edCtx.rotate((edRotation * Math.PI) / 180);
+      edCtx.scale(edFlipX, 1);
+      edCtx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px)`;
+      edCtx.drawImage(edImg, -w / 2, -h / 2, w, h);
+      edCtx.restore();
+
+      if (txt.trim()) {
+        edCtx.save();
+        edCtx.font = "bold 24px sans-serif";
+        edCtx.fillStyle = txtColor;
+        edCtx.strokeStyle = "rgba(0,0,0,0.75)";
+        edCtx.lineWidth = 4;
+        edCtx.textAlign = "center";
+        edCtx.strokeText(txt, edCanvas.width / 2, edCanvas.height - 24);
+        edCtx.fillText(txt, edCanvas.width / 2, edCanvas.height - 24);
+        edCtx.restore();
+      }
+      document.getElementById('editor-placeholder').classList.add('hidden');
+    }
+
+    document.getElementById('open-editor-btn').addEventListener('click', () => {
+      const userEmail = (currentUser?.email || "").toLowerCase().trim();
+      document.getElementById('special-editor-message').classList.toggle('hidden', userEmail !== SPECIAL_EDITOR_EMAIL);
+      document.getElementById('editor-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-editor-btn').addEventListener('click', () => {
+      document.getElementById('editor-modal').classList.add('hidden');
+    });
+
+    document.getElementById('editor-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        edImg = new Image();
+        edImg.onload = () => {
+          edRotation = 0;
+          edFlipX = 1;
+          renderEditorCanvas();
+        };
+        edImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    ['ed-bright', 'ed-contrast', 'ed-sat', 'ed-blur', 'ed-text', 'ed-text-color'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderEditorCanvas);
+    });
+
+    document.getElementById('ed-rotate-btn').addEventListener('click', () => {
+      edRotation = (edRotation + 90) % 360;
+      renderEditorCanvas();
+    });
+
+    document.getElementById('ed-flip-btn').addEventListener('click', () => {
+      edFlipX = edFlipX === 1 ? -1 : 1;
+      renderEditorCanvas();
+    });
+
+    document.getElementById('ed-reset-btn').addEventListener('click', () => {
+      document.getElementById('ed-bright').value = 100;
+      document.getElementById('ed-contrast').value = 100;
+      document.getElementById('ed-sat').value = 100;
+      document.getElementById('ed-blur').value = 0;
+      document.getElementById('ed-text').value = "";
+      document.getElementById('ed-text-color').value = "#ffffff";
+      edRotation = 0;
+      edFlipX = 1;
+      renderEditorCanvas();
+    });
+
+    document.getElementById('ed-download-btn').addEventListener('click', () => {
+      if (!edImg.src) return alert("Select a photo first!");
+      const link = document.createElement('a');
+      link.download = "photobs-edited.jpg";
+      link.href = edCanvas.toDataURL("image/jpeg", 0.92);
+      link.click();
+    });
+
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.category-btn').forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.add('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+        });
+        const target = e.currentTarget;
+        target.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+        target.classList.add('bg-blue-600', 'text-white');
+        currentCategory = target.getAttribute('data-cat');
+        renderFilteredPhotos();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderFilteredPhotos();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAnimationSplash();
+      listenPhotosRealtime();
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="qCGZ0vrs-IXtXuWOtsBGrmUWB0Bn2arkaJcQ5h2aJnA" />
+
+  <title>Photobs - Souptik Panda Official</title>
+  <meta name="description" content="Explore, edit, and share photos on Photobs by Souptik Panda.">
+  <meta name="author" content="Souptik Panda">
+
+  <link rel="icon" type="image/png" href="image.png">
+  <link rel="apple-touch-icon" href="image.png">
+  <link rel="manifest" href="manifest.json">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    body.light-mode {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    body.light-mode .bg-card {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+    .bg-card {
+      background-color: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    body.is-installed-app #install-mobile-btn,
+    body.is-installed-app #install-pc-btn {
+      display: none !important;
+    }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 0.65; transform: translateY(0); }
+    }
+    .created-by-fade {
+      animation: fadeInSoft 1.2s ease-out forwards;
+    }
+
+    @keyframes stampZoomDrop {
+      0% { opacity: 0; transform: scale(4) rotate(0deg) translateY(-30px); }
+      50% { opacity: 1; transform: scale(1.3) rotate(-10deg) translateY(0); }
+      75% { transform: scale(0.9) rotate(-18deg); }
+      100% { opacity: 0.92; transform: scale(1) rotate(-15deg); }
+    }
+    .official-stamp {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 78px;
+      height: 78px;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.92;
+      transform: rotate(-15deg);
+      filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.7));
+    }
+    .official-stamp.animate-stamp {
+      animation: stampZoomDrop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes popUpText {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-popup-text {
+      animation: popUpText 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+  </style>
+</head>
+<body class="transition-colors duration-300 flex flex-col relative min-h-screen">
+
+  <!-- ANIMATION.MP4 SPLASH SCREEN -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500 px-4">
+    <div class="text-center max-w-xl w-full">
+      <video id="intro-animation-video" src="animation.mp4" autoplay muted playsinline preload="auto" class="w-full max-h-[60vh] rounded-2xl mx-auto object-contain shadow-2xl bg-black"></video>
+      <p id="author-text" class="text-sm md:text-base text-slate-300 opacity-60 font-medium mt-3 created-by-fade">
+        Created by Souptik Panda
+      </p>
+      <button type="button" id="skip-splash-btn" class="mt-4 px-4 py-1.5 text-xs rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+        Skip
+      </button>
+    </div>
+  </div>
+
+  <!-- SIGN-IN GATE -->
+  <div id="auth-gate-modal" class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/95 backdrop-blur-lg px-4 hidden">
+    <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl">
+      <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mx-auto mb-4 border border-blue-500/40 object-cover">
+      <h2 class="text-2xl font-extrabold text-white mb-2">Please Sign In</h2>
+      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to use your channel, following, messages, likes, and photo editing tools.</p>
+      <button id="gate-google-btn" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center gap-3 shadow-lg transition">
+        <i class="fa-brands fa-google text-lg"></i>
+        <span>Sign in with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TUNE SELECTION MODAL -->
+  <div id="tune-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
+      <h3 class="text-xl font-bold mb-2 text-center text-blue-400">Select a Tune</h3>
+      <p class="text-xs text-slate-400 text-center mb-4">Choose a tune to play after uploading. Tune 1 is selected by default.</p>
+      <div class="space-y-3 mb-5">
+        <div class="flex items-center justify-between p-3 bg-slate-800 rounded-xl border border-slate-700">
+          <div class="flex items-center gap-3">
+            <input type="radio" name="tune-choice" value="tune1.mp3" id="tune1-radio" checked class="w-4 h-4 text-blue-600">
+            <label for="tune1-radio" class="text-sm font-semibold cursor-pointer">Tune 1</label>
+          </div>
+          <button type="button" onclick="playTunePreview('tune1.mp3', this)" class="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
+            <i class="fa-solid fa-play"></i> Play
+          </button>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-slate-800 rounded-xl border border-slate-700">
+          <div class="flex items-center gap-3">
+            <input type="radio" name="tune-choice" value="tune2.mp3" id="tune2-radio" class="w-4 h-4 text-blue-600">
+            <label for="tune2-radio" class="text-sm font-semibold cursor-pointer">Tune 2</label>
+          </div>
+          <button type="button" onclick="playTunePreview('tune2.mp3', this)" class="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
+            <i class="fa-solid fa-play"></i> Play
+          </button>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-slate-800 rounded-xl border border-slate-700">
+          <div class="flex items-center gap-3">
+            <input type="radio" name="tune-choice" value="tune3.mp3" id="tune3-radio" class="w-4 h-4 text-blue-600">
+            <label for="tune3-radio" class="text-sm font-semibold cursor-pointer">Tune 3</label>
+          </div>
+          <button type="button" onclick="playTunePreview('tune3.mp3', this)" class="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
+            <i class="fa-solid fa-play"></i> Play
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" id="cancel-tune-btn" class="px-4 py-2 text-sm rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300">Cancel</button>
+        <button type="button" id="save-tune-btn" class="px-5 py-2 text-sm rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Save Tune</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD SUCCESS POPUP -->
+  <div id="upload-success-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden px-4 pointer-events-none">
+    <div id="upload-success-box" class="bg-slate-900 border border-blue-500/50 p-8 rounded-3xl shadow-2xl text-center transform scale-50 opacity-0 transition">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-6xl mb-4"></i>
+      <h2 id="success-msg-title" class="text-2xl md:text-4xl font-extrabold text-white tracking-wide"></h2>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="image.png" alt="Photobs Logo" class="w-10 h-10 rounded-xl shadow-md object-cover border border-blue-500/30">
+        <div>
+          <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Photobs</span>
+          <span id="head-badge-top" class="hidden ml-2 px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-md mx-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="search-input" placeholder="Search photos, channels or categories..."
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-slate-800/80 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-slate-400">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="install-mobile-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          <i class="fa-solid fa-mobile-screen"></i> <span>Install for Mobile</span>
+        </button>
+        <button id="install-pc-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+          <i class="fa-solid fa-laptop"></i> <span>Install for PC</span>
+        </button>
+        <button id="open-editor-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Photo Studio</span>
+        </button>
+        <button id="open-messages-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          <i class="fa-regular fa-paper-plane"></i> <span>Messages</span>
+        </button>
+        <button id="open-analytics-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition">
+          <i class="fa-solid fa-chart-line"></i> <span>Analytics</span>
+        </button>
+        <button id="theme-toggle-btn" title="Toggle Theme" class="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition border border-slate-700">
+          <i id="theme-icon" class="fa-solid fa-sun text-yellow-400"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- CHANNEL BAR & GOOGLE PROFILE -->
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/60 mt-2">
+      <div id="active-channel-strip" class="flex items-center gap-2 text-xs text-slate-300">
+        <img id="channel-strip-avatar" src="image.png" class="w-6 h-6 rounded-full object-cover border border-slate-600">
+        <span id="channel-strip-name" class="font-bold text-white">Channel</span>
+        <span id="channel-strip-link-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-blue-300"></span>
+        <button id="open-profile-btn" class="ml-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300 border border-slate-700">
+          <i class="fa-solid fa-user-pen mr-1"></i>Edit Channel
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="google-login-btn" class="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition">
+          <i class="fa-brands fa-google"></i> <span>Sign in with Google</span>
+        </button>
+        <div id="user-profile-nav" class="hidden items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">
+          <img id="nav-user-photo" src="" alt="User" class="w-7 h-7 rounded-full object-cover">
+          <span id="nav-user-name" class="text-xs font-bold text-white truncate max-w-[140px]"></span>
+          <button id="google-logout-btn" title="Logout" class="text-xs text-red-400 hover:text-red-300 ml-1">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto py-2 mt-1 text-xs font-medium">
+      <button class="category-btn px-3 py-1.5 rounded-full bg-blue-600 text-white transition" data-cat="all">All</button>
+      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="nature">Nature</button>
+      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="sports">Sports</button>
+      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="technology">Technology</button>
+      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="people">People</button>
+      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="travel">Travel</button>
+      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="others">Others</button>
+    </div>
+  </header>
+
+  <!-- MAIN GALLERY -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+    <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="fixed bottom-6 right-6 z-20 flex flex-col items-center gap-2">
+    <button id="open-tune-modal-btn" title="Change Background Tune" class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-400 border border-slate-700 shadow-lg flex items-center justify-center text-base transition-transform hover:scale-105">
+      <i class="fa-solid fa-headphones"></i>
+    </button>
+    <button id="open-upload-modal-btn" title="Upload Photo" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+  </div>
+
+  <!-- CHANNEL PROFILE MODAL -->
+  <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">My Channel Settings</h3>
+        <button id="close-profile-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Channel Name</label>
+          <input type="text" id="profile-channel-name" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Profile Photo URL</label>
+          <input type="text" id="profile-avatar-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Bio</label>
+          <textarea id="profile-bio" rows="2" placeholder="Write about your channel..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Social Link (Auto Logo Detected)</label>
+          <input type="text" id="profile-social-link" placeholder="https://youtube.com/... or instagram.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+          <div id="detected-link-preview" class="mt-2 text-xs text-blue-300 flex items-center gap-2"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button id="save-profile-btn" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold">Save Channel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div id="upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 bg-card w-full max-w-lg rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <h3 class="text-xl font-bold mb-4 text-white">Upload New Photo</h3>
+      <form id="upload-form" class="space-y-4 text-slate-200">
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Choose Photo</label>
+          <input type="file" id="file-input" accept="image/*" required class="w-full text-sm border rounded-lg p-2 bg-slate-800 border-slate-700 text-slate-300">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Picture Name</label>
+          <input type="text" id="pic-name" placeholder="Photo Title" required class="w-full px-3 py-2 text-sm border rounded-lg bg-slate-800 border-slate-700 text-white">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Category</label>
+          <select id="pic-category" class="w-full px-3 py-2 text-sm border rounded-lg bg-slate-800 border-slate-700 text-white">
+            <option value="nature">Nature</option>
+            <option value="sports">Sports</option>
+            <option value="technology">Technology</option>
+            <option value="people">People</option>
+            <option value="travel">Travel</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Description</label>
+          <textarea id="pic-desc" rows="3" placeholder="Write description..." class="w-full px-3 py-2 text-sm border rounded-lg bg-slate-800 border-slate-700 text-white"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-3">
+          <button type="button" id="close-upload-modal-btn" class="px-4 py-2 text-sm rounded-lg border border-slate-700 hover:bg-slate-800">Cancel</button>
+          <button type="submit" id="add-photo-btn" class="px-5 py-2 text-sm rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Upload Photo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ENHANCED PHOTO STUDIO EDITOR MODAL -->
+  <div id="editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-bold text-purple-400"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Photo Studio Editor</h3>
+        <button id="close-editor-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div id="special-editor-message" class="hidden mb-4 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-600/20 border border-amber-400/50 text-amber-200 font-bold text-center text-sm md:text-base">
+        You are free for using your tool , Souptik Panda select you
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-slate-950 rounded-xl p-3 border border-slate-800 flex flex-col items-center justify-center min-h-[300px]">
+          <canvas id="editor-canvas" class="max-w-full max-h-[340px] rounded-lg"></canvas>
+          <p id="editor-placeholder" class="text-xs text-slate-400 mt-2">Select a photo to see live edit preview</p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">Select Photo</label>
+            <input type="file" id="editor-file-input" accept="image/*" class="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">Quick Looks</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyEditorPreset('normal')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Normal</button>
+              <button type="button" onclick="applyEditorPreset('vivid')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Vivid</button>
+              <button type="button" onclick="applyEditorPreset('cinema')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Cinema</button>
+              <button type="button" onclick="applyEditorPreset('bw')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">B&W</button>
+              <button type="button" onclick="applyEditorPreset('warm')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Warm</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="flex justify-between text-slate-300 mb-1"><span>Brightness</span><span id="val-bright">100%</span></label>
+            <input type="range" id="ed-bright" min="40" max="180" value="100" class="w-full">
+          </div>
+          <div>
+            <label class="flex justify-between text-slate-300 mb-1"><span>Contrast</span><span id="val-contrast">100%</span></label>
+            <input type="range" id="ed-contrast" min="40" max="180" value="100" class="w-full">
+          </div>
+          <div>
+            <label class="flex justify-between text-slate-300 mb-1"><span>Saturation</span><span id="val-sat">100%</span></label>
+            <input type="range" id="ed-sat" min="0" max="220" value="100" class="w-full">
+          </div>
+          <div>
+            <label class="flex justify-between text-slate-300 mb-1"><span>Blur</span><span id="val-blur">0px</span></label>
+            <input type="range" id="ed-blur" min="0" max="10" value="0" class="w-full">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Text Overlay</label>
+            <div class="flex gap-2">
+              <input type="text" id="ed-text" placeholder="Write caption..." class="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+              <input type="color" id="ed-text-color" value="#ffffff" class="w-10 h-9 rounded bg-slate-800 border border-slate-700 cursor-pointer">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" id="ed-rotate-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-rotate-right mr-1"></i>Rotate</button>
+            <button type="button" id="ed-flip-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-left-right mr-1"></i>Flip</button>
+            <button type="button" id="ed-reset-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Reset</button>
+            <button type="button" id="ed-download-btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-semibold">Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS MODAL -->
+  <div id="analytics-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-teal-400"><i class="fa-solid fa-chart-line mr-2"></i>Channel Analytics (Last 28 Days)</h3>
+        <button id="close-analytics-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+          <p class="text-xs text-slate-400">28 Days Likes</p>
+          <p id="stat-28-likes" class="text-2xl font-extrabold text-pink-400 mt-1">0</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+          <p class="text-xs text-slate-400">28 Days Views</p>
+          <p id="stat-28-views" class="text-2xl font-extrabold text-blue-400 mt-1">0</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+          <p class="text-xs text-slate-400">Total Photos</p>
+          <p id="stat-total-posts" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+          <p class="text-xs text-slate-400">Followers</p>
+          <p id="stat-followers" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGES MODAL -->
+  <div id="messages-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-indigo-400"><i class="fa-regular fa-paper-plane mr-2"></i>Messages</h3>
+        <button id="close-messages-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <p class="text-xs text-slate-400 mb-3">Chat with mutual followers or Head (<span class="text-amber-300">souptikpanda16@gmail.com</span>).</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div id="chat-users-list" class="space-y-2 max-h-64 overflow-y-auto pr-1 border-r border-slate-800"></div>
+        <div class="md:col-span-2 flex flex-col justify-between h-64">
+          <div id="chat-active-header" class="text-xs font-bold text-blue-300 pb-2 border-b border-slate-800">Select a user to chat</div>
+          <div id="chat-messages-box" class="flex-1 overflow-y-auto space-y-2 py-2 text-xs"></div>
+          <div class="flex gap-2 pt-2 border-t border-slate-800">
+            <input type="text" id="chat-input" placeholder="Write a message..." class="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+            <button id="send-chat-btn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 hidden px-4">
+    <button id="close-lightbox" class="absolute top-5 right-5 text-white text-3xl hover:text-red-400"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightbox-img" src="" alt="Fullscreen Preview" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc,
+      updateDoc, setDoc, getDoc, arrayUnion, arrayRemove, increment
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBxbShbUK0fYHY9RemIFavIx_SxQaLlUIA",
+      authDomain: "photobs-ffead.firebaseapp.com",
+      projectId: "photobs-ffead",
+      storageBucket: "photobs-ffead.firebasestorage.app",
+      messagingSenderId: "1097325859601",
+      appId: "1:1097325859601:web:c68130d361621c5952b2b0",
+      measurementId: "G-PX18D6DJFE"
+    };
+
+    const HEAD_EMAIL = "souptikpanda16@gmail.com";
+    const SPECIAL_EDITOR_EMAIL = "maitygopal173@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let currentChannel = {
+      channelName: "Souptik Panda Official",
+      bio: "",
+      socialLink: "",
+      avatar: "image.png",
+      followers: []
+    };
+    let allUsersMap = {};
+    let allPhotos = [];
+    let selectedChatUser = null;
+    let unsubscribeMessages = null;
+    let activePreviewAudio = null;
+    let activePlayButton = null;
+    let newlyUploadedId = null;
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    function checkInstalledAppState() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+        || window.matchMedia('(display-mode: fullscreen)').matches
+        || window.navigator.standalone === true
+        || document.referrer.includes('android-app://');
+
+      if (isStandalone) {
+        document.body.classList.add('is-installed-app');
+      }
+    }
+    checkInstalledAppState();
+    window.addEventListener('appinstalled', () => {
+      document.body.classList.add('is-installed-app');
+    });
+
+    function isHeadAdmin() {
+      return (currentUser?.email || "").toLowerCase().trim() === HEAD_EMAIL;
+    }
+
+    function detectSocialPlatform(url) {
+      const u = (url || "").toLowerCase();
+      if (!u) return null;
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return { label: "YouTube", icon: "fa-brands fa-youtube text-red-500" };
+      if (u.includes("instagram.com")) return { label: "Instagram", icon: "fa-brands fa-instagram text-pink-500" };
+      if (u.includes("facebook.com") || u.includes("fb.com")) return { label: "Facebook", icon: "fa-brands fa-facebook text-blue-500" };
+      if (u.includes("github.com")) return { label: "GitHub", icon: "fa-brands fa-github text-slate-300" };
+      if (u.includes("t.me") || u.includes("telegram")) return { label: "Telegram", icon: "fa-brands fa-telegram text-sky-400" };
+      return { label: "Website", icon: "fa-solid fa-link text-blue-400" };
+    }
+
+    function timeAgo(timestamp) {
+      if (!timestamp) return 'Just now';
+      const now = new Date();
+      const uploadDate = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      const seconds = Math.floor((now - uploadDate) / 1000);
+      if (seconds > 31536000) return Math.floor(seconds / 31536000) + ' years ago';
+      if (seconds > 2592000) return Math.floor(seconds / 2592000) + ' months ago';
+      if (seconds > 86400) return Math.floor(seconds / 86400) + ' days ago';
+      if (seconds > 3600) return Math.floor(seconds / 3600) + ' hours ago';
+      if (seconds > 60) return Math.floor(seconds / 60) + ' minutes ago';
+      return 'Just now';
+    }
+
+    window.playTunePreview = (tuneFile, btnElement) => {
+      if (activePreviewAudio && activePreviewAudio.src.includes(tuneFile)) {
+        if (activePreviewAudio.paused) {
+          activePreviewAudio.play();
+          btnElement.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
+        } else {
+          activePreviewAudio.pause();
+          btnElement.innerHTML = '<i class="fa-solid fa-play"></i> Play';
+        }
+        return;
+      }
+      if (activePreviewAudio) {
+        activePreviewAudio.pause();
+        if (activePlayButton) activePlayButton.innerHTML = '<i class="fa-solid fa-play"></i> Play';
+      }
+      activePreviewAudio = new Audio(tuneFile);
+      activePlayButton = btnElement;
+      activePreviewAudio.play().catch(() => {});
+      btnElement.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
+      activePreviewAudio.onended = () => {
+        btnElement.innerHTML = '<i class="fa-solid fa-play"></i> Play';
+      };
+    };
+
+    window.playStampSound = function() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.15);
+        gainNode.gain.setValueAtTime(0.8, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+      } catch (e) {}
+    };
+
+    function initAnimationSplash() {
+      const splash = document.getElementById('splash-screen');
+      const vid = document.getElementById('intro-animation-video');
+      const skipBtn = document.getElementById('skip-splash-btn');
+      let finished = false;
+      let fallbackTimer = null;
+
+      const closeSplash = () => {
+        if (finished) return;
+        finished = true;
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        splash.style.opacity = "0";
+        setTimeout(() => {
+          splash.style.display = "none";
+          if (!currentUser) {
+            document.getElementById('auth-gate-modal').classList.remove('hidden');
+          } else if (!localStorage.getItem('photobs_selected_tune')) {
+            document.getElementById('tune-modal').classList.remove('hidden');
+          }
+        }, 400);
+      };
+
+      if (skipBtn) skipBtn.addEventListener('click', closeSplash);
+      vid.addEventListener('ended', closeSplash);
+      vid.addEventListener('error', () => setTimeout(closeSplash, 800));
+
+      fallbackTimer = setTimeout(() => {
+        if (vid.readyState < 2 || vid.paused) {
+          closeSplash();
+        }
+      }, 2500);
+
+      setTimeout(closeSplash, 7000);
     }
 
     const handleGoogleLogin = async () => {
