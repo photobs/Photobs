@@ -287,7 +287,7 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="view-creator-follow-btn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-rose-600/20 text-rose-400 border border-rose-500/40">follow</button>
+          <button id="view-creator-follow-btn" class="hidden px-4 py-1.5 rounded-full text-xs font-bold bg-rose-600/20 text-rose-400 border border-rose-500/40">follow</button>
           <button id="close-creator-view-btn" onclick="window.closeCreatorView()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
             <i class="fa-solid fa-xmark mr-1"></i>All Photos
           </button>
@@ -677,6 +677,7 @@
     let allUsersMap = {};
     let allPhotos = [];
     let selectedChatUser = null;
+    let activeChatId = null;
     let unsubscribeMessages = null;
     let activePreviewAudio = null;
     let activePlayButton = null;
@@ -697,6 +698,12 @@
         localStorage.setItem("photobs_guest_id", guestId);
       }
       return guestId;
+    }
+
+    function isSelfCreator(creatorKey) {
+      if (!creatorKey) return false;
+      if (currentUser?.uid && creatorKey === currentUser.uid) return true;
+      return creatorKey === getActorKey();
     }
 
     function checkInstalledAppState() {
@@ -1100,6 +1107,7 @@
       const followers = ch.followers || [];
       const actor = getActorKey();
       const isFollowing = followers.includes(actor);
+      const selfUser = isSelfCreator(creatorKey);
 
       document.getElementById('view-creator-avatar').src = ch.avatar || "image.png";
       document.getElementById('view-creator-name').textContent = ch.channelName || ch.displayName || "Channel";
@@ -1107,15 +1115,19 @@
       document.getElementById('view-creator-stats').textContent = `${postsCount} Photos • ${followers.length} Followers`;
 
       const fBtn = document.getElementById('view-creator-follow-btn');
-      fBtn.classList.remove('hidden');
-      fBtn.textContent = isFollowing ? "following" : "follow";
-      fBtn.className = `px-4 py-1.5 rounded-full text-xs font-bold transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}`;
-      fBtn.onclick = () => window.handleFollowClick(creatorKey, ch.channelName, ch.avatar);
+      if (selfUser) {
+        fBtn.classList.add('hidden');
+      } else {
+        fBtn.classList.remove('hidden');
+        fBtn.textContent = isFollowing ? "following" : "follow";
+        fBtn.className = `px-4 py-1.5 rounded-full text-xs font-bold transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}`;
+        fBtn.onclick = () => window.handleFollowClick(creatorKey, ch.channelName, ch.avatar);
+      }
     }
 
-    // INSTANT + PERSISTENT FOLLOW TOGGLE (ALLOWS SELF-FOLLOW TOO)
+    // INSTANT + PERSISTENT FOLLOW TOGGLE (OTHER CREATORS ONLY)
     window.handleFollowClick = async (targetKey, fallbackName, fallbackAvatar) => {
-      if (!targetKey) return;
+      if (!targetKey || isSelfCreator(targetKey)) return;
       const actor = getActorKey();
 
       if (!allUsersMap[targetKey]) {
@@ -1341,7 +1353,7 @@
 
       const actor = getActorKey();
       const allCh = Object.values(allUsersMap);
-      const iFollow = allCh.filter(u => (u.followers || []).includes(actor));
+      const iFollow = allCh.filter(u => !isSelfCreator(u.id) && (u.followers || []).includes(actor));
       const followingMe = currentUser ? allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id)) : [];
 
       document.getElementById('following-summary-counts').textContent = `following ${iFollow.length} • ${followingMe.length} Followers`;
@@ -1360,7 +1372,7 @@
       const actor = getActorKey();
       const followedKeys = new Set(
         Object.values(allUsersMap)
-          .filter(u => (u.followers || []).includes(actor))
+          .filter(u => !isSelfCreator(u.id) && (u.followers || []).includes(actor))
           .map(u => u.id)
       );
 
@@ -1387,17 +1399,24 @@
       filtered.forEach(photo => {
         const creatorKey = photo.uploaderUid || photo.channelName || photo.uploaderName || "creator";
         const ownerData = allUsersMap[creatorKey] || {};
-        const channelName = ownerData.channelName || photo.channelName || photo.uploaderName || "Sudip Mondal";
+        const channelName = ownerData.channelName || photo.channelName || photo.uploaderName || "Channel";
         const avatar = ownerData.avatar || photo.channelAvatar || "image.png";
         const isOwnerHead = (photo.uploaderEmail || "").toLowerCase() === HEAD_EMAIL;
         const likedBy = photo.likedBy || [];
         const hasLiked = currentUser ? likedBy.includes(currentUser.uid) : false;
         const followers = ownerData.followers || [];
         const isFollowing = followers.includes(actor);
+        const selfCard = isSelfCreator(creatorKey);
         const isJustUploaded = photo.id === newlyUploadedId;
 
         const safeName = encodeURIComponent(channelName);
         const safeAvatar = encodeURIComponent(avatar);
+
+        const followButtonHtml = selfCard
+          ? ''
+          : `<button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
+               ${isFollowing ? 'following' : 'follow'}
+             </button>`;
 
         const card = document.createElement('div');
         card.className = "bg-card rounded-2xl overflow-hidden shadow-xl border border-slate-700/50 flex flex-col relative";
@@ -1421,9 +1440,7 @@
                     ${isOwnerHead ? '<span class="px-1.5 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
                   </span>
                 </button>
-                <button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
-                  ${isFollowing ? 'following' : 'follow'}
-                </button>
+                ${followButtonHtml}
               </div>
 
               <div class="flex items-start justify-between gap-2">
@@ -1601,7 +1618,7 @@
       document.getElementById('analytics-modal').classList.add('hidden');
     });
 
-    // MESSAGES
+    // MESSAGES WITH DELETE OPTION
     function canChatWith(otherUser) {
       if (!currentUser || !otherUser || otherUser.id === currentUser.uid) return false;
       const myEmail = (currentUser.email || "").toLowerCase();
@@ -1611,6 +1628,16 @@
       const myFollowers = currentChannel.followers || [];
       return otherFollowers.includes(currentUser.uid) && myFollowers.includes(otherUser.id);
     }
+
+    window.deleteChatMessage = async (msgId) => {
+      if (!currentUser || !activeChatId || !msgId) return;
+      if (!confirm("Delete this message?")) return;
+      try {
+        await deleteDoc(doc(db, "chats", activeChatId, "messages", msgId));
+      } catch (e) {
+        alert("Could not delete message: " + e.message);
+      }
+    };
 
     document.getElementById('open-messages-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Sign in first!");
@@ -1640,31 +1667,38 @@
 
     function openChatWithUser(otherUser) {
       selectedChatUser = otherUser;
+      activeChatId = [currentUser.uid, otherUser.id].sort().join("_");
       document.getElementById('chat-active-header').textContent = `Chat with ${otherUser.channelName || otherUser.displayName}`;
-      const chatId = [currentUser.uid, otherUser.id].sort().join("_");
       if (unsubscribeMessages) unsubscribeMessages();
 
-      unsubscribeMessages = onSnapshot(collection(db, "chats", chatId, "messages"), (snap) => {
+      unsubscribeMessages = onSnapshot(collection(db, "chats", activeChatId, "messages"), (snap) => {
         const box = document.getElementById('chat-messages-box');
         const msgs = [];
         snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
         msgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        box.innerHTML = msgs.map(m => `
-          <div class="p-2 rounded-lg max-w-[80%] ${m.senderUid === currentUser.uid ? 'bg-blue-600 text-white ml-auto' : 'bg-slate-800 text-slate-200'}">
-            ${m.text}
-          </div>
-        `).join("") || '<p class="text-slate-500">Say hi!</p>';
+        box.innerHTML = msgs.map(m => {
+          const isMine = m.senderUid === currentUser.uid;
+          const canDeleteMsg = isMine || isHeadAdmin();
+          return `
+            <div class="flex items-center gap-1.5 ${isMine ? 'justify-end' : 'justify-start'}">
+              ${canDeleteMsg && isMine ? `<button type="button" onclick="window.deleteChatMessage('${m.id}')" title="Delete message" class="text-[11px] text-rose-400 hover:text-rose-300 px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+              <div class="p-2 rounded-lg max-w-[78%] ${isMine ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-200'}">
+                ${m.text}
+              </div>
+              ${canDeleteMsg && !isMine ? `<button type="button" onclick="window.deleteChatMessage('${m.id}')" title="Delete message" class="text-[11px] text-rose-400 hover:text-rose-300 px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+          `;
+        }).join("") || '<p class="text-slate-500">Say hi!</p>';
         box.scrollTop = box.scrollHeight;
       });
     }
 
     document.getElementById('send-chat-btn').addEventListener('click', async () => {
-      if (!currentUser || !selectedChatUser) return;
+      if (!currentUser || !selectedChatUser || !activeChatId) return;
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
-      const chatId = [currentUser.uid, selectedChatUser.id].sort().join("_");
-      await addDoc(collection(db, "chats", chatId, "messages"), {
+      await addDoc(collection(db, "chats", activeChatId, "messages"), {
         senderUid: currentUser.uid, text, createdAt: Date.now()
       });
       input.value = "";
