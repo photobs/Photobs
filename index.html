@@ -256,11 +256,11 @@
     <!-- FEED MODE & CATEGORIES BAR -->
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 py-2 mt-1 text-xs font-medium">
       <div class="flex items-center gap-2 overflow-x-auto">
-        <button id="feed-explore-btn" class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition">
+        <button id="feed-explore-btn" onclick="window.setFeedMode('explore')" class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition">
           <i class="fa-solid fa-compass mr-1"></i>Explore
         </button>
-        <button id="feed-following-btn" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition">
-          <i class="fa-solid fa-user-check mr-1"></i>Following
+        <button id="feed-following-btn" onclick="window.setFeedMode('following')" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition">
+          <i class="fa-solid fa-user-check mr-1"></i>following
         </button>
         <span class="text-slate-600">|</span>
         <button class="category-btn px-3 py-1.5 rounded-full bg-blue-600 text-white transition" data-cat="all">All</button>
@@ -287,8 +287,8 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="view-creator-follow-btn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white">follow</button>
-          <button id="close-creator-view-btn" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+          <button id="view-creator-follow-btn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-rose-600/20 text-rose-400 border border-rose-500/40">follow</button>
+          <button id="close-creator-view-btn" onclick="window.closeCreatorView()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
             <i class="fa-solid fa-xmark mr-1"></i>All Photos
           </button>
         </div>
@@ -683,11 +683,21 @@
     let activePostAudio = null;
     let newlyUploadedId = null;
     let feedMode = 'explore';
-    let activeCreatorUid = null;
+    let activeCreatorKey = null;
     let currentCategory = 'all';
     let searchQuery = '';
     let uploadedSongDataUrl = "";
     let uploadedSongName = "";
+
+    function getActorKey() {
+      if (currentUser?.uid) return currentUser.uid;
+      let guestId = localStorage.getItem("photobs_guest_id");
+      if (!guestId) {
+        guestId = "guest_" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem("photobs_guest_id", guestId);
+      }
+      return guestId;
+    }
 
     function checkInstalledAppState() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches
@@ -880,14 +890,20 @@
     });
 
     onSnapshot(collection(db, "channels"), (snap) => {
-      allUsersMap = {};
       snap.forEach(d => {
-        allUsersMap[d.id] = { id: d.id, ...d.data() };
+        const remote = d.data();
+        const existing = allUsersMap[d.id] || {};
+        allUsersMap[d.id] = {
+          id: d.id,
+          ...existing,
+          ...remote,
+          followers: Array.from(new Set([...(remote.followers || []), ...(existing.followers || [])]))
+        };
       });
       if (currentUser && allUsersMap[currentUser.uid]) {
         currentChannel = { ...allUsersMap[currentUser.uid] };
       }
-      if (activeCreatorUid) updateCreatorChannelPanel(activeCreatorUid);
+      if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
       renderFilteredPhotos();
     });
 
@@ -957,30 +973,76 @@
       alert("Channel & Profile Pic updated!");
     });
 
-    // WATERMARK DOWNLOAD
-    async function downloadWithWatermark(imageUrl, fileName, watermarkText) {
+    // WATERMARK DOWNLOAD WITH LOGO IN FRONT + CHANNEL NAME + PHOTO BS
+    function loadLogoImage(src) {
+      return new Promise((resolve) => {
+        const logo = new Image();
+        logo.crossOrigin = "anonymous";
+        logo.onload = () => resolve(logo);
+        logo.onerror = () => {
+          if (src !== "image.png") {
+            const fallback = new Image();
+            fallback.crossOrigin = "anonymous";
+            fallback.onload = () => resolve(fallback);
+            fallback.onerror = () => resolve(null);
+            fallback.src = "image.png";
+          } else {
+            resolve(null);
+          }
+        };
+        logo.src = src || "image.png";
+      });
+    }
+
+    async function downloadWithWatermark(imageUrl, fileName, watermarkText, logoSrc) {
       const img = new Image();
       img.crossOrigin = "anonymous";
-      img.onload = () => {
+      img.onload = async () => {
         const canvas = document.createElement('canvas');
         canvas.width = img.width;
         canvas.height = img.height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0);
 
-        const fontSize = Math.max(18, Math.round(canvas.width / 24));
-        ctx.save();
-        ctx.font = `bold ${fontSize}px sans-serif`;
-        ctx.textAlign = "right";
-        ctx.textBaseline = "bottom";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
-        ctx.lineWidth = Math.max(2, Math.round(fontSize / 8));
+        const logoImg = await loadLogoImage(logoSrc);
 
+        const fontSize = Math.max(18, Math.round(canvas.width / 26));
+        const logoSize = Math.max(24, Math.round(fontSize * 1.35));
+        const gap = Math.max(8, Math.round(fontSize * 0.4));
         const padX = Math.round(canvas.width * 0.03);
         const padY = Math.round(canvas.height * 0.03);
-        ctx.strokeText(watermarkText, canvas.width - padX, canvas.height - padY);
-        ctx.fillText(watermarkText, canvas.width - padX, canvas.height - padY);
+
+        ctx.save();
+        ctx.font = `bold ${fontSize}px sans-serif`;
+        const textWidth = ctx.measureText(watermarkText).width;
+        const badgeW = (logoImg ? logoSize + gap : 0) + textWidth + gap * 2;
+        const badgeH = Math.max(logoSize, fontSize) + gap * 1.4;
+        const xStart = canvas.width - padX - badgeW;
+        const yStart = canvas.height - padY - badgeH;
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+        ctx.beginPath();
+        ctx.roundRect(xStart, yStart, badgeW, badgeH, badgeH / 2);
+        ctx.fill();
+
+        let cursorX = xStart + gap;
+        const centerY = yStart + badgeH / 2;
+
+        if (logoImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cursorX + logoSize / 2, centerY, logoSize / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(logoImg, cursorX, centerY - logoSize / 2, logoSize, logoSize);
+          ctx.restore();
+          cursorX += logoSize + gap;
+        }
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.fillText(watermarkText, cursorX, centerY + 1);
         ctx.restore();
 
         const a = document.createElement('a');
@@ -991,41 +1053,53 @@
       img.src = imageUrl;
     }
 
-    // EXPLORE / FOLLOWING TAB SWITCHING ON MAIN PAGE
-    document.getElementById('feed-explore-btn').addEventListener('click', () => {
-      feedMode = 'explore';
-      activeCreatorUid = null;
+    // FEED MODE SWITCHER
+    window.setFeedMode = (mode) => {
+      feedMode = mode;
+      activeCreatorKey = null;
       document.getElementById('creator-channel-panel').classList.add('hidden');
-      document.getElementById('following-summary-strip').classList.add('hidden');
-      document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition";
-      document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition";
+      if (mode === 'explore') {
+        document.getElementById('following-summary-strip').classList.add('hidden');
+        document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition";
+        document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition";
+      } else {
+        document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-semibold transition";
+        document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition";
+      }
       renderFilteredPhotos();
-    });
+    };
 
-    document.getElementById('feed-following-btn').addEventListener('click', () => {
-      if (!currentUser) return alert("Please sign in first!");
-      feedMode = 'following';
-      activeCreatorUid = null;
-      document.getElementById('creator-channel-panel').classList.add('hidden');
-      document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-semibold transition";
-      document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition";
-      renderFilteredPhotos();
-    });
-
-    function openCreatorChannelView(creatorUid) {
-      if (!creatorUid) return;
-      activeCreatorUid = creatorUid;
+    // OPEN CREATOR CHANNEL VIEW WHEN TAPPING NAME OR AVATAR
+    window.openCreatorChannelPanel = (creatorKey, fallbackName, fallbackAvatar, fallbackBio) => {
+      if (!creatorKey) return;
+      activeCreatorKey = creatorKey;
+      if (!allUsersMap[creatorKey]) {
+        allUsersMap[creatorKey] = {
+          id: creatorKey,
+          channelName: fallbackName || "Channel",
+          avatar: fallbackAvatar || "image.png",
+          bio: fallbackBio || "Photobs Creator Channel",
+          followers: []
+        };
+      }
       document.getElementById('creator-channel-panel').classList.remove('hidden');
-      updateCreatorChannelPanel(creatorUid);
+      updateCreatorChannelPanel(creatorKey);
       renderFilteredPhotos();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    function updateCreatorChannelPanel(creatorUid) {
-      const ch = allUsersMap[creatorUid] || {};
-      const postsCount = allPhotos.filter(p => p.uploaderUid === creatorUid).length;
+    window.closeCreatorView = () => {
+      activeCreatorKey = null;
+      document.getElementById('creator-channel-panel').classList.add('hidden');
+      renderFilteredPhotos();
+    };
+
+    function updateCreatorChannelPanel(creatorKey) {
+      const ch = allUsersMap[creatorKey] || {};
+      const postsCount = allPhotos.filter(p => (p.uploaderUid || p.channelName) === creatorKey).length;
       const followers = ch.followers || [];
-      const isFollowing = currentUser ? followers.includes(currentUser.uid) : false;
+      const actor = getActorKey();
+      const isFollowing = followers.includes(actor);
 
       document.getElementById('view-creator-avatar').src = ch.avatar || "image.png";
       document.getElementById('view-creator-name').textContent = ch.channelName || ch.displayName || "Channel";
@@ -1035,15 +1109,45 @@
       const fBtn = document.getElementById('view-creator-follow-btn');
       fBtn.classList.remove('hidden');
       fBtn.textContent = isFollowing ? "following" : "follow";
-      fBtn.className = `px-4 py-1.5 rounded-full text-xs font-bold ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`;
-      fBtn.onclick = () => toggleFollow(creatorUid);
+      fBtn.className = `px-4 py-1.5 rounded-full text-xs font-bold transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}`;
+      fBtn.onclick = () => window.handleFollowClick(creatorKey, ch.channelName, ch.avatar);
     }
 
-    document.getElementById('close-creator-view-btn').addEventListener('click', () => {
-      activeCreatorUid = null;
-      document.getElementById('creator-channel-panel').classList.add('hidden');
+    // INSTANT + PERSISTENT FOLLOW TOGGLE (ALLOWS SELF-FOLLOW TOO)
+    window.handleFollowClick = async (targetKey, fallbackName, fallbackAvatar) => {
+      if (!targetKey) return;
+      const actor = getActorKey();
+
+      if (!allUsersMap[targetKey]) {
+        allUsersMap[targetKey] = {
+          id: targetKey,
+          channelName: fallbackName || "Channel",
+          avatar: fallbackAvatar || "image.png",
+          followers: []
+        };
+      }
+
+      const currentFollowers = new Set(allUsersMap[targetKey].followers || []);
+      const alreadyFollowing = currentFollowers.has(actor);
+      if (alreadyFollowing) {
+        currentFollowers.delete(actor);
+      } else {
+        currentFollowers.add(actor);
+      }
+      allUsersMap[targetKey].followers = Array.from(currentFollowers);
+
+      if (activeCreatorKey === targetKey) updateCreatorChannelPanel(targetKey);
       renderFilteredPhotos();
-    });
+
+      try {
+        await setDoc(doc(db, "channels", targetKey), {
+          id: targetKey,
+          channelName: allUsersMap[targetKey].channelName,
+          avatar: allUsersMap[targetKey].avatar,
+          followers: alreadyFollowing ? arrayRemove(actor) : arrayUnion(actor)
+        }, { merge: true });
+      } catch (e) {}
+    };
 
     // INSTALL BUTTONS
     let deferredPrompt;
@@ -1227,39 +1331,25 @@
       }
     });
 
-    async function toggleFollow(targetUid) {
-      if (!currentUser) return alert("Sign in first!");
-      if (!targetUid) return;
-      const targetRef = doc(db, "channels", targetUid);
-      const targetData = allUsersMap[targetUid] || {};
-      const followers = targetData.followers || [];
-      const alreadyFollowing = followers.includes(currentUser.uid);
-
-      await setDoc(targetRef, {
-        followers: alreadyFollowing ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
-      }, { merge: true });
-    }
-
     function renderFollowingStrip() {
       const strip = document.getElementById('following-summary-strip');
-      if (feedMode !== 'following' || !currentUser) {
+      if (feedMode !== 'following') {
         strip.classList.add('hidden');
         return;
       }
       strip.classList.remove('hidden');
 
+      const actor = getActorKey();
       const allCh = Object.values(allUsersMap);
-      const iFollow = allCh.filter(u => u.id !== currentUser.uid && (u.followers || []).includes(currentUser.uid));
-      const followingMe = allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id));
+      const iFollow = allCh.filter(u => (u.followers || []).includes(actor));
+      const followingMe = currentUser ? allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id)) : [];
 
       document.getElementById('following-summary-counts').textContent = `following ${iFollow.length} • ${followingMe.length} Followers`;
       const chipsRow = document.getElementById('following-chips-row');
       chipsRow.innerHTML = iFollow.length
-        ? iFollow.map(u => `<button type="button" onclick="window.__openCreator('${u.id}')" class="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName}</button>`).join("")
+        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName || u.id}</button>`).join("")
         : '<span class="text-slate-400">You are not following anyone yet. Tap follow on any photo card.</span>';
     }
-
-    window.__openCreator = (uid) => openCreatorChannelView(uid);
 
     function renderFilteredPhotos() {
       const grid = document.getElementById('photo-grid');
@@ -1267,17 +1357,17 @@
 
       renderFollowingStrip();
 
-      const followedUids = new Set(
-        currentUser
-          ? Object.values(allUsersMap)
-              .filter(u => u.id !== currentUser.uid && (u.followers || []).includes(currentUser.uid))
-              .map(u => u.id)
-          : []
+      const actor = getActorKey();
+      const followedKeys = new Set(
+        Object.values(allUsersMap)
+          .filter(u => (u.followers || []).includes(actor))
+          .map(u => u.id)
       );
 
       const filtered = allPhotos.filter(photo => {
-        if (activeCreatorUid && photo.uploaderUid !== activeCreatorUid) return false;
-        if (!activeCreatorUid && feedMode === 'following' && !followedUids.has(photo.uploaderUid)) return false;
+        const creatorKey = photo.uploaderUid || photo.channelName || photo.uploaderName || "creator";
+        if (activeCreatorKey && creatorKey !== activeCreatorKey) return false;
+        if (!activeCreatorKey && feedMode === 'following' && !followedKeys.has(creatorKey)) return false;
 
         const matchCat = currentCategory === 'all' || photo.picCategory === currentCategory;
         const matchSearch =
@@ -1290,20 +1380,24 @@
 
       grid.innerHTML = "";
       if (filtered.length === 0) {
-        grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-10">${feedMode === 'following' ? 'No photos from creators you follow yet.' : 'No photos found!'}</p>`;
+        grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-10">${feedMode === 'following' ? 'No photos from followed accounts yet.' : 'No photos found!'}</p>`;
         return;
       }
 
       filtered.forEach(photo => {
-        const ownerData = allUsersMap[photo.uploaderUid] || {};
+        const creatorKey = photo.uploaderUid || photo.channelName || photo.uploaderName || "creator";
+        const ownerData = allUsersMap[creatorKey] || {};
         const channelName = ownerData.channelName || photo.channelName || photo.uploaderName || "Sudip Mondal";
         const avatar = ownerData.avatar || photo.channelAvatar || "image.png";
         const isOwnerHead = (photo.uploaderEmail || "").toLowerCase() === HEAD_EMAIL;
         const likedBy = photo.likedBy || [];
         const hasLiked = currentUser ? likedBy.includes(currentUser.uid) : false;
         const followers = ownerData.followers || [];
-        const isFollowing = currentUser ? followers.includes(currentUser.uid) : false;
+        const isFollowing = followers.includes(actor);
         const isJustUploaded = photo.id === newlyUploadedId;
+
+        const safeName = encodeURIComponent(channelName);
+        const safeAvatar = encodeURIComponent(avatar);
 
         const card = document.createElement('div');
         card.className = "bg-card rounded-2xl overflow-hidden shadow-xl border border-slate-700/50 flex flex-col relative";
@@ -1320,14 +1414,14 @@
           <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center gap-2 mb-2">
-                <button type="button" class="flex items-center gap-2 min-w-0 text-left creator-touch-btn group">
+                <button type="button" onclick="window.openCreatorChannelPanel('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="flex items-center gap-2 min-w-0 text-left group">
                   <img src="${avatar}" class="w-8 h-8 rounded-full object-cover border border-blue-400/40 shrink-0">
                   <span class="text-xs font-bold text-white group-hover:text-blue-300 truncate flex items-center gap-1">
                     <span class="truncate">${channelName}</span>
                     ${isOwnerHead ? '<span class="px-1.5 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
                   </span>
                 </button>
-                <button type="button" class="follow-btn px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
+                <button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
                   ${isFollowing ? 'following' : 'follow'}
                 </button>
               </div>
@@ -1374,11 +1468,6 @@
           </div>
         `;
 
-        const creatorTouch = card.querySelector('.creator-touch-btn');
-        if (creatorTouch && photo.uploaderUid) {
-          creatorTouch.addEventListener('click', () => openCreatorChannelView(photo.uploaderUid));
-        }
-
         card.querySelector('.preview-trigger').addEventListener('click', async () => {
           lightboxImg.src = photo.imageUrl;
           lightboxModal.classList.remove('hidden');
@@ -1406,14 +1495,6 @@
           });
         }
 
-        const followBtn = card.querySelector('.follow-btn');
-        if (followBtn) {
-          followBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (photo.uploaderUid) toggleFollow(photo.uploaderUid);
-          });
-        }
-
         card.querySelector('.like-btn').addEventListener('click', async () => {
           if (!currentUser) return alert("Sign in with Google to like!");
           const docRef = doc(db, "photos", photo.id);
@@ -1438,7 +1519,7 @@
         });
 
         card.querySelector('.watermark-download-btn').addEventListener('click', () => {
-          downloadWithWatermark(photo.imageUrl, photo.picName, `${channelName} • Photobs`);
+          downloadWithWatermark(photo.imageUrl, photo.picName, `${channelName} • Photobs`, avatar || "image.png");
         });
 
         card.querySelector('.delete-btn').addEventListener('click', async () => {
@@ -1486,7 +1567,7 @@
           return tb - ta;
         });
         allPhotos = list;
-        if (activeCreatorUid) updateCreatorChannelPanel(activeCreatorUid);
+        if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
         renderFilteredPhotos();
         newlyUploadedId = null;
       }, (err) => {
