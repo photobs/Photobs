@@ -33,7 +33,7 @@
       border: 1px solid #e2e8f0;
     }
     .bg-card {
-      background-color: rgba(23, 33, 56, 0.88);
+      background-color: rgba(23, 33, 56, 0.9);
       backdrop-filter: blur(10px);
     }
 
@@ -70,10 +70,10 @@
     }
     .official-stamp {
       position: absolute;
-      bottom: 12px;
-      right: 12px;
-      width: 72px;
-      height: 72px;
+      bottom: 10px;
+      right: 10px;
+      width: 64px;
+      height: 64px;
       pointer-events: none;
       z-index: 20;
       opacity: 0.92;
@@ -102,14 +102,14 @@
     ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
   </style>
 </head>
-<body class="transition-colors duration-300 flex flex-col relative min-h-screen pb-20 md:pb-6">
+<body class="transition-colors duration-300 flex flex-col relative min-h-screen pb-16 md:pb-5">
 
   <!-- SPLASH SCREEN -->
   <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white transition-opacity duration-700 px-4">
     <div class="text-center max-w-2xl w-full flex flex-col items-center">
-      <img src="image.png" alt="Photobs Logo" class="w-20 h-20 rounded-3xl object-cover border border-blue-400/40 mb-5 shadow-xl">
-      <h1 id="typewriter-welcome" class="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent typewriter-cursor min-h-[3rem]"></h1>
-      <p id="creator-fade-text" class="text-sm sm:text-lg text-slate-300 font-medium mt-3 opacity-0">
+      <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl object-cover border border-blue-400/40 mb-4 shadow-xl">
+      <h1 id="typewriter-welcome" class="text-2xl sm:text-4xl font-extrabold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent typewriter-cursor min-h-[2.5rem]"></h1>
+      <p id="creator-fade-text" class="text-xs sm:text-base text-slate-300 font-medium mt-2 opacity-0">
         Created by Souptik Panda
       </p>
     </div>
@@ -117,12 +117,12 @@
 
   <!-- SIGN-IN GATE -->
   <div id="auth-gate-modal" class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/95 backdrop-blur-lg px-4 hidden">
-    <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl">
-      <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mx-auto mb-4 border border-blue-500/40 object-cover">
-      <h2 class="text-2xl font-extrabold text-white mb-2">Welcome to Photobs</h2>
-      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to use your channel, following feed, stories, messages, likes, and photo studio.</p>
-      <button id="gate-google-btn" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center gap-3 shadow-lg transition">
-        <i class="fa-brands fa-google text-lg"></i>
+    <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-2xl p-6 text-center shadow-2xl">
+      <img src="image.png" alt="Photobs Logo" class="w-14 h-14 rounded-2xl mx-auto mb-3 border border-blue-500/40 object-cover">
+      <h2 class="text-xl font-extrabold text-white mb-1.5">Welcome to Photobs</h2>
+      <p class="text-xs text-slate-400 mb-5">Sign in with your Google account to access your channel, following feed, stories, messages, likes, and photo studio.</p>
+      <button id="gate-google-btn" class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center gap-2.5 shadow-lg transition text-sm">
+        <i class="fa-brands fa-google"></i>
         <span>Sign in with Google</span>
       </button>
     </div>
@@ -130,118 +130,124 @@
 
   <!-- TUNE SELECTION MODAL -->
   <div id="tune-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
-      <h3 class="text-xl font-bold mb-2 text-center text-blue-400">Select a Tune</h3>
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
+      <h3 class="text-lg font-bold mb-1.5 text-center text-blue-400">Select a Tune</h3>
       <p class="text-xs text-slate-400 text-center mb-4">Choose a tune to play after uploading. Tune 1 is selected by default.</p>
-      <div class="space-y-3 mb-5">
-        <div class="flex items-center justify-between p-3 bg-slate-800 rounded-xl border border-slate-700">
-          <div class="flex items-center gap-3">
+      <div class="space-y-2.5 mb-4">
+        <div class="flex items-center justify-between p-2.5 bg-slate-800 rounded-xl border border-slate-700">
+          <div class="flex items-center gap-2.5">
             <input type="radio" name="tune-choice" value="tune1.mp3" id="tune1-radio" checked class="w-4 h-4 text-blue-600">
-            <label for="tune1-radio" class="text-sm font-semibold cursor-pointer">Tune 1</label>
+            <label for="tune1-radio" class="text-xs font-semibold cursor-pointer">Tune 1</label>
           </div>
-          <button type="button" onclick="playTunePreview('tune1.mp3', this)" class="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
+          <button type="button" onclick="playTunePreview('tune1.mp3', this)" class="px-2.5 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
             <i class="fa-solid fa-play"></i> Play
           </button>
         </div>
-        <div class="flex items-center justify-between p-3 bg-slate-800 rounded-xl border border-slate-700">
-          <div class="flex items-center gap-3">
+        <div class="flex items-center justify-between p-2.5 bg-slate-800 rounded-xl border border-slate-700">
+          <div class="flex items-center gap-2.5">
             <input type="radio" name="tune-choice" value="tune2.mp3" id="tune2-radio" class="w-4 h-4 text-blue-600">
-            <label for="tune2-radio" class="text-sm font-semibold cursor-pointer">Tune 2</label>
+            <label for="tune2-radio" class="text-xs font-semibold cursor-pointer">Tune 2</label>
           </div>
-          <button type="button" onclick="playTunePreview('tune2.mp3', this)" class="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
+          <button type="button" onclick="playTunePreview('tune2.mp3', this)" class="px-2.5 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
             <i class="fa-solid fa-play"></i> Play
           </button>
         </div>
-        <div class="flex items-center justify-between p-3 bg-slate-800 rounded-xl border border-slate-700">
-          <div class="flex items-center gap-3">
+        <div class="flex items-center justify-between p-2.5 bg-slate-800 rounded-xl border border-slate-700">
+          <div class="flex items-center gap-2.5">
             <input type="radio" name="tune-choice" value="tune3.mp3" id="tune3-radio" class="w-4 h-4 text-blue-600">
-            <label for="tune3-radio" class="text-sm font-semibold cursor-pointer">Tune 3</label>
+            <label for="tune3-radio" class="text-xs font-semibold cursor-pointer">Tune 3</label>
           </div>
-          <button type="button" onclick="playTunePreview('tune3.mp3', this)" class="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
+          <button type="button" onclick="playTunePreview('tune3.mp3', this)" class="px-2.5 py-1 text-xs bg-blue-600 hover:bg-blue-700 rounded-lg text-white">
             <i class="fa-solid fa-play"></i> Play
           </button>
         </div>
       </div>
-      <div class="flex items-center justify-end gap-3">
-        <button type="button" id="cancel-tune-btn" class="px-4 py-2 text-sm rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300">Cancel</button>
-        <button type="button" id="save-tune-btn" class="px-5 py-2 text-sm rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Save Tune</button>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="cancel-tune-btn" class="px-3.5 py-1.5 text-xs rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300">Cancel</button>
+        <button type="button" id="save-tune-btn" class="px-4 py-1.5 text-xs rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Save Tune</button>
       </div>
     </div>
   </div>
 
   <!-- UPLOAD SUCCESS POPUP -->
   <div id="upload-success-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden px-4 pointer-events-none">
-    <div id="upload-success-box" class="bg-slate-900 border border-blue-500/50 p-8 rounded-3xl shadow-2xl text-center transform scale-50 opacity-0 transition">
-      <i class="fa-solid fa-circle-check text-emerald-400 text-6xl mb-4"></i>
-      <h2 id="success-msg-title" class="text-2xl md:text-4xl font-extrabold text-white tracking-wide"></h2>
+    <div id="upload-success-box" class="bg-slate-900 border border-blue-500/50 p-6 rounded-2xl shadow-2xl text-center transform scale-50 opacity-0 transition">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-5xl mb-3"></i>
+      <h2 id="success-msg-title" class="text-xl md:text-2xl font-extrabold text-white tracking-wide"></h2>
+    </div>
+  </div>
+
+  <!-- CLIDEO RETURN BANNER -->
+  <div id="clideo-return-banner" class="hidden fixed top-16 inset-x-0 z-40 px-4">
+    <div class="max-w-2xl mx-auto bg-emerald-950/95 border border-emerald-400/50 text-emerald-100 rounded-xl px-4 py-2.5 shadow-xl flex items-center justify-between gap-3 text-xs">
+      <span><i class="fa-solid fa-rotate-left mr-1.5 text-emerald-300"></i>Welcome back to Photobs! Ready to upload your exported video story or photo.</span>
+      <button type="button" onclick="document.getElementById('clideo-return-banner').classList.add('hidden')" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img src="image.png" alt="Photobs Logo" class="w-10 h-10 rounded-xl shadow-md object-cover border border-blue-500/30">
-        <div>
-          <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Photobs</span>
-          <span id="head-badge-top" class="hidden ml-2 px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>
-        </div>
+  <header class="sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <img src="image.png" alt="Photobs Logo" class="w-8 h-8 rounded-lg shadow-md object-cover border border-blue-500/30">
+        <span class="text-lg font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Photobs</span>
+        <span id="head-badge-top" class="hidden px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>
       </div>
 
-      <div class="flex-1 max-w-md mx-2">
+      <div class="flex-1 max-w-md mx-1">
         <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
           <input type="text" id="search-input" placeholder="Search photos, channels or categories..."
-            class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-slate-800/80 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-slate-400">
+            class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full bg-slate-800/80 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-slate-400">
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="install-mobile-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
-          <i class="fa-solid fa-mobile-screen"></i> <span>Install for Mobile</span>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="install-mobile-btn" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          <i class="fa-solid fa-mobile-screen"></i> <span>Install Mobile</span>
         </button>
-        <button id="install-pc-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
-          <i class="fa-solid fa-laptop"></i> <span>Install for PC</span>
+        <button id="install-pc-btn" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+          <i class="fa-solid fa-laptop"></i> <span>Install PC</span>
         </button>
-        <button id="open-editor-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition">
+        <button id="open-editor-btn" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition">
           <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Photo Studio</span>
         </button>
-        <a id="open-video-editor-link" href="https://clideo.com/editor/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition">
+        <button type="button" id="open-video-editor-btn" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition">
           <i class="fa-solid fa-film"></i> <span>Video Editor</span>
-        </a>
-        <button id="open-messages-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition">
+        </button>
+        <button id="open-messages-btn" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition">
           <i class="fa-regular fa-paper-plane"></i> <span>Messages</span>
         </button>
-        <button id="open-analytics-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition">
+        <button id="open-analytics-btn" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition">
           <i class="fa-solid fa-chart-line"></i> <span>Analytics</span>
         </button>
-        <button id="theme-toggle-btn" title="Toggle Theme" class="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition border border-slate-700">
+        <button id="theme-toggle-btn" title="Toggle Theme" class="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition border border-slate-700 text-xs">
           <i id="theme-icon" class="fa-solid fa-sun text-yellow-400"></i>
         </button>
       </div>
     </div>
 
     <!-- CHANNEL BAR & GOOGLE PROFILE -->
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/60 mt-2">
-      <div id="active-channel-strip" class="flex items-center gap-2 text-xs text-slate-300">
-        <button type="button" onclick="window.openMyChannelView()" class="flex items-center gap-2 text-left hover:text-blue-300">
-          <img id="channel-strip-avatar" src="image.png" class="w-6 h-6 rounded-full object-cover border border-slate-600">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/60 mt-1.5">
+      <div id="active-channel-strip" class="flex items-center gap-2 text-xs text-slate-300 flex-wrap">
+        <button type="button" onclick="window.openMyChannelView()" class="flex items-center gap-1.5 text-left hover:text-blue-300">
+          <img id="channel-strip-avatar" src="image.png" class="w-5 h-5 rounded-full object-cover border border-slate-600">
           <span id="channel-strip-name" class="font-bold text-white">Channel</span>
         </button>
-        <span id="channel-strip-link-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-blue-300"></span>
-        <button id="open-profile-btn" class="ml-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300 border border-slate-700">
+        <div id="channel-strip-links-badge" class="flex items-center gap-1.5 flex-wrap"></div>
+        <button id="open-profile-btn" class="px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300 border border-slate-700">
           <i class="fa-solid fa-user-pen mr-1"></i>Edit Channel & Profile Pic
         </button>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="google-login-btn" class="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition">
+        <button id="google-login-btn" class="flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition">
           <i class="fa-brands fa-google"></i> <span>Sign in with Google</span>
         </button>
-        <div id="user-profile-nav" class="hidden items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">
-          <img id="nav-user-photo" src="" alt="User" class="w-7 h-7 rounded-full object-cover">
-          <span id="nav-user-name" class="text-xs font-bold text-white truncate max-w-[140px]"></span>
-          <button id="google-logout-btn" title="Logout" class="text-xs text-red-400 hover:text-red-300 ml-1">
+        <div id="user-profile-nav" class="hidden items-center gap-2 bg-slate-800 border border-slate-700 px-2.5 py-0.5 rounded-full">
+          <img id="nav-user-photo" src="" alt="User" class="w-6 h-6 rounded-full object-cover">
+          <span id="nav-user-name" class="text-xs font-bold text-white truncate max-w-[130px]"></span>
+          <button id="google-logout-btn" title="Logout" class="text-xs text-red-400 hover:text-red-300">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
@@ -249,131 +255,146 @@
     </div>
 
     <!-- FEED MODE & CATEGORIES BAR -->
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 py-2 mt-1 text-xs font-medium">
-      <div class="flex items-center gap-2 overflow-x-auto">
-        <button id="feed-explore-btn" onclick="window.setFeedMode('explore')" class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition">
-          <i class="fa-solid fa-compass mr-1"></i>Explore
-        </button>
-        <button id="feed-following-btn" onclick="window.setFeedMode('following')" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition">
-          <i class="fa-solid fa-user-check mr-1"></i>following
-        </button>
-        <button id="feed-mychannel-btn" onclick="window.openMyChannelView()" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-500/30 font-semibold transition">
-          <i class="fa-solid fa-tv mr-1"></i>Channel
-        </button>
-        <span class="text-slate-600">|</span>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-blue-600 text-white transition" data-cat="all">All</button>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="nature">Nature</button>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="sports">Sports</button>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="technology">Technology</button>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="people">People</button>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="travel">Travel</button>
-        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="others">Others</button>
-      </div>
+    <div class="max-w-7xl mx-auto flex items-center gap-1.5 py-1.5 mt-1 text-xs font-medium overflow-x-auto">
+      <button id="feed-explore-btn" onclick="window.setFeedMode('explore')" class="px-3 py-1 rounded-full bg-indigo-600 text-white font-semibold transition shrink-0">
+        <i class="fa-solid fa-compass mr-1"></i>Explore
+      </button>
+      <button id="feed-following-btn" onclick="window.setFeedMode('following')" class="px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition shrink-0">
+        <i class="fa-solid fa-user-check mr-1"></i>Following
+      </button>
+      <button id="feed-mychannel-btn" onclick="window.openMyChannelView()" class="px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-500/30 font-semibold transition shrink-0">
+        <i class="fa-solid fa-tv mr-1"></i>Channel
+      </button>
+      <span class="text-slate-600 shrink-0">|</span>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-blue-600 text-white transition shrink-0" data-cat="all">All</button>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition shrink-0" data-cat="nature">Nature</button>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition shrink-0" data-cat="sports">Sports</button>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition shrink-0" data-cat="technology">Technology</button>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition shrink-0" data-cat="people">People</button>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition shrink-0" data-cat="travel">Travel</button>
+      <button class="category-btn px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition shrink-0" data-cat="others">Others</button>
     </div>
   </header>
 
   <!-- MAIN GALLERY AREA -->
-  <main class="max-w-7xl mx-auto px-4 py-4 flex-1 w-full">
+  <main class="max-w-7xl mx-auto px-3 py-3 flex-1 w-full">
 
-    <!-- INSTAGRAM-STYLE CHANNEL PROFILE + COMPACT STORIES -->
-    <section id="creator-channel-panel" class="hidden mb-6 bg-card border border-slate-800 rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/70">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full story-ring shrink-0">
+    <!-- COMPACT INSTAGRAM-STYLE CHANNEL PROFILE + STORIES -->
+    <section id="creator-channel-panel" class="hidden mb-4 bg-card border border-slate-800 rounded-2xl p-3.5">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/70">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-full story-ring shrink-0">
             <img id="view-creator-avatar" src="image.png" class="w-full h-full rounded-full object-cover border-2 border-slate-950">
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 id="view-creator-name" class="text-lg sm:text-xl font-extrabold text-white">Creator Channel</h2>
-              <span id="view-creator-head-badge" class="hidden px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>
+              <h2 id="view-creator-name" class="text-base sm:text-lg font-extrabold text-white">Creator Channel</h2>
+              <span id="view-creator-head-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>
             </div>
-            <div id="view-creator-stats" class="flex items-center gap-4 text-xs sm:text-sm text-slate-200 mt-1.5 font-semibold"></div>
-            <p id="view-creator-bio" class="text-xs text-slate-300 mt-1.5"></p>
-            <div id="view-creator-link-row" class="mt-1 text-xs text-blue-400"></div>
+            <div id="view-creator-stats" class="flex items-center gap-3 text-xs text-slate-200 mt-1 font-semibold"></div>
+            <p id="view-creator-bio" class="text-xs text-slate-300 mt-1"></p>
+            <div id="view-creator-links-row" class="mt-1.5 flex flex-wrap gap-2 text-xs"></div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" id="view-creator-add-story-btn" onclick="document.getElementById('add-story-trigger-btn').click()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-600 hover:bg-pink-700 text-white transition">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" id="view-creator-add-story-btn" onclick="document.getElementById('add-story-trigger-btn').click()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-pink-600 hover:bg-pink-700 text-white transition">
             <i class="fa-solid fa-plus mr-1"></i>Story
           </button>
-          <button type="button" id="view-creator-edit-btn" onclick="document.getElementById('open-profile-btn').click()" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          <button type="button" id="view-creator-edit-btn" onclick="document.getElementById('open-profile-btn').click()" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
             Edit profile
           </button>
-          <button type="button" id="view-creator-follow-btn" class="hidden px-4 py-1.5 rounded-lg text-xs font-bold bg-rose-600/20 text-rose-400 border border-rose-500/40">follow</button>
-          <button type="button" id="close-creator-view-btn" onclick="window.closeCreatorView()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+          <button type="button" id="view-creator-follow-btn" class="hidden px-3 py-1 rounded-lg text-xs font-bold bg-rose-600/20 text-rose-400 border border-rose-500/40">follow</button>
+          <button type="button" id="close-creator-view-btn" onclick="window.closeCreatorView()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
             <i class="fa-solid fa-xmark mr-1"></i>Explore
           </button>
         </div>
       </div>
 
       <!-- COMPACT STORY HIGHLIGHTS INSIDE CHANNEL PAGE -->
-      <div class="pt-3">
-        <div class="flex items-center gap-2.5 overflow-x-auto pb-1" id="channel-stories-row"></div>
+      <div class="pt-2.5">
+        <div class="flex items-center gap-2.5 overflow-x-auto pb-0.5" id="channel-stories-row"></div>
       </div>
     </section>
 
-    <!-- HIDDEN STORY TRIGGER FOR REUSE -->
     <button type="button" id="add-story-trigger-btn" class="hidden"></button>
 
-    <section id="following-summary-strip" class="hidden mb-5 bg-card border border-amber-500/30 rounded-2xl p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <h3 class="text-sm font-bold text-amber-300"><i class="fa-solid fa-user-check mr-1.5"></i>Following Feed</h3>
-        <span id="following-summary-counts" class="text-xs text-slate-300"></span>
+    <section id="following-summary-strip" class="hidden mb-4 bg-card border border-amber-500/30 rounded-xl p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <h3 class="text-xs font-bold text-amber-300"><i class="fa-solid fa-user-check mr-1"></i>Following Feed</h3>
+        <span id="following-summary-counts" class="text-[11px] text-slate-300"></span>
       </div>
-      <div id="following-chips-row" class="flex flex-wrap gap-2 text-xs"></div>
+      <div id="following-chips-row" class="flex flex-wrap gap-1.5 text-xs"></div>
     </section>
 
-    <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
   </main>
 
-  <!-- MOBILE DEDICATED BOTTOM BAR (FOLLOWING, CHANNEL, EXPLORE, +) -->
-  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex items-center justify-around">
-    <button type="button" onclick="window.setFeedMode('following')" class="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-amber-300 px-2 py-1">
-      <i class="fa-solid fa-user-check text-base"></i>
+  <!-- MOBILE DEDICATED BOTTOM BAR -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-3 py-1.5 flex items-center justify-around">
+    <button type="button" onclick="window.setFeedMode('following')" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-amber-300 px-2 py-0.5">
+      <i class="fa-solid fa-user-check text-sm"></i>
       <span>Following</span>
     </button>
-    <button type="button" onclick="window.openMyChannelView()" class="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-blue-300 px-2 py-1">
-      <i class="fa-solid fa-tv text-base"></i>
+    <button type="button" onclick="window.openMyChannelView()" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-blue-300 px-2 py-0.5">
+      <i class="fa-solid fa-tv text-sm"></i>
       <span>Channel</span>
     </button>
-    <button type="button" onclick="window.setFeedMode('explore')" class="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-indigo-300 px-2 py-1">
-      <i class="fa-solid fa-compass text-base"></i>
+    <button type="button" onclick="window.setFeedMode('explore')" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-indigo-300 px-2 py-0.5">
+      <i class="fa-solid fa-compass text-sm"></i>
       <span>Explore</span>
     </button>
-    <button type="button" onclick="document.getElementById('open-upload-modal-btn').click()" class="w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center text-xl">
+    <button type="button" onclick="document.getElementById('open-upload-modal-btn').click()" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center text-lg">
       <i class="fa-solid fa-plus"></i>
     </button>
   </nav>
 
   <!-- DESKTOP FLOATING BUTTONS -->
-  <div class="hidden md:flex fixed bottom-6 right-6 z-20 flex-col items-center gap-2">
-    <button id="open-tune-modal-btn" title="Change Background Tune" class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-400 border border-slate-700 shadow-lg flex items-center justify-center text-base transition-transform hover:scale-105">
+  <div class="hidden md:flex fixed bottom-5 right-5 z-20 flex-col items-center gap-2">
+    <button id="open-tune-modal-btn" title="Change Background Tune" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-400 border border-slate-700 shadow-lg flex items-center justify-center text-sm transition-transform hover:scale-105">
       <i class="fa-solid fa-headphones"></i>
     </button>
-    <button id="open-upload-modal-btn" title="Upload Photo" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
+    <button id="open-upload-modal-btn" title="Upload Photo" class="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl flex items-center justify-center text-xl transition-transform hover:scale-105">
       <i class="fa-solid fa-plus"></i>
     </button>
   </div>
 
-  <!-- ADD VIDEO STORY MODAL -->
-  <div id="story-upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-2"></i>Post Channel Video Story</h3>
-        <button id="close-story-upload-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+  <!-- CLIDEO PRE-LAUNCH NOTICE MODAL -->
+  <div id="clideo-notice-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-rose-500/40 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
+      <h3 class="text-base font-bold text-rose-400 mb-2"><i class="fa-solid fa-film mr-1.5"></i>Opening Clideo Video Editor</h3>
+      <p class="text-xs text-slate-300 leading-relaxed mb-3">
+        You are about to open Clideo Editor. After exporting your edited video on Clideo, come back to Photobs to post it to your channel story or photo feed.
+      </p>
+      <p class="text-[11px] text-amber-300/90 mb-4">
+        Note: Browser security requires you to sign in directly on Clideo and manage browser notification settings yourself.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancel-clideo-btn" class="px-3.5 py-1.5 text-xs rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300">Cancel</button>
+        <button type="button" id="confirm-clideo-btn" class="px-4 py-1.5 text-xs rounded-lg bg-rose-600 hover:bg-rose-700 font-semibold text-white">Continue to Clideo</button>
       </div>
-      <div class="space-y-3 text-sm">
+    </div>
+  </div>
+
+  <!-- ADD VIDEO STORY MODAL (WITH AUTO 12MB COMPRESSOR) -->
+  <div id="story-upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-1.5"></i>Post Channel Video Story (Max 12 MB)</h3>
+        <button id="close-story-upload-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Choose Short Video</label>
+          <label class="block text-slate-400 mb-1">Choose Video (Auto-compressed to fit under 12 MB)</label>
           <input type="file" id="story-video-file" accept="video/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-2 text-slate-300">
+          <p id="story-compress-status" class="text-[11px] text-emerald-300 mt-1"></p>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Story Caption</label>
+          <label class="block text-slate-400 mb-1">Story Caption</label>
           <input type="text" id="story-caption-input" placeholder="Write a quick story caption..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="publish-story-btn" class="px-5 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 font-semibold text-white">Post Story</button>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="publish-story-btn" class="px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 font-semibold text-white">Post Story</button>
         </div>
       </div>
     </div>
@@ -381,10 +402,10 @@
 
   <!-- VIEW VIDEO STORY MODAL -->
   <div id="story-viewer-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md hidden px-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl text-white relative">
-      <div class="flex items-center justify-between p-3 bg-slate-950/90 border-b border-slate-800">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl text-white relative">
+      <div class="flex items-center justify-between p-2.5 bg-slate-950/90 border-b border-slate-800">
         <div class="flex items-center gap-2 min-w-0">
-          <img id="story-viewer-avatar" src="image.png" class="w-8 h-8 rounded-full object-cover border border-pink-400">
+          <img id="story-viewer-avatar" src="image.png" class="w-7 h-7 rounded-full object-cover border border-pink-400">
           <div class="min-w-0">
             <p id="story-viewer-channel" class="text-xs font-bold text-white truncate"></p>
             <p id="story-viewer-caption" class="text-[11px] text-slate-400 truncate"></p>
@@ -392,75 +413,75 @@
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="delete-story-btn" class="hidden text-rose-400 hover:text-rose-300 text-xs px-2 py-1" title="Delete Story"><i class="fa-solid fa-trash"></i></button>
-          <button type="button" id="close-story-viewer-btn" class="text-slate-300 hover:text-white text-lg px-1"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" id="close-story-viewer-btn" class="text-slate-300 hover:text-white text-base px-1"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
-      <div class="bg-black flex items-center justify-center aspect-[9/16] max-h-[72vh]">
+      <div class="bg-black flex items-center justify-center aspect-[9/16] max-h-[70vh]">
         <video id="story-viewer-video" class="w-full h-full object-contain" controls playsinline autoplay></video>
       </div>
     </div>
   </div>
 
-  <!-- CHANNEL & PROFILE PIC MODAL -->
+  <!-- CHANNEL & PROFILE PIC MODAL (MULTI-LINK BIO) -->
   <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold">My Channel & Profile Pic</h3>
-        <button id="close-profile-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold">My Channel & Profile Pic</h3>
+        <button id="close-profile-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <div class="space-y-3 text-sm">
+      <div class="space-y-2.5 text-xs">
         <div class="flex items-center gap-3">
-          <img id="profile-preview-img" src="image.png" class="w-14 h-14 rounded-full object-cover border border-blue-400/50">
+          <img id="profile-preview-img" src="image.png" class="w-12 h-12 rounded-full object-cover border border-blue-400/50">
           <div class="flex-1">
-            <label class="block text-xs text-slate-400 mb-1">Upload Profile Pic from Device</label>
+            <label class="block text-slate-400 mb-1">Upload Profile Pic from Device</label>
             <input type="file" id="profile-pic-file" accept="image/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-1.5 text-slate-300">
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Or Profile Photo URL</label>
-          <input type="text" id="profile-avatar-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+          <label class="block text-slate-400 mb-1">Or Profile Photo URL</label>
+          <input type="text" id="profile-avatar-url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white">
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Channel Name</label>
-          <input type="text" id="profile-channel-name" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+          <label class="block text-slate-400 mb-1">Channel Name</label>
+          <input type="text" id="profile-channel-name" class="w-full px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white">
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Bio</label>
-          <textarea id="profile-bio" rows="2" placeholder="Write about your channel..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white"></textarea>
+          <label class="block text-slate-400 mb-1">Bio</label>
+          <textarea id="profile-bio" rows="2" placeholder="Write about your channel..." class="w-full px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white"></textarea>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Social Link (Auto Logo Detected)</label>
-          <input type="text" id="profile-social-link" placeholder="https://youtube.com/... or instagram.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
-          <div id="detected-link-preview" class="mt-2 text-xs text-blue-300 flex items-center gap-2"></div>
+          <label class="block text-slate-400 mb-1">Social Links (Multiple links allowed - one per line or comma separated)</label>
+          <textarea id="profile-social-links" rows="2" placeholder="https://youtube.com/@SouptikPandaOfficial&#10;https://instagram.com/souptikpanda_official" class="w-full px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white"></textarea>
+          <div id="detected-links-preview" class="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-blue-300"></div>
         </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button id="save-profile-btn" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold">Save Channel</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="save-profile-btn" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold">Save Channel</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- UPLOAD MODAL -->
+  <!-- UPLOAD PHOTO MODAL -->
   <div id="upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 bg-card w-full max-w-lg rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <h3 class="text-xl font-bold mb-4 text-white">Upload New Photo</h3>
-      <form id="upload-form" class="space-y-4 text-slate-200">
+    <div class="bg-slate-900 border border-slate-700 bg-card w-full max-w-lg rounded-2xl p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <h3 class="text-lg font-bold mb-3 text-white">Upload New Photo</h3>
+      <form id="upload-form" class="space-y-3 text-slate-200 text-xs">
         <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Choose Photo</label>
-          <input type="file" id="file-input" accept="image/*" required class="w-full text-sm border rounded-lg p-2 bg-slate-800 border-slate-700 text-slate-300">
+          <label class="block font-semibold uppercase mb-1">Choose Photo</label>
+          <input type="file" id="file-input" accept="image/*" required class="w-full border rounded-lg p-1.5 bg-slate-800 border-slate-700 text-slate-300">
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Add Song / Music from Device (Optional)</label>
-          <input type="file" id="song-file-input" accept="audio/*" class="w-full text-sm border rounded-lg p-2 bg-slate-800 border-slate-700 text-slate-300">
+          <label class="block font-semibold uppercase mb-1">Add Song / Music from Device (Optional)</label>
+          <input type="file" id="song-file-input" accept="audio/*" class="w-full border rounded-lg p-1.5 bg-slate-800 border-slate-700 text-slate-300">
           <p id="selected-song-label" class="text-[11px] text-blue-300 mt-1"></p>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Picture Name</label>
-          <input type="text" id="pic-name" placeholder="Photo Title" required class="w-full px-3 py-2 text-sm border rounded-lg bg-slate-800 border-slate-700 text-white">
+          <label class="block font-semibold uppercase mb-1">Picture Name</label>
+          <input type="text" id="pic-name" placeholder="Photo Title" required class="w-full px-3 py-1.5 border rounded-lg bg-slate-800 border-slate-700 text-white">
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Category</label>
-          <select id="pic-category" class="w-full px-3 py-2 text-sm border rounded-lg bg-slate-800 border-slate-700 text-white">
+          <label class="block font-semibold uppercase mb-1">Category</label>
+          <select id="pic-category" class="w-full px-3 py-1.5 border rounded-lg bg-slate-800 border-slate-700 text-white">
             <option value="nature">Nature</option>
             <option value="sports">Sports</option>
             <option value="technology">Technology</option>
@@ -470,12 +491,12 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Description</label>
-          <textarea id="pic-desc" rows="3" placeholder="Write description..." class="w-full px-3 py-2 text-sm border rounded-lg bg-slate-800 border-slate-700 text-white"></textarea>
+          <label class="block font-semibold uppercase mb-1">Description</label>
+          <textarea id="pic-desc" rows="2" placeholder="Write description..." class="w-full px-3 py-1.5 border rounded-lg bg-slate-800 border-slate-700 text-white"></textarea>
         </div>
-        <div class="flex items-center justify-end gap-3 pt-3">
-          <button type="button" id="close-upload-modal-btn" class="px-4 py-2 text-sm rounded-lg border border-slate-700 hover:bg-slate-800">Cancel</button>
-          <button type="submit" id="add-photo-btn" class="px-5 py-2 text-sm rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Upload Photo</button>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="close-upload-modal-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800">Cancel</button>
+          <button type="submit" id="add-photo-btn" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Upload Photo</button>
         </div>
       </form>
     </div>
@@ -483,68 +504,76 @@
 
   <!-- PHOTO STUDIO MODAL -->
   <div id="editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-xl font-bold text-purple-400"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Photo Studio Editor</h3>
-        <button id="close-editor-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl p-5 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h3 class="text-lg font-bold text-purple-400"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Photo Studio</h3>
+          <p class="text-xs font-semibold text-purple-200">Edit with AI or Generate new photos with AI</p>
+        </div>
+        <button id="close-editor-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
-      <div id="special-editor-message" class="hidden mb-4 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-600/20 border border-amber-400/50 text-amber-200 font-bold text-center text-sm md:text-base">
-        You are free for using your tool , Souptik Panda select you
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-slate-950 rounded-xl p-3 border border-slate-800 flex flex-col items-center justify-center min-h-[300px]">
-          <canvas id="editor-canvas" class="max-w-full max-h-[340px] rounded-lg"></canvas>
-          <p id="editor-placeholder" class="text-xs text-slate-400 mt-2">Select a photo to see live edit preview</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+        <div class="bg-slate-950 rounded-xl p-3 border border-slate-800 flex flex-col items-center justify-center min-h-[260px]">
+          <canvas id="editor-canvas" class="max-w-full max-h-[300px] rounded-lg"></canvas>
+          <p id="editor-placeholder" class="text-xs text-slate-400 mt-2">Select a photo or generate one to preview</p>
         </div>
 
-        <div class="space-y-3 text-xs">
+        <div class="space-y-2.5 text-xs">
           <div>
             <label class="block text-slate-400 mb-1">Select Photo</label>
-            <input type="file" id="editor-file-input" accept="image/*" class="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+            <input type="file" id="editor-file-input" accept="image/*" class="w-full p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
           </div>
 
-          <div>
-            <label class="block text-slate-400 mb-1">Quick Looks</label>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="applyEditorPreset('normal')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Normal</button>
-              <button type="button" onclick="applyEditorPreset('vivid')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Vivid</button>
-              <button type="button" onclick="applyEditorPreset('cinema')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Cinema</button>
-              <button type="button" onclick="applyEditorPreset('bw')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">B&W</button>
-              <button type="button" onclick="applyEditorPreset('warm')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Warm</button>
+          <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2">
+            <label class="block text-purple-300 font-semibold">Edit with AI or Generate new photos with AI</label>
+            <input type="text" id="ai-prompt-input" placeholder="Describe style or new photo (e.g. sunset neon cricket stadium)..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white">
+            <div class="flex gap-2">
+              <button type="button" id="ai-enhance-btn" class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 font-semibold text-white">Edit with AI</button>
+              <button type="button" id="ai-generate-btn" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 font-semibold text-white">Generate new photos with AI</button>
             </div>
           </div>
 
           <div>
-            <label class="flex justify-between text-slate-300 mb-1"><span>Brightness</span><span id="val-bright">100%</span></label>
+            <label class="block text-slate-400 mb-1">Quick Presets</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyEditorPreset('normal')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Normal</button>
+              <button type="button" onclick="applyEditorPreset('vivid')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Vivid</button>
+              <button type="button" onclick="applyEditorPreset('cinema')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Cinema</button>
+              <button type="button" onclick="applyEditorPreset('bw')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">B&W</button>
+              <button type="button" onclick="applyEditorPreset('warm')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Warm</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="flex justify-between text-slate-300 mb-0.5"><span>Brightness</span><span id="val-bright">100%</span></label>
             <input type="range" id="ed-bright" min="40" max="180" value="100" class="w-full">
           </div>
           <div>
-            <label class="flex justify-between text-slate-300 mb-1"><span>Contrast</span><span id="val-contrast">100%</span></label>
+            <label class="flex justify-between text-slate-300 mb-0.5"><span>Contrast</span><span id="val-contrast">100%</span></label>
             <input type="range" id="ed-contrast" min="40" max="180" value="100" class="w-full">
           </div>
           <div>
-            <label class="flex justify-between text-slate-300 mb-1"><span>Saturation</span><span id="val-sat">100%</span></label>
+            <label class="flex justify-between text-slate-300 mb-0.5"><span>Saturation</span><span id="val-sat">100%</span></label>
             <input type="range" id="ed-sat" min="0" max="220" value="100" class="w-full">
           </div>
           <div>
-            <label class="flex justify-between text-slate-300 mb-1"><span>Blur</span><span id="val-blur">0px</span></label>
+            <label class="flex justify-between text-slate-300 mb-0.5"><span>Blur</span><span id="val-blur">0px</span></label>
             <input type="range" id="ed-blur" min="0" max="10" value="0" class="w-full">
           </div>
           <div>
             <label class="block text-slate-400 mb-1">Text Overlay</label>
             <div class="flex gap-2">
-              <input type="text" id="ed-text" placeholder="Write caption..." class="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
-              <input type="color" id="ed-text-color" value="#ffffff" class="w-10 h-9 rounded bg-slate-800 border border-slate-700 cursor-pointer">
+              <input type="text" id="ed-text" placeholder="Write caption..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white">
+              <input type="color" id="ed-text-color" value="#ffffff" class="w-9 h-8 rounded bg-slate-800 border border-slate-700 cursor-pointer">
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2 pt-2">
-            <button type="button" id="ed-rotate-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-rotate-right mr-1"></i>Rotate</button>
-            <button type="button" id="ed-flip-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-left-right mr-1"></i>Flip</button>
-            <button type="button" id="ed-reset-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Reset</button>
-            <button type="button" id="ed-export-btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-semibold"><i class="fa-solid fa-file-export mr-1"></i>Export</button>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" id="ed-rotate-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-rotate-right mr-1"></i>Rotate</button>
+            <button type="button" id="ed-flip-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-left-right mr-1"></i>Flip</button>
+            <button type="button" id="ed-reset-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Reset</button>
+            <button type="button" id="ed-export-btn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-semibold"><i class="fa-solid fa-file-export mr-1"></i>Export</button>
           </div>
         </div>
       </div>
@@ -553,27 +582,27 @@
 
   <!-- ANALYTICS MODAL -->
   <div id="analytics-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl p-6 shadow-2xl text-white">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-teal-400"><i class="fa-solid fa-chart-line mr-2"></i>Channel Analytics (Last 28 Days)</h3>
-        <button id="close-analytics-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-teal-400"><i class="fa-solid fa-chart-line mr-1.5"></i>Channel Analytics (Last 28 Days)</h3>
+        <button id="close-analytics-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="grid grid-cols-2 gap-3 text-center">
-        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+        <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
           <p class="text-xs text-slate-400">28 Days Likes</p>
-          <p id="stat-28-likes" class="text-2xl font-extrabold text-pink-400 mt-1">0</p>
+          <p id="stat-28-likes" class="text-xl font-extrabold text-pink-400 mt-0.5">0</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+        <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
           <p class="text-xs text-slate-400">28 Days Views</p>
-          <p id="stat-28-views" class="text-2xl font-extrabold text-blue-400 mt-1">0</p>
+          <p id="stat-28-views" class="text-xl font-extrabold text-blue-400 mt-0.5">0</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+        <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
           <p class="text-xs text-slate-400">Total Photos</p>
-          <p id="stat-total-posts" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+          <p id="stat-total-posts" class="text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+        <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
           <p class="text-xs text-slate-400">Followers</p>
-          <p id="stat-followers" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+          <p id="stat-followers" class="text-xl font-extrabold text-amber-400 mt-0.5">0</p>
         </div>
       </div>
     </div>
@@ -581,20 +610,20 @@
 
   <!-- MESSAGES MODAL -->
   <div id="messages-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl p-6 shadow-2xl text-white">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-indigo-400"><i class="fa-regular fa-paper-plane mr-2"></i>Messages</h3>
-        <button id="close-messages-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-indigo-400"><i class="fa-regular fa-paper-plane mr-1.5"></i>Messages</h3>
+        <button id="close-messages-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <p class="text-xs text-slate-400 mb-3">Chat with mutual followers or Head (<span class="text-amber-300">souptikpanda16@gmail.com</span>).</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div id="chat-users-list" class="space-y-2 max-h-64 overflow-y-auto pr-1 border-r border-slate-800"></div>
-        <div class="md:col-span-2 flex flex-col justify-between h-64">
-          <div id="chat-active-header" class="text-xs font-bold text-blue-300 pb-2 border-b border-slate-800">Select a user to chat</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div id="chat-users-list" class="space-y-1.5 max-h-60 overflow-y-auto pr-1 border-r border-slate-800"></div>
+        <div class="md:col-span-2 flex flex-col justify-between h-60">
+          <div id="chat-active-header" class="text-xs font-bold text-blue-300 pb-1.5 border-b border-slate-800">Select a user to chat</div>
           <div id="chat-messages-box" class="flex-1 overflow-y-auto space-y-2 py-2 text-xs"></div>
           <div class="flex gap-2 pt-2 border-t border-slate-800">
-            <input type="text" id="chat-input" placeholder="Write a message..." class="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
-            <button id="send-chat-btn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold">Send</button>
+            <input type="text" id="chat-input" placeholder="Write a message..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+            <button id="send-chat-btn" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold">Send</button>
           </div>
         </div>
       </div>
@@ -628,7 +657,7 @@
     };
 
     const HEAD_EMAIL = "souptikpanda16@gmail.com";
-    const SPECIAL_EDITOR_EMAIL = "maitygopal173@gmail.com";
+    const MAX_STORY_BYTES = 12 * 1024 * 1024;
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -639,6 +668,7 @@
     let currentChannel = {
       channelName: "Souptik Panda Official",
       bio: "",
+      socialLinks: [],
       socialLink: "",
       avatar: "image.png",
       followers: []
@@ -660,6 +690,8 @@
     let searchQuery = '';
     let uploadedSongDataUrl = "";
     let uploadedSongName = "";
+    let preparedStoryDataUrl = "";
+    let clideoWindowRef = null;
 
     function getActorKey() {
       if (currentUser?.uid) return currentUser.uid;
@@ -669,6 +701,50 @@
         localStorage.setItem("photobs_guest_id", guestId);
       }
       return guestId;
+    }
+
+    function normalizeUrl(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return "";
+      if (/^https?:\/\//i.test(clean)) return clean;
+      return "https://" + clean;
+    }
+
+    function parseLinksList(input) {
+      if (Array.isArray(input)) {
+        return input.map(normalizeUrl).filter(Boolean);
+      }
+      if (!input) return [];
+      return String(input)
+        .split(/[\n,]+/)
+        .map(normalizeUrl)
+        .filter(Boolean);
+    }
+
+    function getChannelLinks(ch) {
+      if (!ch) return [];
+      const combined = [
+        ...(Array.isArray(ch.socialLinks) ? ch.socialLinks : []),
+        ...(ch.socialLink ? parseLinksList(ch.socialLink) : [])
+      ];
+      return Array.from(new Set(combined.map(normalizeUrl).filter(Boolean)));
+    }
+
+    function belongsToCreator(photo, creatorKey) {
+      if (!creatorKey) return true;
+      const targetUser = allUsersMap[creatorKey] || {};
+      const targetEmail = (targetUser.email || "").toLowerCase().trim();
+      const targetName = (targetUser.channelName || targetUser.displayName || "").toLowerCase().trim();
+      const pUid = (photo.uploaderUid || "").trim();
+      const pEmail = (photo.uploaderEmail || "").toLowerCase().trim();
+      const pChan = (photo.channelName || "").toLowerCase().trim();
+      const pUp = (photo.uploaderName || "").toLowerCase().trim();
+
+      if (pUid && pUid === creatorKey) return true;
+      if (targetEmail && pEmail && pEmail === targetEmail) return true;
+      if (targetName && ((pChan && pChan === targetName) || (pUp && pUp === targetName))) return true;
+      if (!pUid && creatorKey.toLowerCase() === pChan) return true;
+      return false;
     }
 
     function isSelfCreator(itemOrKey) {
@@ -717,7 +793,7 @@
         if (idx <= text.length) {
           target.textContent = text.slice(0, idx);
           idx++;
-          setTimeout(typeStep, 75);
+          setTimeout(typeStep, 70);
         } else {
           target.classList.remove('typewriter-cursor');
           creatorEl.classList.add('fade-in-creator');
@@ -730,8 +806,8 @@
               } else if (!localStorage.getItem('photobs_selected_tune')) {
                 document.getElementById('tune-modal').classList.remove('hidden');
               }
-            }, 450);
-          }, 1400);
+            }, 400);
+          }, 1200);
         }
       }
       typeStep();
@@ -749,7 +825,7 @@
       if (u.includes("facebook.com") || u.includes("fb.com")) return { label: "Facebook", icon: "fa-brands fa-facebook text-blue-500" };
       if (u.includes("github.com")) return { label: "GitHub", icon: "fa-brands fa-github text-slate-300" };
       if (u.includes("t.me") || u.includes("telegram")) return { label: "Telegram", icon: "fa-brands fa-telegram text-sky-400" };
-      return { label: "Website", icon: "fa-solid fa-link text-blue-400" };
+      return { label: "Link", icon: "fa-solid fa-link text-blue-400" };
     }
 
     function timeAgo(timestamp) {
@@ -757,13 +833,41 @@
       const now = new Date();
       const uploadDate = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
       const seconds = Math.floor((now - uploadDate) / 1000);
-      if (seconds > 31536000) return Math.floor(seconds / 31536000) + ' years ago';
-      if (seconds > 2592000) return Math.floor(seconds / 2592000) + ' months ago';
-      if (seconds > 86400) return Math.floor(seconds / 86400) + ' days ago';
-      if (seconds > 3600) return Math.floor(seconds / 3600) + ' hours ago';
-      if (seconds > 60) return Math.floor(seconds / 60) + ' minutes ago';
+      if (seconds > 31536000) return Math.floor(seconds / 31536000) + 'y ago';
+      if (seconds > 2592000) return Math.floor(seconds / 2592000) + 'mo ago';
+      if (seconds > 86400) return Math.floor(seconds / 86400) + 'd ago';
+      if (seconds > 3600) return Math.floor(seconds / 3600) + 'h ago';
+      if (seconds > 60) return Math.floor(seconds / 60) + 'm ago';
       return 'Just now';
     }
+
+    // CLIDEO FLOW WITH NOTICE & AUTO-RETURN DETECTION
+    document.getElementById('open-video-editor-btn').addEventListener('click', () => {
+      document.getElementById('clideo-notice-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('cancel-clideo-btn').addEventListener('click', () => {
+      document.getElementById('clideo-notice-modal').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-clideo-btn').addEventListener('click', () => {
+      document.getElementById('clideo-notice-modal').classList.add('hidden');
+      clideoWindowRef = window.open("https://clideo.com/editor/", "_blank", "noopener,noreferrer");
+      const pollTimer = setInterval(() => {
+        if (clideoWindowRef && clideoWindowRef.closed) {
+          clearInterval(pollTimer);
+          window.focus();
+          document.getElementById('clideo-return-banner').classList.remove('hidden');
+        }
+      }, 600);
+    });
+
+    window.addEventListener('focus', () => {
+      if (clideoWindowRef && clideoWindowRef.closed) {
+        document.getElementById('clideo-return-banner').classList.remove('hidden');
+        clideoWindowRef = null;
+      }
+    });
 
     window.playTunePreview = (tuneFile, btnElement) => {
       if (activePreviewAudio && activePreviewAudio.src.includes(tuneFile)) {
@@ -822,6 +926,21 @@
       location.reload();
     });
 
+    function renderHeaderLinks(ch) {
+      const container = document.getElementById('channel-strip-links-badge');
+      const links = getChannelLinks(ch);
+      if (!links.length) {
+        container.innerHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px]"><i class="fa-solid fa-tv"></i><span>Channel</span></span>`;
+        return;
+      }
+      container.innerHTML = links.map(url => {
+        const plat = detectSocialPlatform(url);
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-300 text-[11px] border border-slate-700">
+          <i class="${plat.icon}"></i><span>${plat.label}</span>
+        </a>`;
+      }).join("");
+    }
+
     async function syncUserChannel(user) {
       const userRef = doc(db, "channels", user.uid);
       const snap = await getDoc(userRef);
@@ -833,6 +952,7 @@
           displayName: user.displayName || "User",
           channelName: defaultName,
           bio: "",
+          socialLinks: [],
           socialLink: "",
           avatar: user.photoURL || "image.png",
           followers: []
@@ -845,13 +965,7 @@
 
       document.getElementById('channel-strip-name').textContent = currentChannel.channelName || defaultName;
       document.getElementById('channel-strip-avatar').src = currentChannel.avatar || user.photoURL || "image.png";
-
-      const badgeEl = document.getElementById('channel-strip-link-badge');
-      const platform = detectSocialPlatform(currentChannel.socialLink);
-      badgeEl.innerHTML = platform
-        ? `<i class="${platform.icon}"></i> <span>${platform.label}</span>`
-        : `<i class="fa-solid fa-tv text-slate-400"></i> <span>Channel</span>`;
-
+      renderHeaderLinks(currentChannel);
       document.getElementById('head-badge-top').classList.toggle('hidden', !isHeadAdmin());
     }
 
@@ -894,14 +1008,106 @@
       });
       if (currentUser && allUsersMap[currentUser.uid]) {
         currentChannel = { ...allUsersMap[currentUser.uid] };
+        renderHeaderLinks(currentChannel);
       }
       if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
       renderFilteredPhotos();
     });
 
-    // COMPACT VIDEO STORIES INSIDE CHANNEL PAGE
+    // AUTOMATIC STORY COMPRESSOR TO FIT 12 MB
+    async function compressVideoTo12MB(file) {
+      const statusEl = document.getElementById('story-compress-status');
+      if (file.size <= MAX_STORY_BYTES) {
+        statusEl.textContent = `File ready (${(file.size / (1024 * 1024)).toFixed(2)} MB / 12 MB limit).`;
+        return await fileToDataUrl(file);
+      }
+
+      statusEl.textContent = "Compressing video automatically to stay under 12 MB...";
+      const videoUrl = URL.createObjectURL(file);
+      const vid = document.createElement('video');
+      vid.src = videoUrl;
+      vid.muted = true;
+      vid.playsInline = true;
+
+      await new Promise((res, rej) => {
+        vid.onloadedmetadata = res;
+        vid.onerror = rej;
+      });
+
+      const scale = Math.min(1, Math.sqrt(MAX_STORY_BYTES / file.size) * 0.85);
+      const w = Math.max(240, Math.round((vid.videoWidth || 480) * scale));
+      const h = Math.max(240, Math.round((vid.videoHeight || 640) * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      const stream = canvas.captureStream(20);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 900000 });
+      const chunks = [];
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
+      });
+
+      recorder.start();
+      vid.currentTime = 0;
+      await vid.play();
+
+      function drawLoop() {
+        ctx.drawImage(vid, 0, 0, w, h);
+        if (!vid.paused && !vid.ended) {
+          requestAnimationFrame(drawLoop);
+        } else if (recorder.state === 'recording') {
+          recorder.stop();
+        }
+      }
+      drawLoop();
+
+      vid.onended = () => {
+        if (recorder.state === 'recording') recorder.stop();
+      };
+
+      const compressedBlob = await donePromise;
+      URL.revokeObjectURL(videoUrl);
+
+      if (compressedBlob.size > MAX_STORY_BYTES) {
+        throw new Error(`Compressed video is ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB, still above 12 MB. Please trim the video.`);
+      }
+
+      statusEl.textContent = `Compressed to ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB (under 12 MB).`;
+      return await fileToDataUrl(compressedBlob);
+    }
+
+    function fileToDataUrl(blobOrFile) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(blobOrFile);
+      });
+    }
+
+    document.getElementById('story-video-file').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      preparedStoryDataUrl = "";
+      if (!f) return;
+      try {
+        preparedStoryDataUrl = await compressVideoTo12MB(f);
+      } catch (err) {
+        document.getElementById('story-compress-status').textContent = err.message;
+      }
+    });
+
     document.getElementById('add-story-trigger-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in with Google first!");
+      document.getElementById('story-compress-status').textContent = "";
+      preparedStoryDataUrl = "";
       document.getElementById('story-upload-modal').classList.remove('hidden');
     });
 
@@ -914,22 +1120,13 @@
       const file = document.getElementById('story-video-file').files[0];
       const caption = document.getElementById('story-caption-input').value.trim();
       if (!file) return alert("Please select a video file!");
-      if (file.size > 12 * 1024 * 1024) {
-        return alert("Please pick a short story video under 12 MB.");
-      }
 
       const btn = document.getElementById('publish-story-btn');
       btn.disabled = true;
-      btn.textContent = "Uploading...";
+      btn.textContent = "Processing...";
 
       try {
-        const reader = new FileReader();
-        const dataUrl = await new Promise((resolve, reject) => {
-          reader.onerror = reject;
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(file);
-        });
-
+        const dataUrl = preparedStoryDataUrl || await compressVideoTo12MB(file);
         await addDoc(collection(db, "stories"), {
           uploaderUid: currentUser.uid,
           uploaderEmail: (currentUser.email || "").toLowerCase(),
@@ -942,6 +1139,8 @@
 
         document.getElementById('story-video-file').value = "";
         document.getElementById('story-caption-input').value = "";
+        document.getElementById('story-compress-status').textContent = "";
+        preparedStoryDataUrl = "";
         document.getElementById('story-upload-modal').classList.add('hidden');
         if (activeCreatorKey) renderChannelStoriesRow(activeCreatorKey);
         alert("Video story posted to your channel!");
@@ -970,7 +1169,7 @@
       const chStories = allStories.filter(s => s.uploaderUid === creatorKey || s.channelName === creatorKey);
       const addMiniHtml = isSelfCreator(creatorKey)
         ? `<button type="button" onclick="document.getElementById('add-story-trigger-btn').click()" class="flex flex-col items-center gap-1 shrink-0 group">
-             <div class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 border border-dashed border-pink-400/60 flex items-center justify-center text-pink-300 text-sm transition">
+             <div class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-dashed border-pink-400/60 flex items-center justify-center text-pink-300 text-xs transition">
                <i class="fa-solid fa-plus"></i>
              </div>
              <span class="text-[10px] text-slate-300">New</span>
@@ -983,8 +1182,8 @@
       }
 
       const itemsHtml = chStories.map((st, idx) => `
-        <button type="button" onclick="window.openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0 group max-w-[68px]">
-          <div class="w-11 h-11 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
+        <button type="button" onclick="window.openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0 group max-w-[64px]">
+          <div class="w-10 h-10 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
             <img src="${st.avatar || 'image.png'}" class="w-full h-full rounded-full object-cover border border-slate-950">
           </div>
           <span class="text-[10px] text-slate-200 truncate w-full text-center">${st.caption || `Story ${idx + 1}`}</span>
@@ -1026,16 +1225,17 @@
       document.getElementById('close-story-viewer-btn').click();
     });
 
-    // PROFILE & CHANNEL MODAL
+    // PROFILE & MULTI-LINK BIO MODAL
     document.getElementById('open-profile-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in first!");
       const av = currentChannel.avatar || currentUser.photoURL || "image.png";
+      const links = getChannelLinks(currentChannel);
       document.getElementById('profile-channel-name').value = currentChannel.channelName || "";
       document.getElementById('profile-avatar-url').value = av;
       document.getElementById('profile-preview-img').src = av;
       document.getElementById('profile-bio').value = currentChannel.bio || "";
-      document.getElementById('profile-social-link').value = currentChannel.socialLink || "";
-      updateLinkPreview();
+      document.getElementById('profile-social-links').value = links.join("\n");
+      updateLinksPreview();
       document.getElementById('profile-modal').classList.remove('hidden');
     });
 
@@ -1068,23 +1268,29 @@
       }
     });
 
-    function updateLinkPreview() {
-      const val = document.getElementById('profile-social-link').value.trim();
-      const info = detectSocialPlatform(val);
-      const box = document.getElementById('detected-link-preview');
-      box.innerHTML = info ? `<i class="${info.icon}"></i> <span>Detected: <strong>${info.label}</strong></span>` : "";
+    function updateLinksPreview() {
+      const links = parseLinksList(document.getElementById('profile-social-links').value);
+      const box = document.getElementById('detected-links-preview');
+      box.innerHTML = links.map(u => {
+        const info = detectSocialPlatform(u);
+        return `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 inline-flex items-center gap-1"><i class="${info.icon}"></i><span>${info.label}</span></span>`;
+      }).join("");
     }
-    document.getElementById('profile-social-link').addEventListener('input', updateLinkPreview);
+    document.getElementById('profile-social-links').addEventListener('input', updateLinksPreview);
 
     document.getElementById('save-profile-btn').addEventListener('click', async () => {
       if (!currentUser) return;
       const channelName = document.getElementById('profile-channel-name').value.trim() || "My Channel";
       const avatar = document.getElementById('profile-avatar-url').value.trim() || currentUser.photoURL || "image.png";
       const bio = document.getElementById('profile-bio').value.trim();
-      const socialLink = document.getElementById('profile-social-link').value.trim();
+      const socialLinks = parseLinksList(document.getElementById('profile-social-links').value);
 
       await setDoc(doc(db, "channels", currentUser.uid), {
-        channelName, avatar, bio, socialLink
+        channelName,
+        avatar,
+        bio,
+        socialLinks,
+        socialLink: socialLinks[0] || ""
       }, { merge: true });
 
       await syncUserChannel(currentUser);
@@ -1092,7 +1298,7 @@
       alert("Channel & Profile Pic updated!");
     });
 
-    // WATERMARK DOWNLOAD WITH LOGO IN FRONT + CHANNEL NAME + PHOTO BS
+    // WATERMARK DOWNLOAD
     function loadLogoImage(src) {
       return new Promise((resolve) => {
         const logo = new Image();
@@ -1124,7 +1330,6 @@
         ctx.drawImage(img, 0, 0);
 
         const logoImg = await loadLogoImage(logoSrc);
-
         const fontSize = Math.max(18, Math.round(canvas.width / 26));
         const logoSize = Math.max(24, Math.round(fontSize * 1.35));
         const gap = Math.max(8, Math.round(fontSize * 0.4));
@@ -1179,11 +1384,11 @@
       document.getElementById('creator-channel-panel').classList.add('hidden');
       if (mode === 'explore') {
         document.getElementById('following-summary-strip').classList.add('hidden');
-        document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition";
-        document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition";
+        document.getElementById('feed-explore-btn').className = "px-3 py-1 rounded-full bg-indigo-600 text-white font-semibold transition shrink-0";
+        document.getElementById('feed-following-btn').className = "px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition shrink-0";
       } else {
-        document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-semibold transition";
-        document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition";
+        document.getElementById('feed-following-btn').className = "px-3 py-1 rounded-full bg-amber-600 text-white font-semibold transition shrink-0";
+        document.getElementById('feed-explore-btn').className = "px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition shrink-0";
       }
       renderFilteredPhotos();
     };
@@ -1198,7 +1403,6 @@
       );
     };
 
-    // OPEN INSTAGRAM-STYLE CREATOR CHANNEL VIEW
     window.openCreatorChannelPanel = (creatorKey, fallbackName, fallbackAvatar, fallbackBio) => {
       if (!creatorKey) return;
       activeCreatorKey = creatorKey;
@@ -1208,6 +1412,7 @@
           channelName: fallbackName || "Channel",
           avatar: fallbackAvatar || "image.png",
           bio: fallbackBio || "Photobs Creator Channel",
+          socialLinks: [],
           followers: []
         };
       }
@@ -1226,7 +1431,7 @@
 
     function updateCreatorChannelPanel(creatorKey) {
       const ch = allUsersMap[creatorKey] || {};
-      const postsCount = allPhotos.filter(p => (p.uploaderUid || p.channelName) === creatorKey).length;
+      const postsCount = allPhotos.filter(p => belongsToCreator(p, creatorKey)).length;
       const followers = ch.followers || [];
       const followingCount = Object.values(allUsersMap).filter(u => u.id !== creatorKey && (u.followers || []).includes(creatorKey)).length;
       const actor = getActorKey();
@@ -1244,13 +1449,14 @@
         <span><strong class="text-white">${followingCount}</strong> following</span>
       `;
 
-      const linkRow = document.getElementById('view-creator-link-row');
-      if (ch.socialLink) {
-        const plat = detectSocialPlatform(ch.socialLink);
-        linkRow.innerHTML = `<a href="${ch.socialLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:underline"><i class="${plat ? plat.icon : 'fa-solid fa-link'}"></i><span>${ch.socialLink}</span></a>`;
-      } else {
-        linkRow.innerHTML = "";
-      }
+      const linksRow = document.getElementById('view-creator-links-row');
+      const links = getChannelLinks(ch);
+      linksRow.innerHTML = links.map(url => {
+        const plat = detectSocialPlatform(url);
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-blue-300 border border-slate-700">
+          <i class="${plat.icon}"></i><span>${plat.label}</span>
+        </a>`;
+      }).join("");
 
       document.getElementById('view-creator-edit-btn').classList.toggle('hidden', !selfUser);
       document.getElementById('view-creator-add-story-btn').classList.toggle('hidden', !selfUser);
@@ -1261,12 +1467,11 @@
       } else {
         fBtn.classList.remove('hidden');
         fBtn.textContent = isFollowing ? "following" : "follow";
-        fBtn.className = `px-4 py-1.5 rounded-lg text-xs font-bold transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}`;
+        fBtn.className = `px-3 py-1 rounded-lg text-xs font-bold transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}`;
         fBtn.onclick = () => window.handleFollowClick(creatorKey, ch.channelName, ch.avatar);
       }
     }
 
-    // INSTANT + PERSISTENT FOLLOW TOGGLE (OTHER CREATORS ONLY)
     window.handleFollowClick = async (targetKey, fallbackName, fallbackAvatar) => {
       if (!targetKey || isSelfCreator(targetKey)) return;
       const actor = getActorKey();
@@ -1379,9 +1584,6 @@
         document.getElementById('selected-song-label').textContent = "";
         return;
       }
-      if (sFile.size > 1800000) {
-        alert("Please choose a smaller audio clip (under ~1.8 MB) for fast saving.");
-      }
       uploadedSongName = sFile.name;
       document.getElementById('selected-song-label').textContent = `Selected song: ${sFile.name}`;
       const r = new FileReader();
@@ -1475,7 +1677,7 @@
         setTimeout(() => {
           overlay.classList.add('hidden');
           box.classList.remove('animate-popup-text');
-        }, 3500);
+        }, 3000);
       } catch (err) {
         alert(err.message || "Upload failed");
       } finally {
@@ -1497,10 +1699,10 @@
       const iFollow = allCh.filter(u => !isSelfCreator(u.id) && (u.followers || []).includes(actor));
       const followingMe = currentUser ? allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id)) : [];
 
-      document.getElementById('following-summary-counts').textContent = `following ${iFollow.length} • ${followingMe.length} Followers`;
+      document.getElementById('following-summary-counts').textContent = `Following ${iFollow.length} • ${followingMe.length} Followers`;
       const chipsRow = document.getElementById('following-chips-row');
       chipsRow.innerHTML = iFollow.length
-        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName || u.id}</button>`).join("")
+        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-2.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName || u.id}</button>`).join("")
         : '<span class="text-slate-400">You are not following anyone yet. Tap follow on any photo card.</span>';
     }
 
@@ -1518,9 +1720,11 @@
       );
 
       const filtered = allPhotos.filter(photo => {
-        const creatorKey = photo.uploaderUid || photo.channelName || photo.uploaderName || "creator";
-        if (activeCreatorKey && creatorKey !== activeCreatorKey) return false;
-        if (!activeCreatorKey && feedMode === 'following' && !followedKeys.has(creatorKey)) return false;
+        if (activeCreatorKey && !belongsToCreator(photo, activeCreatorKey)) return false;
+        if (!activeCreatorKey && feedMode === 'following') {
+          const matchedFollowed = Array.from(followedKeys).some(k => belongsToCreator(photo, k));
+          if (!matchedFollowed) return false;
+        }
 
         const matchCat = currentCategory === 'all' || photo.picCategory === currentCategory;
         const matchSearch =
@@ -1532,12 +1736,12 @@
       });
 
       grid.className = activeCreatorKey
-        ? "grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"
-        : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6";
+        ? "grid grid-cols-2 sm:grid-cols-3 gap-3"
+        : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
 
       grid.innerHTML = "";
       if (filtered.length === 0) {
-        grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-10">${feedMode === 'following' ? 'No photos from followed accounts yet.' : 'No photos found!'}</p>`;
+        grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-8 text-xs">${feedMode === 'following' ? 'No photos from followed accounts yet.' : 'No photos found!'}</p>`;
         return;
       }
 
@@ -1559,31 +1763,31 @@
 
         const followButtonHtml = selfCard
           ? ''
-          : `<button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
+          : `<button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
                ${isFollowing ? 'following' : 'follow'}
              </button>`;
 
         const card = document.createElement('div');
-        card.className = "bg-card rounded-2xl overflow-hidden shadow-xl border border-slate-700/50 flex flex-col relative";
+        card.className = "bg-card rounded-xl overflow-hidden shadow-lg border border-slate-700/50 flex flex-col relative";
         card.innerHTML = `
-          <div class="relative group ${activeCreatorKey ? 'h-44 sm:h-56' : 'h-48'} overflow-hidden bg-slate-950 cursor-pointer">
+          <div class="relative group ${activeCreatorKey ? 'h-40 sm:h-48' : 'h-44'} overflow-hidden bg-slate-950 cursor-pointer">
             <img src="${photo.imageUrl}" alt="${photo.picName}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 preview-trigger">
-            <span class="absolute top-2 right-2 px-2.5 py-1 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${photo.picCategory}</span>
+            <span class="absolute top-2 right-2 px-2 py-0.5 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${photo.picCategory}</span>
             <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] bg-black/40 backdrop-blur-md rounded-full text-slate-300 border border-white/10">
               <i class="fa-regular fa-clock mr-1"></i>${timeAgo(photo.timestamp)}
             </span>
             <img src="stamp.png" alt="Authorized Stamp" class="official-stamp ${isJustUploaded ? 'opacity-0' : ''}" ${isJustUploaded ? 'onload="this.classList.add(\'animate-stamp\'); this.classList.remove(\'opacity-0\'); playStampSound();"' : ''}>
           </div>
 
-          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="p-3 flex-1 flex flex-col justify-between space-y-2">
             <div>
               ${activeCreatorKey ? '' : `
-                <div class="flex items-center gap-2 mb-2">
-                  <button type="button" onclick="window.openCreatorChannelPanel('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="flex items-center gap-2 min-w-0 text-left group">
-                    <img src="${avatar}" class="w-8 h-8 rounded-full object-cover border border-blue-400/40 shrink-0">
+                <div class="flex items-center gap-1.5 mb-1.5">
+                  <button type="button" onclick="window.openCreatorChannelPanel('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="flex items-center gap-1.5 min-w-0 text-left group">
+                    <img src="${avatar}" class="w-6 h-6 rounded-full object-cover border border-blue-400/40 shrink-0">
                     <span class="text-xs font-bold text-white group-hover:text-blue-300 truncate flex items-center gap-1">
                       <span class="truncate">${channelName}</span>
-                      ${isOwnerHead ? '<span class="px-1.5 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
+                      ${isOwnerHead ? '<span class="px-1 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
                     </span>
                   </button>
                   ${followButtonHtml}
@@ -1591,35 +1795,35 @@
               `}
 
               <div class="flex items-start justify-between gap-2">
-                <h4 class="font-bold text-sm sm:text-base text-white truncate">${photo.picName}</h4>
+                <h4 class="font-bold text-xs sm:text-sm text-white truncate">${photo.picName}</h4>
                 <button class="text-xs text-red-400 hover:text-red-300 delete-btn" title="Delete Photo">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>
-              <p class="text-xs text-slate-300 mt-1 line-clamp-2">${photo.picDesc || 'No description'}</p>
+              <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">${photo.picDesc || 'No description'}</p>
 
               ${photo.songDataUrl ? `
-                <button type="button" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[11px] text-indigo-200 play-song-btn">
-                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[150px]">${photo.songName || 'Play Song'}</span>
+                <button type="button" class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[10px] text-indigo-200 play-song-btn">
+                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[130px]">${photo.songName || 'Play Song'}</span>
                 </button>
               ` : ''}
             </div>
 
-            <div class="comment-section hidden space-y-2 pt-2 border-t border-slate-700/50">
-              <div class="max-h-24 overflow-y-auto space-y-1 text-xs text-slate-300 comment-list">
-                ${(photo.comments || []).map(c => `<p class="bg-slate-800/80 p-1.5 rounded"><strong>${c.user}:</strong> ${c.text}</p>`).join('') || '<p class="text-slate-500">No comments yet.</p>'}
+            <div class="comment-section hidden space-y-1.5 pt-1.5 border-t border-slate-700/50">
+              <div class="max-h-20 overflow-y-auto space-y-1 text-[11px] text-slate-300 comment-list">
+                ${(photo.comments || []).map(c => `<p class="bg-slate-800/80 p-1 rounded"><strong>${c.user}:</strong> ${c.text}</p>`).join('') || '<p class="text-slate-500">No comments yet.</p>'}
               </div>
               <div class="flex gap-1">
-                <input type="text" placeholder="Write comment..." class="flex-1 px-2 py-1 text-xs rounded bg-slate-800 border border-slate-700 text-white comment-input">
-                <button class="px-3 py-1 text-xs bg-blue-600 text-white rounded send-comment-btn">Post</button>
+                <input type="text" placeholder="Write comment..." class="flex-1 px-2 py-1 text-[11px] rounded bg-slate-800 border border-slate-700 text-white comment-input">
+                <button class="px-2.5 py-1 text-[11px] bg-blue-600 text-white rounded send-comment-btn">Post</button>
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2 border-t border-slate-700/50 text-sm text-slate-300">
-              <button class="flex items-center gap-1.5 hover:text-red-500 transition like-btn">
+            <div class="flex items-center justify-between pt-1.5 border-t border-slate-700/50 text-xs text-slate-300">
+              <button class="flex items-center gap-1 hover:text-red-500 transition like-btn">
                 <i class="fa-${hasLiked ? 'solid' : 'regular'} fa-heart text-red-500"></i> <span>${likedBy.length}</span>
               </button>
-              <button class="flex items-center gap-1.5 hover:text-blue-400 transition toggle-comment-btn">
+              <button class="flex items-center gap-1 hover:text-blue-400 transition toggle-comment-btn">
                 <i class="fa-regular fa-comment"></i> <span>${photo.comments ? photo.comments.length : 0}</span>
               </button>
               <button type="button" class="hover:text-emerald-400 transition watermark-download-btn" title="Download with Watermark">
@@ -1717,7 +1921,7 @@
 
     function listenPhotosRealtime() {
       const grid = document.getElementById('photo-grid');
-      grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-10">Loading photos...</p>';
+      grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8 text-xs">Loading photos...</p>';
       onSnapshot(collection(db, "photos"), (snap) => {
         const list = [];
         snap.forEach(d => {
@@ -1735,7 +1939,7 @@
         renderFilteredPhotos();
         newlyUploadedId = null;
       }, (err) => {
-        grid.innerHTML = `<p class="col-span-full text-center text-red-400">Error: ${err.message}</p>`;
+        grid.innerHTML = `<p class="col-span-full text-center text-red-400 text-xs">Error: ${err.message}</p>`;
       });
     }
 
@@ -1743,7 +1947,7 @@
     document.getElementById('open-analytics-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Sign in first!");
       const cutoff = Date.now() - (28 * 24 * 60 * 60 * 1000);
-      const myPhotos = allPhotos.filter(p => p.uploaderUid === currentUser.uid);
+      const myPhotos = allPhotos.filter(p => belongsToCreator(p, currentUser.uid));
 
       let likes28 = 0, views28 = 0;
       myPhotos.forEach(p => {
@@ -1851,7 +2055,7 @@
       input.value = "";
     });
 
-    // PHOTO STUDIO EDITOR
+    // PHOTO STUDIO + AI EDIT / GENERATE
     const edCanvas = document.getElementById('editor-canvas');
     const edCtx = edCanvas.getContext('2d');
     let edImg = new Image();
@@ -1918,9 +2122,53 @@
       document.getElementById('editor-placeholder').classList.add('hidden');
     }
 
+    document.getElementById('ai-enhance-btn').addEventListener('click', () => {
+      if (!edImg.src) return alert("Select a photo first to edit with AI!");
+      const promptText = document.getElementById('ai-prompt-input').value.toLowerCase();
+      document.getElementById('ed-bright').value = 110;
+      document.getElementById('ed-contrast').value = 124;
+      document.getElementById('ed-sat').value = promptText.includes('bw') || promptText.includes('mono') ? 0 : 145;
+      if (promptText.includes('text') || promptText.trim()) {
+        document.getElementById('ed-text').value = document.getElementById('ai-prompt-input').value.trim();
+      }
+      renderEditorCanvas();
+    });
+
+    document.getElementById('ai-generate-btn').addEventListener('click', () => {
+      const prompt = document.getElementById('ai-prompt-input').value.trim() || "AI Generated Photo";
+      const genCanvas = document.createElement('canvas');
+      genCanvas.width = 640;
+      genCanvas.height = 420;
+      const gCtx = genCanvas.getContext('2d');
+      const grad = gCtx.createLinearGradient(0, 0, 640, 420);
+      grad.addColorStop(0, "#1e1b4b");
+      grad.addColorStop(0.5, "#312e81");
+      grad.addColorStop(1, "#0f172a");
+      gCtx.fillStyle = grad;
+      gCtx.fillRect(0, 0, 640, 420);
+
+      for (let i = 0; i < 6; i++) {
+        gCtx.fillStyle = i % 2 === 0 ? "rgba(59, 130, 246, 0.22)" : "rgba(236, 72, 153, 0.2)";
+        gCtx.beginPath();
+        gCtx.arc(110 + i * 90, 120 + (i % 3) * 75, 55 + (i % 2) * 25, 0, Math.PI * 2);
+        gCtx.fill();
+      }
+
+      gCtx.fillStyle = "#ffffff";
+      gCtx.font = "bold 24px sans-serif";
+      gCtx.textAlign = "center";
+      gCtx.fillText(prompt, 320, 215);
+
+      edImg = new Image();
+      edImg.onload = () => {
+        edRotation = 0;
+        edFlipX = 1;
+        renderEditorCanvas();
+      };
+      edImg.src = genCanvas.toDataURL("image/jpeg", 0.9);
+    });
+
     document.getElementById('open-editor-btn').addEventListener('click', () => {
-      const userEmail = (currentUser?.email || "").toLowerCase().trim();
-      document.getElementById('special-editor-message').classList.toggle('hidden', userEmail !== SPECIAL_EDITOR_EMAIL);
       document.getElementById('editor-modal').classList.remove('hidden');
     });
 
@@ -1965,15 +2213,16 @@
       document.getElementById('ed-blur').value = 0;
       document.getElementById('ed-text').value = "";
       document.getElementById('ed-text-color').value = "#ffffff";
+      document.getElementById('ai-prompt-input').value = "";
       edRotation = 0;
       edFlipX = 1;
       renderEditorCanvas();
     });
 
     document.getElementById('ed-export-btn').addEventListener('click', () => {
-      if (!edImg.src) return alert("Select a photo first!");
+      if (!edImg.src) return alert("Select or generate a photo first!");
       const link = document.createElement('a');
-      link.download = "photobs-exported.jpg";
+      link.download = "photobs-studio.jpg";
       link.href = edCanvas.toDataURL("image/jpeg", 0.94);
       link.click();
     });
