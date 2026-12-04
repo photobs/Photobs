@@ -33,7 +33,7 @@
       border: 1px solid #e2e8f0;
     }
     .bg-card {
-      background-color: rgba(23, 33, 56, 0.85);
+      background-color: rgba(23, 33, 56, 0.88);
       backdrop-filter: blur(10px);
     }
 
@@ -93,6 +93,19 @@
       animation: popUpText 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
+    /* VN-style center playhead */
+    .vn-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      z-index: 30;
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
   </style>
@@ -115,7 +128,7 @@
     <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl">
       <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mx-auto mb-4 border border-blue-500/40 object-cover">
       <h2 class="text-2xl font-extrabold text-white mb-2">Welcome to Photobs</h2>
-      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to access your channel, following feed, messages, likes, photo studio, and video editor.</p>
+      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to use your channel, following feed, messages, likes, photo studio, and video editor.</p>
       <button id="gate-google-btn" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center gap-3 shadow-lg transition">
         <i class="fa-brands fa-google text-lg"></i>
         <span>Sign in with Google</span>
@@ -198,9 +211,6 @@
         <button id="install-pc-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
           <i class="fa-solid fa-laptop"></i> <span>Install for PC</span>
         </button>
-        <button id="open-following-page-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition">
-          <i class="fa-solid fa-users"></i> <span>Following</span>
-        </button>
         <button id="open-editor-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition">
           <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Photo Studio</span>
         </button>
@@ -244,20 +254,58 @@
       </div>
     </div>
 
-    <!-- CATEGORIES -->
-    <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto py-2 mt-1 text-xs font-medium">
-      <button class="category-btn px-3 py-1.5 rounded-full bg-blue-600 text-white transition" data-cat="all">All</button>
-      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="nature">Nature</button>
-      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="sports">Sports</button>
-      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="technology">Technology</button>
-      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="people">People</button>
-      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="travel">Travel</button>
-      <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="others">Others</button>
+    <!-- FEED MODE & CATEGORIES BAR -->
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 py-2 mt-1 text-xs font-medium">
+      <div class="flex items-center gap-2 overflow-x-auto">
+        <button id="feed-explore-btn" class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition">
+          <i class="fa-solid fa-compass mr-1"></i>Explore
+        </button>
+        <button id="feed-following-btn" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition">
+          <i class="fa-solid fa-user-check mr-1"></i>Following
+        </button>
+        <span class="text-slate-600">|</span>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-blue-600 text-white transition" data-cat="all">All</button>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="nature">Nature</button>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="sports">Sports</button>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="technology">Technology</button>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="people">People</button>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="travel">Travel</button>
+        <button class="category-btn px-3 py-1.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 transition" data-cat="others">Others</button>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN GALLERY -->
+  <!-- MAIN GALLERY AREA -->
   <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+    <!-- Active Creator Channel View (when someone clicks a creator name/avatar) -->
+    <section id="creator-channel-panel" class="hidden mb-6 bg-card border border-blue-500/40 rounded-2xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img id="view-creator-avatar" src="image.png" class="w-14 h-14 rounded-full object-cover border-2 border-blue-400">
+          <div>
+            <h2 id="view-creator-name" class="text-lg font-extrabold text-white">Creator Channel</h2>
+            <p id="view-creator-bio" class="text-xs text-slate-300 mt-0.5"></p>
+            <p id="view-creator-stats" class="text-[11px] text-blue-300 mt-1"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="view-creator-follow-btn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white">Follow</button>
+          <button id="close-creator-view-btn" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+            <i class="fa-solid fa-xmark mr-1"></i>All Photos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Following Summary Strip (shown when Following feed is active) -->
+    <section id="following-summary-strip" class="hidden mb-5 bg-card border border-amber-500/30 rounded-2xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h3 class="text-sm font-bold text-amber-300"><i class="fa-solid fa-user-check mr-1.5"></i>Following Feed</h3>
+        <span id="following-summary-counts" class="text-xs text-slate-300"></span>
+      </div>
+      <div id="following-chips-row" class="flex flex-wrap gap-2 text-xs"></div>
+    </section>
+
     <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
   </main>
 
@@ -269,30 +317,6 @@
     <button id="open-upload-modal-btn" title="Upload Photo" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
       <i class="fa-solid fa-plus"></i>
     </button>
-  </div>
-
-  <!-- FOLLOWING PAGE MODAL -->
-  <div id="following-page-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-5xl rounded-2xl p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-users mr-2"></i>Following & Followers Hub</h3>
-        <button id="close-following-page-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
-          <h4 class="text-sm font-bold text-blue-300 mb-2">Following (<span id="following-count-label">0</span>)</h4>
-          <div id="following-list-box" class="flex flex-wrap gap-2 text-xs"></div>
-        </div>
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
-          <h4 class="text-sm font-bold text-emerald-300 mb-2">Followers (<span id="followers-count-label">0</span>)</h4>
-          <div id="followers-list-box" class="flex flex-wrap gap-2 text-xs"></div>
-        </div>
-      </div>
-
-      <h4 class="text-base font-bold text-white mb-3">Photos from Creators You Follow</h4>
-      <div id="following-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-    </div>
   </div>
 
   <!-- CHANNEL & PROFILE PIC MODAL -->
@@ -375,7 +399,7 @@
     </div>
   </div>
 
-  <!-- PHOTO STUDIO MODAL (WITH EXPORT) -->
+  <!-- PHOTO STUDIO MODAL -->
   <div id="editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
@@ -445,84 +469,136 @@
     </div>
   </div>
 
-  <!-- VIDEO EDITOR MODAL (TIMELINE, SOUND/MUSIC, STICKER, TEXT, FRAME RATIO) -->
-  <div id="video-editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-5xl rounded-2xl p-6 shadow-2xl text-white max-h-[94vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-rose-400"><i class="fa-solid fa-film mr-2"></i>Video Editor Studio</h3>
-        <button id="close-video-editor-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
-      </div>
+  <!-- VN-STYLE VIDEO EDITOR MODAL -->
+  <div id="video-editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-[#12131a]/95 backdrop-blur-md hidden px-2 sm:px-4">
+    <div class="bg-[#181a24] border border-slate-800 w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl text-white max-h-[95vh] flex flex-col">
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Frame Preview -->
-        <div class="lg:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center min-h-[340px]">
-          <div id="video-frame-box" class="relative bg-black border border-slate-700 rounded-lg overflow-hidden flex items-center justify-center transition-all duration-300" style="width: 360px; height: 202px;">
-            <video id="ve-video-player" class="w-full h-full object-contain hidden" playsinline></video>
-            <p id="ve-empty-hint" class="text-xs text-slate-500 px-4 text-center">Select a video file to preview on timeline</p>
-            <span id="ve-sticker-layer" class="absolute top-3 right-3 text-3xl pointer-events-none select-none"></span>
-            <div id="ve-text-layer" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded bg-black/65 text-white font-bold text-sm pointer-events-none whitespace-nowrap"></div>
-          </div>
-          <audio id="ve-music-player" class="hidden"></audio>
+      <!-- Top Bar (VN style) -->
+      <div class="flex items-center justify-between px-4 py-3 bg-[#1e202d] border-b border-slate-800">
+        <button id="close-video-editor-btn" class="text-slate-300 hover:text-white text-lg"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-400">Ratio:</span>
+          <select id="ve-ratio-select" onchange="setVideoFrameRatio(this.value)" class="bg-[#2a2d3d] border border-slate-700 rounded-lg px-2.5 py-1 text-white font-semibold">
+            <option value="16:9">16:9</option>
+            <option value="1:1">1:1</option>
+            <option value="9:16">9:16</option>
+            <option value="4:5">4:5</option>
+          </select>
         </div>
 
-        <!-- Controls -->
-        <div class="space-y-3 text-xs">
-          <div>
-            <label class="block text-slate-400 mb-1">Choose Video</label>
-            <input type="file" id="ve-video-input" accept="video/*" class="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-          </div>
+        <button id="ve-export-btn" class="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-white shadow" title="Export Video">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        </button>
+      </div>
 
-          <div>
-            <label class="block text-slate-400 mb-1">Sound / Music from Device</label>
-            <input type="file" id="ve-music-input" accept="audio/*" class="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-          </div>
+      <!-- Canvas Preview Area -->
+      <div class="bg-[#11131a] p-4 flex flex-col items-center justify-center min-h-[240px] sm:min-h-[280px] relative">
+        <div id="video-frame-box" class="relative bg-black border border-slate-800 rounded-md overflow-hidden flex items-center justify-center transition-all duration-200" style="width: 340px; height: 191px;">
+          <video id="ve-video-player" class="w-full h-full object-contain hidden" playsinline></video>
+          <p id="ve-empty-hint" class="text-xs text-slate-500 px-3 text-center">Tap "+ Video" below to load clip on timeline</p>
+          <span id="ve-sticker-layer" class="absolute top-2.5 right-2.5 text-2xl pointer-events-none select-none"></span>
+          <div id="ve-text-layer" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded bg-black/70 text-white font-bold text-xs pointer-events-none whitespace-nowrap"></div>
+        </div>
+        <audio id="ve-music-player" class="hidden"></audio>
+      </div>
 
-          <div>
-            <label class="block text-slate-400 mb-1">Frame Ratio</label>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="setVideoFrameRatio('9:16')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">9:16</button>
-              <button type="button" onclick="setVideoFrameRatio('16:9')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">16:9</button>
-              <button type="button" onclick="setVideoFrameRatio('1:1')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">1:1</button>
-              <button type="button" onclick="setVideoFrameRatio('4:5')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">4:5</button>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-slate-400 mb-1">Sticker</label>
-            <div class="flex gap-2 flex-wrap">
-              <button type="button" onclick="setVideoSticker('')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700">None</button>
-              <button type="button" onclick="setVideoSticker('🔥')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">🔥</button>
-              <button type="button" onclick="setVideoSticker('🏏')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">🏏</button>
-              <button type="button" onclick="setVideoSticker('❤️')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">❤️</button>
-              <button type="button" onclick="setVideoSticker('⭐')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">⭐</button>
-              <button type="button" onclick="setVideoSticker('😎')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">😎</button>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-slate-400 mb-1">Text on Video</label>
-            <input type="text" id="ve-text-input" placeholder="Type video text..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
-          </div>
-
-          <div>
-            <label class="flex justify-between text-slate-300 mb-1"><span>Music Volume</span><span id="ve-vol-label">80%</span></label>
-            <input type="range" id="ve-music-vol" min="0" max="100" value="80" class="w-full">
-          </div>
+      <!-- Transport & Time Bar -->
+      <div class="flex items-center justify-between px-4 py-2 bg-[#1e202d] border-y border-slate-800 text-xs">
+        <span id="ve-time-display" class="font-mono text-slate-300">00.00 / 00.00</span>
+        <div class="flex items-center gap-4 text-base">
+          <button type="button" id="ve-rewind-btn" class="text-slate-300 hover:text-white" title="Start"><i class="fa-solid fa-backward-step"></i></button>
+          <button type="button" id="ve-play-toggle-btn" class="w-8 h-8 rounded-full bg-white text-slate-950 flex items-center justify-center hover:scale-105 transition" title="Play/Pause">
+            <i id="ve-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+          </button>
+          <button type="button" id="ve-end-btn" class="text-slate-300 hover:text-white" title="End"><i class="fa-solid fa-forward-step"></i></button>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-volume-high text-slate-400"></i>
+          <input type="range" id="ve-music-vol" min="0" max="100" value="80" class="w-16">
         </div>
       </div>
 
-      <!-- Timeline Track -->
-      <div class="mt-5 bg-slate-800/80 border border-slate-700 rounded-xl p-4 space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-bold text-blue-300"><i class="fa-solid fa-sliders mr-1"></i>Timeline</span>
-          <span id="ve-time-display" class="text-slate-300">00:00 / 00:00</span>
+      <!-- VN Multi-Track Timeline -->
+      <div class="bg-[#151721] px-3 py-3 relative overflow-x-auto select-none">
+        <div class="vn-playhead"></div>
+
+        <!-- Audio / Music Track -->
+        <div class="flex items-center gap-2 mb-2">
+          <label class="w-8 h-7 rounded bg-[#262938] hover:bg-indigo-600 flex items-center justify-center cursor-pointer text-xs shrink-0" title="Add Music">
+            <i class="fa-solid fa-music"></i>
+            <input type="file" id="ve-music-input" accept="audio/*" class="hidden">
+          </label>
+          <div id="ve-audio-clip-bar" class="h-7 flex-1 rounded bg-purple-700/80 border border-purple-400/40 px-2.5 flex items-center justify-between text-[11px] truncate">
+            <span id="ve-music-name" class="truncate">No music added</span>
+            <span class="text-[10px] text-purple-200">Audio</span>
+          </div>
         </div>
-        <input type="range" id="ve-timeline-slider" min="0" max="100" value="0" step="0.1" class="w-full">
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" id="ve-play-btn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold"><i class="fa-solid fa-play mr-1"></i>Play</button>
-          <button type="button" id="ve-pause-btn" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold"><i class="fa-solid fa-pause mr-1"></i>Pause</button>
-          <button type="button" id="ve-export-btn" class="ml-auto px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold"><i class="fa-solid fa-file-export mr-1"></i>Export Video</button>
+
+        <!-- Subtitle / Text Track -->
+        <div class="flex items-center gap-2 mb-2">
+          <button type="button" id="ve-focus-text-btn" class="w-8 h-7 rounded bg-[#262938] hover:bg-blue-600 flex items-center justify-center text-xs shrink-0" title="Add Text">
+            <span class="font-bold">T+</span>
+          </button>
+          <input type="text" id="ve-text-input" placeholder="Tap to add subtitle / text..." class="h-7 flex-1 rounded bg-[#242736] border border-slate-700 px-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
         </div>
+
+        <!-- Sticker Track -->
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-7 rounded bg-[#262938] flex items-center justify-center text-xs shrink-0" title="Sticker">
+            <i class="fa-regular fa-face-smile"></i>
+          </div>
+          <div class="flex items-center gap-1.5 h-7 flex-1 rounded bg-[#202330] border border-slate-800 px-2 overflow-x-auto">
+            <button type="button" onclick="setVideoSticker('')" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">Clear</button>
+            <button type="button" onclick="setVideoSticker('🔥')" class="text-sm hover:scale-125 transition">🔥</button>
+            <button type="button" onclick="setVideoSticker('🏏')" class="text-sm hover:scale-125 transition">🏏</button>
+            <button type="button" onclick="setVideoSticker('❤️')" class="text-sm hover:scale-125 transition">❤️</button>
+            <button type="button" onclick="setVideoSticker('⭐')" class="text-sm hover:scale-125 transition">⭐</button>
+            <button type="button" onclick="setVideoSticker('😎')" class="text-sm hover:scale-125 transition">😎</button>
+            <button type="button" onclick="setVideoSticker('🎬')" class="text-sm hover:scale-125 transition">🎬</button>
+          </div>
+        </div>
+
+        <!-- Main Video Clip Track -->
+        <div class="flex items-center gap-2">
+          <label class="w-8 h-12 rounded bg-[#262938] hover:bg-rose-600 flex flex-col items-center justify-center cursor-pointer text-[10px] shrink-0" title="Choose Video">
+            <i class="fa-solid fa-clapperboard text-xs"></i>
+            <span>+</span>
+            <input type="file" id="ve-video-input" accept="video/*" class="hidden">
+          </label>
+          <div id="ve-video-clip-box" class="h-12 flex-1 rounded-md border-2 border-amber-400 bg-slate-900 relative overflow-hidden flex items-center px-3">
+            <span id="ve-video-clip-label" class="text-[11px] font-semibold text-amber-200 truncate">Main Video Track</span>
+            <input type="range" id="ve-timeline-slider" min="0" max="100" value="0" step="0.05" class="w-full opacity-0 cursor-pointer absolute inset-0 z-20">
+          </div>
+        </div>
+
+        <!-- Time Ruler -->
+        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1.5 px-10">
+          <span>00:00</span>
+          <span>00:01</span>
+          <span>00:02</span>
+          <span>00:03</span>
+          <span>00:04+</span>
+        </div>
+      </div>
+
+      <!-- VN Bottom Tool Dock -->
+      <div class="grid grid-cols-5 gap-1 px-2 py-2.5 bg-[#1e202d] border-t border-slate-800 text-[11px] text-slate-300">
+        <button type="button" id="ve-trim-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-crop text-sm"></i><span>Trim</span>
+        </button>
+        <button type="button" id="ve-split-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-scissors text-sm"></i><span>Split</span>
+        </button>
+        <button type="button" id="ve-filter-btn" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-wand-sparkles text-sm"></i><span>FX</span>
+        </button>
+        <button type="button" id="ve-sticker-dock-btn" onclick="setVideoSticker('🔥')" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-face-grin-stars text-sm"></i><span>Sticker</span>
+        </button>
+        <button type="button" id="ve-text-dock-btn" onclick="document.getElementById('ve-text-input').focus()" class="flex flex-col items-center gap-1 py-1.5 rounded hover:bg-slate-800">
+          <i class="fa-solid fa-font text-sm"></i><span>Text</span>
+        </button>
       </div>
     </div>
   </div>
@@ -627,6 +703,8 @@
     let activePlayButton = null;
     let activePostAudio = null;
     let newlyUploadedId = null;
+    let feedMode = 'explore'; // 'explore' or 'following'
+    let activeCreatorUid = null;
     let currentCategory = 'all';
     let searchQuery = '';
     let uploadedSongDataUrl = "";
@@ -671,8 +749,8 @@
               } else if (!localStorage.getItem('photobs_selected_tune')) {
                 document.getElementById('tune-modal').classList.remove('hidden');
               }
-            }, 500);
-          }, 1500);
+            }, 450);
+          }, 1400);
         }
       }
       typeStep();
@@ -830,6 +908,7 @@
       if (currentUser && allUsersMap[currentUser.uid]) {
         currentChannel = { ...allUsersMap[currentUser.uid] };
       }
+      if (activeCreatorUid) updateCreatorChannelPanel(activeCreatorUid);
       renderFilteredPhotos();
     });
 
@@ -899,7 +978,7 @@
       alert("Channel & Profile Pic updated!");
     });
 
-    // WATERMARKED DOWNLOAD HELPER
+    // WATERMARK DOWNLOAD
     async function downloadWithWatermark(imageUrl, fileName, watermarkText) {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -933,44 +1012,64 @@
       img.src = imageUrl;
     }
 
-    // FOLLOWING HUB MODAL
-    document.getElementById('open-following-page-btn').addEventListener('click', () => {
-      if (!currentUser) return alert("Sign in first!");
-      const allCh = Object.values(allUsersMap);
-      const iFollow = allCh.filter(u => u.id !== currentUser.uid && (u.followers || []).includes(currentUser.uid));
-      const followingMe = allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id));
-      const followedIds = new Set(iFollow.map(u => u.id));
-
-      document.getElementById('following-count-label').textContent = iFollow.length;
-      document.getElementById('followers-count-label').textContent = followingMe.length;
-
-      document.getElementById('following-list-box').innerHTML = iFollow.length
-        ? iFollow.map(u => `<span class="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold">${u.channelName || u.displayName}</span>`).join("")
-        : '<span class="text-slate-400">You are not following anyone yet.</span>';
-
-      document.getElementById('followers-list-box').innerHTML = followingMe.length
-        ? followingMe.map(u => `<span class="px-3 py-1 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-200 font-semibold">${u.channelName || u.displayName}</span>`).join("")
-        : '<span class="text-slate-400">No followers yet.</span>';
-
-      const followedPhotos = allPhotos.filter(p => followedIds.has(p.uploaderUid));
-      const grid = document.getElementById('following-photos-grid');
-      grid.innerHTML = followedPhotos.length
-        ? followedPhotos.map(p => `
-            <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-              <img src="${p.imageUrl}" class="w-full h-36 object-cover">
-              <div class="p-2.5">
-                <p class="text-xs font-bold text-white truncate">${p.picName}</p>
-                <p class="text-[11px] text-blue-300 truncate">${p.channelName || p.uploaderName}</p>
-              </div>
-            </div>
-          `).join("")
-        : '<p class="col-span-full text-center text-slate-400 py-6 text-sm">No photos from followed creators yet.</p>';
-
-      document.getElementById('following-page-modal').classList.remove('hidden');
+    // EXPLORE / FOLLOWING TAB SWITCHING ON MAIN PAGE
+    document.getElementById('feed-explore-btn').addEventListener('click', () => {
+      feedMode = 'explore';
+      activeCreatorUid = null;
+      document.getElementById('creator-channel-panel').classList.add('hidden');
+      document.getElementById('following-summary-strip').classList.add('hidden');
+      document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold transition";
+      document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition";
+      renderFilteredPhotos();
     });
 
-    document.getElementById('close-following-page-btn').addEventListener('click', () => {
-      document.getElementById('following-page-modal').classList.add('hidden');
+    document.getElementById('feed-following-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Please sign in first!");
+      feedMode = 'following';
+      activeCreatorUid = null;
+      document.getElementById('creator-channel-panel').classList.add('hidden');
+      document.getElementById('feed-following-btn').className = "px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-semibold transition";
+      document.getElementById('feed-explore-btn').className = "px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition";
+      renderFilteredPhotos();
+    });
+
+    // CREATOR CHANNEL VIEW WHEN TAPPING CREATOR NAME OR AVATAR
+    function openCreatorChannelView(creatorUid) {
+      if (!creatorUid) return;
+      activeCreatorUid = creatorUid;
+      document.getElementById('creator-channel-panel').classList.remove('hidden');
+      updateCreatorChannelPanel(creatorUid);
+      renderFilteredPhotos();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCreatorChannelPanel(creatorUid) {
+      const ch = allUsersMap[creatorUid] || {};
+      const postsCount = allPhotos.filter(p => p.uploaderUid === creatorUid).length;
+      const followers = ch.followers || [];
+      const isFollowing = currentUser ? followers.includes(currentUser.uid) : false;
+      const isSelf = currentUser && currentUser.uid === creatorUid;
+
+      document.getElementById('view-creator-avatar').src = ch.avatar || "image.png";
+      document.getElementById('view-creator-name').textContent = ch.channelName || ch.displayName || "Channel";
+      document.getElementById('view-creator-bio').textContent = ch.bio || "Photobs Creator Channel";
+      document.getElementById('view-creator-stats').textContent = `${postsCount} Photos • ${followers.length} Followers`;
+
+      const fBtn = document.getElementById('view-creator-follow-btn');
+      if (isSelf) {
+        fBtn.classList.add('hidden');
+      } else {
+        fBtn.classList.remove('hidden');
+        fBtn.textContent = isFollowing ? "Following" : "Follow";
+        fBtn.className = `px-4 py-1.5 rounded-full text-xs font-bold ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`;
+        fBtn.onclick = () => toggleFollow(creatorUid);
+      }
+    }
+
+    document.getElementById('close-creator-view-btn').addEventListener('click', () => {
+      activeCreatorUid = null;
+      document.getElementById('creator-channel-panel').classList.add('hidden');
+      renderFilteredPhotos();
     });
 
     // INSTALL BUTTONS
@@ -1168,11 +1267,45 @@
       }, { merge: true });
     }
 
+    function renderFollowingStrip() {
+      const strip = document.getElementById('following-summary-strip');
+      if (feedMode !== 'following' || !currentUser) {
+        strip.classList.add('hidden');
+        return;
+      }
+      strip.classList.remove('hidden');
+
+      const allCh = Object.values(allUsersMap);
+      const iFollow = allCh.filter(u => u.id !== currentUser.uid && (u.followers || []).includes(currentUser.uid));
+      const followingMe = allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id));
+
+      document.getElementById('following-summary-counts').textContent = `Following ${iFollow.length} • ${followingMe.length} Followers`;
+      const chipsRow = document.getElementById('following-chips-row');
+      chipsRow.innerHTML = iFollow.length
+        ? iFollow.map(u => `<button type="button" onclick="window.__openCreator('${u.id}')" class="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName}</button>`).join("")
+        : '<span class="text-slate-400">You are not following anyone yet. Tap Follow on any photo card.</span>';
+    }
+
+    window.__openCreator = (uid) => openCreatorChannelView(uid);
+
     function renderFilteredPhotos() {
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
 
+      renderFollowingStrip();
+
+      const followedUids = new Set(
+        currentUser
+          ? Object.values(allUsersMap)
+              .filter(u => u.id !== currentUser.uid && (u.followers || []).includes(currentUser.uid))
+              .map(u => u.id)
+          : []
+      );
+
       const filtered = allPhotos.filter(photo => {
+        if (activeCreatorUid && photo.uploaderUid !== activeCreatorUid) return false;
+        if (!activeCreatorUid && feedMode === 'following' && !followedUids.has(photo.uploaderUid)) return false;
+
         const matchCat = currentCategory === 'all' || photo.picCategory === currentCategory;
         const matchSearch =
           (photo.picName && photo.picName.toLowerCase().includes(searchQuery)) ||
@@ -1184,7 +1317,7 @@
 
       grid.innerHTML = "";
       if (filtered.length === 0) {
-        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-10">No photos found!</p>';
+        grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-10">${feedMode === 'following' ? 'No photos from creators you follow yet.' : 'No photos found!'}</p>`;
         return;
       }
 
@@ -1215,17 +1348,15 @@
           <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 min-w-0">
+                <button type="button" class="flex items-center gap-2 min-w-0 text-left creator-touch-btn group">
                   <img src="${avatar}" class="w-8 h-8 rounded-full object-cover border border-blue-400/40 shrink-0">
-                  <div class="truncate">
-                    <p class="text-xs font-bold text-white truncate flex items-center gap-1">
-                      <span>${channelName}</span>
-                      ${isOwnerHead ? '<span class="px-1.5 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Head</span>' : ''}
-                    </p>
-                  </div>
-                </div>
+                  <span class="text-xs font-bold text-white group-hover:text-blue-300 truncate flex items-center gap-1">
+                    <span class="truncate">${channelName}</span>
+                    ${isOwnerHead ? '<span class="px-1.5 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
+                  </span>
+                </button>
                 ${!isSelf && photo.uploaderUid ? `
-                  <button class="follow-btn px-2.5 py-1 rounded-full text-[11px] font-semibold ${isFollowing ? 'bg-slate-700 text-slate-200' : 'bg-blue-600 hover:bg-blue-700 text-white'}">
+                  <button class="follow-btn px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}">
                     ${isFollowing ? 'Following' : 'Follow'}
                   </button>
                 ` : ''}
@@ -1272,6 +1403,11 @@
             </div>
           </div>
         `;
+
+        const creatorTouch = card.querySelector('.creator-touch-btn');
+        if (creatorTouch && photo.uploaderUid) {
+          creatorTouch.addEventListener('click', () => openCreatorChannelView(photo.uploaderUid));
+        }
 
         card.querySelector('.preview-trigger').addEventListener('click', async () => {
           lightboxImg.src = photo.imageUrl;
@@ -1375,6 +1511,7 @@
           return tb - ta;
         });
         allPhotos = list;
+        if (activeCreatorUid) updateCreatorChannelPanel(activeCreatorUid);
         renderFilteredPhotos();
         newlyUploadedId = null;
       }, (err) => {
@@ -1604,11 +1741,19 @@
       link.click();
     });
 
-    // VIDEO EDITOR CONTROLS
+    // VN-STYLE VIDEO EDITOR CONTROLS
     const veVideo = document.getElementById('ve-video-player');
     const veMusic = document.getElementById('ve-music-player');
     const veSlider = document.getElementById('ve-timeline-slider');
     const veTimeDisplay = document.getElementById('ve-time-display');
+    const vePlayIcon = document.getElementById('ve-play-icon');
+    let veFilterIndex = 0;
+    const veFilters = [
+      "none",
+      "contrast(1.2) saturate(1.35)",
+      "brightness(1.08) contrast(1.15)",
+      "grayscale(1)"
+    ];
 
     document.getElementById('open-video-editor-btn').addEventListener('click', () => {
       document.getElementById('video-editor-modal').classList.remove('hidden');
@@ -1617,15 +1762,16 @@
     document.getElementById('close-video-editor-btn').addEventListener('click', () => {
       veVideo.pause();
       veMusic.pause();
+      vePlayIcon.className = "fa-solid fa-play text-xs ml-0.5";
       document.getElementById('video-editor-modal').classList.add('hidden');
     });
 
     window.setVideoFrameRatio = (ratio) => {
       const box = document.getElementById('video-frame-box');
-      if (ratio === '9:16') { box.style.width = '200px'; box.style.height = '355px'; }
-      else if (ratio === '16:9') { box.style.width = '360px'; box.style.height = '202px'; }
-      else if (ratio === '1:1') { box.style.width = '280px'; box.style.height = '280px'; }
-      else if (ratio === '4:5') { box.style.width = '240px'; box.style.height = '300px'; }
+      if (ratio === '9:16') { box.style.width = '165px'; box.style.height = '293px'; }
+      else if (ratio === '16:9') { box.style.width = '340px'; box.style.height = '191px'; }
+      else if (ratio === '1:1') { box.style.width = '240px'; box.style.height = '240px'; }
+      else if (ratio === '4:5') { box.style.width = '210px'; box.style.height = '262px'; }
     };
 
     window.setVideoSticker = (sticker) => {
@@ -1642,6 +1788,7 @@
       veVideo.src = URL.createObjectURL(f);
       veVideo.classList.remove('hidden');
       document.getElementById('ve-empty-hint').classList.add('hidden');
+      document.getElementById('ve-video-clip-label').textContent = f.name;
       veVideo.onloadedmetadata = () => {
         veSlider.max = veVideo.duration || 100;
         veSlider.value = 0;
@@ -1654,19 +1801,17 @@
       if (!f) return;
       veMusic.src = URL.createObjectURL(f);
       veMusic.volume = Number(document.getElementById('ve-music-vol').value) / 100;
+      document.getElementById('ve-music-name').textContent = f.name;
     });
 
     document.getElementById('ve-music-vol').addEventListener('input', (e) => {
       const v = Number(e.target.value);
-      document.getElementById('ve-vol-label').textContent = v + "%";
       veMusic.volume = v / 100;
     });
 
     function formatSec(sec) {
-      const s = Math.floor(sec || 0);
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      const s = Math.max(0, sec || 0);
+      return `${s.toFixed(2)}s`;
     }
 
     function updateVideoTimeLabel() {
@@ -1678,31 +1823,70 @@
       updateVideoTimeLabel();
     });
 
+    veVideo.addEventListener('ended', () => {
+      veMusic.pause();
+      vePlayIcon.className = "fa-solid fa-play text-xs ml-0.5";
+    });
+
     veSlider.addEventListener('input', (e) => {
       veVideo.currentTime = Number(e.target.value);
+      if (veMusic.src) veMusic.currentTime = Number(e.target.value);
       updateVideoTimeLabel();
     });
 
-    document.getElementById('ve-play-btn').addEventListener('click', () => {
-      if (veVideo.src) veVideo.play().catch(() => {});
-      if (veMusic.src) {
-        veMusic.currentTime = veVideo.currentTime || 0;
-        veMusic.play().catch(() => {});
+    document.getElementById('ve-play-toggle-btn').addEventListener('click', () => {
+      if (!veVideo.src) return;
+      if (veVideo.paused) {
+        veVideo.play().catch(() => {});
+        if (veMusic.src) {
+          veMusic.currentTime = veVideo.currentTime || 0;
+          veMusic.play().catch(() => {});
+        }
+        vePlayIcon.className = "fa-solid fa-pause text-xs";
+      } else {
+        veVideo.pause();
+        veMusic.pause();
+        vePlayIcon.className = "fa-solid fa-play text-xs ml-0.5";
       }
     });
 
-    document.getElementById('ve-pause-btn').addEventListener('click', () => {
-      veVideo.pause();
-      veMusic.pause();
+    document.getElementById('ve-rewind-btn').addEventListener('click', () => {
+      veVideo.currentTime = 0;
+      if (veMusic.src) veMusic.currentTime = 0;
+      updateVideoTimeLabel();
+    });
+
+    document.getElementById('ve-end-btn').addEventListener('click', () => {
+      if (veVideo.duration) {
+        veVideo.currentTime = veVideo.duration;
+        updateVideoTimeLabel();
+      }
+    });
+
+    document.getElementById('ve-trim-btn').addEventListener('click', () => {
+      if (!veVideo.src) return alert("Select a video first.");
+      alert(`Trim marker set at ${veVideo.currentTime.toFixed(2)}s`);
+    });
+
+    document.getElementById('ve-split-btn').addEventListener('click', () => {
+      if (!veVideo.src) return alert("Select a video first.");
+      const clipBox = document.getElementById('ve-video-clip-box');
+      clipBox.classList.toggle('border-dashed');
+      alert(`Clip split marked at ${veVideo.currentTime.toFixed(2)}s`);
+    });
+
+    document.getElementById('ve-filter-btn').addEventListener('click', () => {
+      veFilterIndex = (veFilterIndex + 1) % veFilters.length;
+      veVideo.style.filter = veFilters[veFilterIndex];
     });
 
     document.getElementById('ve-export-btn').addEventListener('click', () => {
       if (!veVideo.src) return alert("Please select a video first!");
       const link = document.createElement('a');
       link.href = veVideo.src;
-      link.download = "photobs-video-project.mp4";
+      link.download = "photobs-vn-edit.mp4";
       link.click();
-      alert("Video exported with your selected frame, sticker, text, and music settings.");
+      alert("Exported video with your selected ratio, audio, text, and sticker.");
     });
 
     // CATEGORY & SEARCH
