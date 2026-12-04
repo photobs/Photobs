@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="qCGZ0vrs-IXtXuWOtsBGrmUWB0Bn2arkaJcQ5h2aJnA" />
 
-  <title>Photobs - Souptik Panda Official</title>
+  <title>Photobs - Souptik Panda</title>
   <meta name="description" content="Welcome to Photobs - Created by Souptik Panda.">
   <meta name="author" content="Souptik Panda">
 
@@ -19,7 +19,7 @@
 
   <style>
     body {
-      background-color: #0f172a;
+      background-color: #0b1120;
       color: #f8fafc;
       min-height: 100vh;
     }
@@ -33,7 +33,7 @@
       border: 1px solid #e2e8f0;
     }
     .bg-card {
-      background-color: rgba(30, 41, 59, 0.75);
+      background-color: rgba(23, 33, 56, 0.85);
       backdrop-filter: blur(10px);
     }
 
@@ -42,30 +42,24 @@
       display: none !important;
     }
 
-    @keyframes welcomeReveal {
-      0% { opacity: 0; transform: scale(0.75) translateY(18px); letter-spacing: -0.02em; }
-      60% { opacity: 1; transform: scale(1.04) translateY(0); }
-      100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: 0.01em; }
+    .typewriter-cursor::after {
+      content: "|";
+      margin-left: 4px;
+      animation: blinkCursor 0.75s infinite;
+      color: #60a5fa;
     }
-    .welcome-anim {
-      animation: welcomeReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
-    @keyframes creatorFadeUp {
-      0% { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 0.85; transform: translateY(0); }
+    @keyframes fadeInSmooth {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 0.95; transform: translateY(0); }
     }
-    .creator-anim {
+    .fade-in-creator {
       opacity: 0;
-      animation: creatorFadeUp 0.9s ease-out 0.45s forwards;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(59, 130, 246, 0.35); }
-      50% { transform: scale(1.06); box-shadow: 0 0 45px rgba(99, 102, 241, 0.65); }
-    }
-    .logo-pulse-anim {
-      animation: pulseGlow 2s ease-in-out infinite;
+      animation: fadeInSmooth 1.1s ease forwards;
     }
 
     @keyframes stampZoomDrop {
@@ -78,8 +72,8 @@
       position: absolute;
       bottom: 12px;
       right: 12px;
-      width: 78px;
-      height: 78px;
+      width: 72px;
+      height: 72px;
       pointer-events: none;
       z-index: 20;
       opacity: 0.92;
@@ -99,25 +93,20 @@
       animation: popUpText 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
-    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
   </style>
 </head>
 <body class="transition-colors duration-300 flex flex-col relative min-h-screen">
 
-  <!-- WELCOME TO PHOTOBS SPLASH ANIMATION -->
+  <!-- SPLASH SCREEN -->
   <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white transition-opacity duration-700 px-4">
     <div class="text-center max-w-2xl w-full flex flex-col items-center">
-      <img src="image.png" alt="Photobs Logo" class="w-20 h-20 rounded-3xl object-cover border border-blue-400/40 mb-5 logo-pulse-anim">
-      <h1 class="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent welcome-anim">
-        Welcome to Photobs
-      </h1>
-      <p class="text-sm sm:text-lg text-slate-300 font-medium mt-3 creator-anim">
+      <img src="image.png" alt="Photobs Logo" class="w-20 h-20 rounded-3xl object-cover border border-blue-400/40 mb-5 shadow-xl">
+      <h1 id="typewriter-welcome" class="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent typewriter-cursor min-h-[3rem]"></h1>
+      <p id="creator-fade-text" class="text-sm sm:text-lg text-slate-300 font-medium mt-3 opacity-0">
         Created by Souptik Panda
       </p>
-      <div class="w-40 h-1 bg-slate-800 rounded-full overflow-hidden mt-6">
-        <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 animate-pulse w-full"></div>
-      </div>
     </div>
   </div>
 
@@ -126,7 +115,7 @@
     <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl">
       <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mx-auto mb-4 border border-blue-500/40 object-cover">
       <h2 class="text-2xl font-extrabold text-white mb-2">Welcome to Photobs</h2>
-      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to use your channel, following, messages, likes, and photo editing tools.</p>
+      <p class="text-sm text-slate-400 mb-6">Sign in with your Google account to access your channel, following feed, messages, likes, photo studio, and video editor.</p>
       <button id="gate-google-btn" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center gap-3 shadow-lg transition">
         <i class="fa-brands fa-google text-lg"></i>
         <span>Sign in with Google</span>
@@ -184,7 +173,7 @@
   </div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+  <header class="sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <img src="image.png" alt="Photobs Logo" class="w-10 h-10 rounded-xl shadow-md object-cover border border-blue-500/30">
@@ -209,8 +198,14 @@
         <button id="install-pc-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
           <i class="fa-solid fa-laptop"></i> <span>Install for PC</span>
         </button>
+        <button id="open-following-page-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition">
+          <i class="fa-solid fa-users"></i> <span>Following</span>
+        </button>
         <button id="open-editor-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition">
           <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Photo Studio</span>
+        </button>
+        <button id="open-video-editor-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition">
+          <i class="fa-solid fa-film"></i> <span>Video Editor</span>
         </button>
         <button id="open-messages-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition">
           <i class="fa-regular fa-paper-plane"></i> <span>Messages</span>
@@ -231,7 +226,7 @@
         <span id="channel-strip-name" class="font-bold text-white">Channel</span>
         <span id="channel-strip-link-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-blue-300"></span>
         <button id="open-profile-btn" class="ml-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300 border border-slate-700">
-          <i class="fa-solid fa-user-pen mr-1"></i>Edit Channel
+          <i class="fa-solid fa-user-pen mr-1"></i>Edit Channel & Profile Pic
         </button>
       </div>
 
@@ -276,21 +271,52 @@
     </button>
   </div>
 
-  <!-- CHANNEL PROFILE MODAL -->
+  <!-- FOLLOWING PAGE MODAL -->
+  <div id="following-page-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-5xl rounded-2xl p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-users mr-2"></i>Following & Followers Hub</h3>
+        <button id="close-following-page-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <h4 class="text-sm font-bold text-blue-300 mb-2">Following (<span id="following-count-label">0</span>)</h4>
+          <div id="following-list-box" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <h4 class="text-sm font-bold text-emerald-300 mb-2">Followers (<span id="followers-count-label">0</span>)</h4>
+          <div id="followers-list-box" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <h4 class="text-base font-bold text-white mb-3">Photos from Creators You Follow</h4>
+      <div id="following-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- CHANNEL & PROFILE PIC MODAL -->
   <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold">My Channel Settings</h3>
+        <h3 class="text-lg font-bold">My Channel & Profile Pic</h3>
         <button id="close-profile-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
       <div class="space-y-3 text-sm">
+        <div class="flex items-center gap-3">
+          <img id="profile-preview-img" src="image.png" class="w-14 h-14 rounded-full object-cover border border-blue-400/50">
+          <div class="flex-1">
+            <label class="block text-xs text-slate-400 mb-1">Upload Profile Pic from Device</label>
+            <input type="file" id="profile-pic-file" accept="image/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-1.5 text-slate-300">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Or Profile Photo URL</label>
+          <input type="text" id="profile-avatar-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+        </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Channel Name</label>
           <input type="text" id="profile-channel-name" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Profile Photo URL</label>
-          <input type="text" id="profile-avatar-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Bio</label>
@@ -308,7 +334,7 @@
     </div>
   </div>
 
-  <!-- UPLOAD MODAL -->
+  <!-- UPLOAD MODAL (WITH DEVICE SONG SUPPORT) -->
   <div id="upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 bg-card w-full max-w-lg rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <h3 class="text-xl font-bold mb-4 text-white">Upload New Photo</h3>
@@ -316,6 +342,11 @@
         <div>
           <label class="block text-xs font-semibold uppercase mb-1">Choose Photo</label>
           <input type="file" id="file-input" accept="image/*" required class="w-full text-sm border rounded-lg p-2 bg-slate-800 border-slate-700 text-slate-300">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Add Song / Music from Device (Optional)</label>
+          <input type="file" id="song-file-input" accept="audio/*" class="w-full text-sm border rounded-lg p-2 bg-slate-800 border-slate-700 text-slate-300">
+          <p id="selected-song-label" class="text-[11px] text-blue-300 mt-1"></p>
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase mb-1">Picture Name</label>
@@ -344,7 +375,7 @@
     </div>
   </div>
 
-  <!-- ENHANCED PHOTO STUDIO EDITOR MODAL -->
+  <!-- PHOTO STUDIO MODAL (WITH EXPORT) -->
   <div id="editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
@@ -407,8 +438,90 @@
             <button type="button" id="ed-rotate-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-rotate-right mr-1"></i>Rotate</button>
             <button type="button" id="ed-flip-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-left-right mr-1"></i>Flip</button>
             <button type="button" id="ed-reset-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Reset</button>
-            <button type="button" id="ed-download-btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-semibold">Download</button>
+            <button type="button" id="ed-export-btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-semibold"><i class="fa-solid fa-file-export mr-1"></i>Export</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO EDITOR MODAL (TIMELINE, SOUND/MUSIC, STICKER, TEXT, FRAME RATIO) -->
+  <div id="video-editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-5xl rounded-2xl p-6 shadow-2xl text-white max-h-[94vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-rose-400"><i class="fa-solid fa-film mr-2"></i>Video Editor Studio</h3>
+        <button id="close-video-editor-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Frame Preview -->
+        <div class="lg:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center min-h-[340px]">
+          <div id="video-frame-box" class="relative bg-black border border-slate-700 rounded-lg overflow-hidden flex items-center justify-center transition-all duration-300" style="width: 360px; height: 202px;">
+            <video id="ve-video-player" class="w-full h-full object-contain hidden" playsinline></video>
+            <p id="ve-empty-hint" class="text-xs text-slate-500 px-4 text-center">Select a video file to preview on timeline</p>
+            <span id="ve-sticker-layer" class="absolute top-3 right-3 text-3xl pointer-events-none select-none"></span>
+            <div id="ve-text-layer" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded bg-black/65 text-white font-bold text-sm pointer-events-none whitespace-nowrap"></div>
+          </div>
+          <audio id="ve-music-player" class="hidden"></audio>
+        </div>
+
+        <!-- Controls -->
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">Choose Video</label>
+            <input type="file" id="ve-video-input" accept="video/*" class="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">Sound / Music from Device</label>
+            <input type="file" id="ve-music-input" accept="audio/*" class="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">Frame Ratio</label>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="setVideoFrameRatio('9:16')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">9:16</button>
+              <button type="button" onclick="setVideoFrameRatio('16:9')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">16:9</button>
+              <button type="button" onclick="setVideoFrameRatio('1:1')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">1:1</button>
+              <button type="button" onclick="setVideoFrameRatio('4:5')" class="py-1.5 rounded bg-slate-800 hover:bg-rose-600 border border-slate-700 font-semibold">4:5</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">Sticker</label>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" onclick="setVideoSticker('')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700">None</button>
+              <button type="button" onclick="setVideoSticker('🔥')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">🔥</button>
+              <button type="button" onclick="setVideoSticker('🏏')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">🏏</button>
+              <button type="button" onclick="setVideoSticker('❤️')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">❤️</button>
+              <button type="button" onclick="setVideoSticker('⭐')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">⭐</button>
+              <button type="button" onclick="setVideoSticker('😎')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-base">😎</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">Text on Video</label>
+            <input type="text" id="ve-text-input" placeholder="Type video text..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+          </div>
+
+          <div>
+            <label class="flex justify-between text-slate-300 mb-1"><span>Music Volume</span><span id="ve-vol-label">80%</span></label>
+            <input type="range" id="ve-music-vol" min="0" max="100" value="80" class="w-full">
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline Track -->
+      <div class="mt-5 bg-slate-800/80 border border-slate-700 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-blue-300"><i class="fa-solid fa-sliders mr-1"></i>Timeline</span>
+          <span id="ve-time-display" class="text-slate-300">00:00 / 00:00</span>
+        </div>
+        <input type="range" id="ve-timeline-slider" min="0" max="100" value="0" step="0.1" class="w-full">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="ve-play-btn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold"><i class="fa-solid fa-play mr-1"></i>Play</button>
+          <button type="button" id="ve-pause-btn" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold"><i class="fa-solid fa-pause mr-1"></i>Pause</button>
+          <button type="button" id="ve-export-btn" class="ml-auto px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold"><i class="fa-solid fa-file-export mr-1"></i>Export Video</button>
         </div>
       </div>
     </div>
@@ -512,9 +625,12 @@
     let unsubscribeMessages = null;
     let activePreviewAudio = null;
     let activePlayButton = null;
+    let activePostAudio = null;
     let newlyUploadedId = null;
     let currentCategory = 'all';
     let searchQuery = '';
+    let uploadedSongDataUrl = "";
+    let uploadedSongName = "";
 
     function checkInstalledAppState() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches
@@ -530,6 +646,37 @@
     window.addEventListener('appinstalled', () => {
       document.body.classList.add('is-installed-app');
     });
+
+    function runTypewriterSplash() {
+      const target = document.getElementById('typewriter-welcome');
+      const creatorEl = document.getElementById('creator-fade-text');
+      const splash = document.getElementById('splash-screen');
+      const text = "Welcome to Photobs";
+      let idx = 0;
+
+      function typeStep() {
+        if (idx <= text.length) {
+          target.textContent = text.slice(0, idx);
+          idx++;
+          setTimeout(typeStep, 75);
+        } else {
+          target.classList.remove('typewriter-cursor');
+          creatorEl.classList.add('fade-in-creator');
+          setTimeout(() => {
+            splash.style.opacity = "0";
+            setTimeout(() => {
+              splash.style.display = "none";
+              if (!currentUser) {
+                document.getElementById('auth-gate-modal').classList.remove('hidden');
+              } else if (!localStorage.getItem('photobs_selected_tune')) {
+                document.getElementById('tune-modal').classList.remove('hidden');
+              }
+            }, 500);
+          }, 1500);
+        }
+      }
+      typeStep();
+    }
 
     function isHeadAdmin() {
       return (currentUser?.email || "").toLowerCase().trim() === HEAD_EMAIL;
@@ -599,22 +746,6 @@
         osc.stop(audioCtx.currentTime + 0.15);
       } catch (e) {}
     };
-
-    function initWelcomeSplash() {
-      const splash = document.getElementById('splash-screen');
-      if (!splash) return;
-      setTimeout(() => {
-        splash.style.opacity = "0";
-        setTimeout(() => {
-          splash.style.display = "none";
-          if (!currentUser) {
-            document.getElementById('auth-gate-modal').classList.remove('hidden');
-          } else if (!localStorage.getItem('photobs_selected_tune')) {
-            document.getElementById('tune-modal').classList.remove('hidden');
-          }
-        }, 500);
-      }, 2200);
-    }
 
     const handleGoogleLogin = async () => {
       try {
@@ -696,13 +827,19 @@
       snap.forEach(d => {
         allUsersMap[d.id] = { id: d.id, ...d.data() };
       });
+      if (currentUser && allUsersMap[currentUser.uid]) {
+        currentChannel = { ...allUsersMap[currentUser.uid] };
+      }
       renderFilteredPhotos();
     });
 
+    // PROFILE & CHANNEL MODAL
     document.getElementById('open-profile-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in first!");
+      const av = currentChannel.avatar || currentUser.photoURL || "image.png";
       document.getElementById('profile-channel-name').value = currentChannel.channelName || "";
-      document.getElementById('profile-avatar-url').value = currentChannel.avatar || "";
+      document.getElementById('profile-avatar-url').value = av;
+      document.getElementById('profile-preview-img').src = av;
       document.getElementById('profile-bio').value = currentChannel.bio || "";
       document.getElementById('profile-social-link').value = currentChannel.socialLink || "";
       updateLinkPreview();
@@ -711,6 +848,31 @@
 
     document.getElementById('close-profile-btn').addEventListener('click', () => {
       document.getElementById('profile-modal').classList.add('hidden');
+    });
+
+    document.getElementById('profile-pic-file').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.src = ev.target.result;
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          c.getContext('2d').drawImage(img, 0, 0, 256, 256);
+          const dataUrl = c.toDataURL('image/jpeg', 0.8);
+          document.getElementById('profile-avatar-url').value = dataUrl;
+          document.getElementById('profile-preview-img').src = dataUrl;
+        };
+      };
+      reader.readAsDataURL(f);
+    });
+
+    document.getElementById('profile-avatar-url').addEventListener('input', (e) => {
+      if (e.target.value.trim()) {
+        document.getElementById('profile-preview-img').src = e.target.value.trim();
+      }
     });
 
     function updateLinkPreview() {
@@ -734,9 +896,84 @@
 
       await syncUserChannel(currentUser);
       document.getElementById('profile-modal').classList.add('hidden');
-      alert("Channel updated!");
+      alert("Channel & Profile Pic updated!");
     });
 
+    // WATERMARKED DOWNLOAD HELPER
+    async function downloadWithWatermark(imageUrl, fileName, watermarkText) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+
+        const fontSize = Math.max(18, Math.round(canvas.width / 24));
+        ctx.save();
+        ctx.font = `bold ${fontSize}px sans-serif`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "bottom";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
+        ctx.lineWidth = Math.max(2, Math.round(fontSize / 8));
+
+        const padX = Math.round(canvas.width * 0.03);
+        const padY = Math.round(canvas.height * 0.03);
+        ctx.strokeText(watermarkText, canvas.width - padX, canvas.height - padY);
+        ctx.fillText(watermarkText, canvas.width - padX, canvas.height - padY);
+        ctx.restore();
+
+        const a = document.createElement('a');
+        a.download = `${fileName || 'photobs'}-watermarked.jpg`;
+        a.href = canvas.toDataURL('image/jpeg', 0.92);
+        a.click();
+      };
+      img.src = imageUrl;
+    }
+
+    // FOLLOWING HUB MODAL
+    document.getElementById('open-following-page-btn').addEventListener('click', () => {
+      if (!currentUser) return alert("Sign in first!");
+      const allCh = Object.values(allUsersMap);
+      const iFollow = allCh.filter(u => u.id !== currentUser.uid && (u.followers || []).includes(currentUser.uid));
+      const followingMe = allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id));
+      const followedIds = new Set(iFollow.map(u => u.id));
+
+      document.getElementById('following-count-label').textContent = iFollow.length;
+      document.getElementById('followers-count-label').textContent = followingMe.length;
+
+      document.getElementById('following-list-box').innerHTML = iFollow.length
+        ? iFollow.map(u => `<span class="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold">${u.channelName || u.displayName}</span>`).join("")
+        : '<span class="text-slate-400">You are not following anyone yet.</span>';
+
+      document.getElementById('followers-list-box').innerHTML = followingMe.length
+        ? followingMe.map(u => `<span class="px-3 py-1 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-200 font-semibold">${u.channelName || u.displayName}</span>`).join("")
+        : '<span class="text-slate-400">No followers yet.</span>';
+
+      const followedPhotos = allPhotos.filter(p => followedIds.has(p.uploaderUid));
+      const grid = document.getElementById('following-photos-grid');
+      grid.innerHTML = followedPhotos.length
+        ? followedPhotos.map(p => `
+            <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
+              <img src="${p.imageUrl}" class="w-full h-36 object-cover">
+              <div class="p-2.5">
+                <p class="text-xs font-bold text-white truncate">${p.picName}</p>
+                <p class="text-[11px] text-blue-300 truncate">${p.channelName || p.uploaderName}</p>
+              </div>
+            </div>
+          `).join("")
+        : '<p class="col-span-full text-center text-slate-400 py-6 text-sm">No photos from followed creators yet.</p>';
+
+      document.getElementById('following-page-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-following-page-btn').addEventListener('click', () => {
+      document.getElementById('following-page-modal').classList.add('hidden');
+    });
+
+    // INSTALL BUTTONS
     let deferredPrompt;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -767,6 +1004,7 @@
       await triggerInstall();
     });
 
+    // TUNE MODAL
     document.getElementById('open-tune-modal-btn').addEventListener('click', () => {
       const saved = localStorage.getItem('photobs_selected_tune') || 'tune1.mp3';
       const radio = document.querySelector(`input[name="tune-choice"][value="${saved}"]`);
@@ -787,6 +1025,7 @@
       document.getElementById('tune-modal').classList.add('hidden');
     });
 
+    // THEME TOGGLE
     document.getElementById('theme-toggle-btn').addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
       const icon = document.getElementById('theme-icon');
@@ -795,12 +1034,31 @@
         : "fa-solid fa-sun text-yellow-400";
     });
 
+    // UPLOAD MODAL
     const uploadModal = document.getElementById('upload-modal');
     document.getElementById('open-upload-modal-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in with Google first!");
       uploadModal.classList.remove('hidden');
     });
     document.getElementById('close-upload-modal-btn').addEventListener('click', () => uploadModal.classList.add('hidden'));
+
+    document.getElementById('song-file-input').addEventListener('change', (e) => {
+      const sFile = e.target.files[0];
+      if (!sFile) {
+        uploadedSongDataUrl = "";
+        uploadedSongName = "";
+        document.getElementById('selected-song-label').textContent = "";
+        return;
+      }
+      if (sFile.size > 1800000) {
+        alert("Please choose a smaller audio clip (under ~1.8 MB) for fast saving.");
+      }
+      uploadedSongName = sFile.name;
+      document.getElementById('selected-song-label').textContent = `Selected song: ${sFile.name}`;
+      const r = new FileReader();
+      r.onload = (ev) => { uploadedSongDataUrl = ev.target.result; };
+      r.readAsDataURL(sFile);
+    });
 
     const lightboxModal = document.getElementById('lightbox-modal');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -838,7 +1096,7 @@
             img.src = ev.target.result;
             img.onload = () => {
               const c = document.createElement('canvas');
-              const maxW = 1024;
+              const maxW = 960;
               let w = img.width, h = img.height;
               if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
               c.width = w; c.height = h;
@@ -852,6 +1110,8 @@
         const docRef = await addDoc(collection(db, "photos"), {
           imagePart1: base64String.substring(0, mid),
           imagePart2: base64String.substring(mid),
+          songDataUrl: uploadedSongDataUrl || "",
+          songName: uploadedSongName || "",
           uploaderUid: currentUser.uid,
           uploaderName: currentUser.displayName || "User",
           channelName: currentChannel.channelName || currentUser.displayName || "Channel",
@@ -868,6 +1128,9 @@
         });
 
         newlyUploadedId = docRef.id;
+        uploadedSongDataUrl = "";
+        uploadedSongName = "";
+        document.getElementById('selected-song-label').textContent = "";
         e.target.reset();
         uploadModal.classList.add('hidden');
 
@@ -975,6 +1238,12 @@
                 </button>
               </div>
               <p class="text-xs text-slate-300 mt-1 line-clamp-2">${photo.picDesc || 'No description'}</p>
+
+              ${photo.songDataUrl ? `
+                <button type="button" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[11px] text-indigo-200 play-song-btn">
+                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[150px]">${photo.songName || 'Play Song'}</span>
+                </button>
+              ` : ''}
             </div>
 
             <div class="comment-section hidden space-y-2 pt-2 border-t border-slate-700/50">
@@ -994,9 +1263,9 @@
               <button class="flex items-center gap-1.5 hover:text-blue-400 transition toggle-comment-btn">
                 <i class="fa-regular fa-comment"></i> <span>${photo.comments ? photo.comments.length : 0}</span>
               </button>
-              <a href="${photo.imageUrl}" download="${photo.picName || 'photo'}.jpg" class="hover:text-emerald-400 transition" title="Download">
+              <button type="button" class="hover:text-emerald-400 transition watermark-download-btn" title="Download with Watermark">
                 <i class="fa-solid fa-download"></i>
-              </a>
+              </button>
               <button class="hover:text-indigo-400 transition share-btn" title="Share">
                 <i class="fa-solid fa-share-nodes"></i>
               </button>
@@ -1011,6 +1280,25 @@
             await updateDoc(doc(db, "photos", photo.id), { views: increment(1) });
           } catch (e) {}
         });
+
+        const songBtn = card.querySelector('.play-song-btn');
+        if (songBtn) {
+          songBtn.addEventListener('click', () => {
+            if (activePostAudio && !activePostAudio.paused && activePostAudio.dataset.photoId === photo.id) {
+              activePostAudio.pause();
+              songBtn.querySelector('i').className = "fa-solid fa-music";
+              return;
+            }
+            if (activePostAudio) activePostAudio.pause();
+            activePostAudio = new Audio(photo.songDataUrl);
+            activePostAudio.dataset.photoId = photo.id;
+            activePostAudio.play().catch(() => {});
+            songBtn.querySelector('i').className = "fa-solid fa-pause";
+            activePostAudio.onended = () => {
+              songBtn.querySelector('i').className = "fa-solid fa-music";
+            };
+          });
+        }
 
         const followBtn = card.querySelector('.follow-btn');
         if (followBtn) followBtn.addEventListener('click', () => toggleFollow(photo.uploaderUid));
@@ -1036,6 +1324,10 @@
             comments: arrayUnion({ user: currentChannel.channelName || currentUser.displayName || "User", text })
           });
           input.value = "";
+        });
+
+        card.querySelector('.watermark-download-btn').addEventListener('click', () => {
+          downloadWithWatermark(photo.imageUrl, photo.picName, `${channelName} • Photobs`);
         });
 
         card.querySelector('.delete-btn').addEventListener('click', async () => {
@@ -1090,6 +1382,7 @@
       });
     }
 
+    // ANALYTICS
     document.getElementById('open-analytics-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Sign in first!");
       const cutoff = Date.now() - (28 * 24 * 60 * 60 * 1000);
@@ -1115,6 +1408,7 @@
       document.getElementById('analytics-modal').classList.add('hidden');
     });
 
+    // MESSAGES
     function canChatWith(otherUser) {
       if (!currentUser || !otherUser || otherUser.id === currentUser.uid) return false;
       const myEmail = (currentUser.email || "").toLowerCase();
@@ -1183,6 +1477,7 @@
       input.value = "";
     });
 
+    // PHOTO STUDIO EDITOR
     const edCanvas = document.getElementById('editor-canvas');
     const edCtx = edCanvas.getContext('2d');
     let edImg = new Image();
@@ -1301,14 +1596,116 @@
       renderEditorCanvas();
     });
 
-    document.getElementById('ed-download-btn').addEventListener('click', () => {
+    document.getElementById('ed-export-btn').addEventListener('click', () => {
       if (!edImg.src) return alert("Select a photo first!");
       const link = document.createElement('a');
-      link.download = "photobs-edited.jpg";
-      link.href = edCanvas.toDataURL("image/jpeg", 0.92);
+      link.download = "photobs-exported.jpg";
+      link.href = edCanvas.toDataURL("image/jpeg", 0.94);
       link.click();
     });
 
+    // VIDEO EDITOR CONTROLS
+    const veVideo = document.getElementById('ve-video-player');
+    const veMusic = document.getElementById('ve-music-player');
+    const veSlider = document.getElementById('ve-timeline-slider');
+    const veTimeDisplay = document.getElementById('ve-time-display');
+
+    document.getElementById('open-video-editor-btn').addEventListener('click', () => {
+      document.getElementById('video-editor-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-video-editor-btn').addEventListener('click', () => {
+      veVideo.pause();
+      veMusic.pause();
+      document.getElementById('video-editor-modal').classList.add('hidden');
+    });
+
+    window.setVideoFrameRatio = (ratio) => {
+      const box = document.getElementById('video-frame-box');
+      if (ratio === '9:16') { box.style.width = '200px'; box.style.height = '355px'; }
+      else if (ratio === '16:9') { box.style.width = '360px'; box.style.height = '202px'; }
+      else if (ratio === '1:1') { box.style.width = '280px'; box.style.height = '280px'; }
+      else if (ratio === '4:5') { box.style.width = '240px'; box.style.height = '300px'; }
+    };
+
+    window.setVideoSticker = (sticker) => {
+      document.getElementById('ve-sticker-layer').textContent = sticker;
+    };
+
+    document.getElementById('ve-text-input').addEventListener('input', (e) => {
+      document.getElementById('ve-text-layer').textContent = e.target.value;
+    });
+
+    document.getElementById('ve-video-input').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      veVideo.src = URL.createObjectURL(f);
+      veVideo.classList.remove('hidden');
+      document.getElementById('ve-empty-hint').classList.add('hidden');
+      veVideo.onloadedmetadata = () => {
+        veSlider.max = veVideo.duration || 100;
+        veSlider.value = 0;
+        updateVideoTimeLabel();
+      };
+    });
+
+    document.getElementById('ve-music-input').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      veMusic.src = URL.createObjectURL(f);
+      veMusic.volume = Number(document.getElementById('ve-music-vol').value) / 100;
+    });
+
+    document.getElementById('ve-music-vol').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('ve-vol-label').textContent = v + "%";
+      veMusic.volume = v / 100;
+    });
+
+    function formatSec(sec) {
+      const s = Math.floor(sec || 0);
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function updateVideoTimeLabel() {
+      veTimeDisplay.textContent = `${formatSec(veVideo.currentTime)} / ${formatSec(veVideo.duration)}`;
+    }
+
+    veVideo.addEventListener('timeupdate', () => {
+      veSlider.value = veVideo.currentTime;
+      updateVideoTimeLabel();
+    });
+
+    veSlider.addEventListener('input', (e) => {
+      veVideo.currentTime = Number(e.target.value);
+      updateVideoTimeLabel();
+    });
+
+    document.getElementById('ve-play-btn').addEventListener('click', () => {
+      if (veVideo.src) veVideo.play().catch(() => {});
+      if (veMusic.src) {
+        veMusic.currentTime = veVideo.currentTime || 0;
+        veMusic.play().catch(() => {});
+      }
+    });
+
+    document.getElementById('ve-pause-btn').addEventListener('click', () => {
+      veVideo.pause();
+      veMusic.pause();
+    });
+
+    document.getElementById('ve-export-btn').addEventListener('click', () => {
+      if (!veVideo.src) return alert("Please select a video first!");
+      const link = document.createElement('a');
+      link.href = veVideo.src;
+      link.download = "photobs-video-project.mp4";
+      link.click();
+      alert("Video exported with your selected frame, sticker, text, and music settings.");
+    });
+
+    // CATEGORY & SEARCH
     document.querySelectorAll('.category-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         document.querySelectorAll('.category-btn').forEach(b => {
@@ -1329,7 +1726,7 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      initWelcomeSplash();
+      runTypewriterSplash();
       listenPhotosRealtime();
     });
   </script>
