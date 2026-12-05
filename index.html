@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Photobs - Official Photo Gallery Platform</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#090d16" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
@@ -33,14 +35,10 @@
     body.light-mode .bg-card button {
       color: #0f172a;
     }
-    body.light-mode .bg-card .text-blue-300 {
-      color: #1d4ed8;
-    }
+    body.light-mode .bg-card .text-blue-300 { color: #1d4ed8; }
     body.light-mode .bg-card .text-red-500,
     body.light-mode .bg-card .delete-btn,
-    body.light-mode .bg-card .delete-btn i {
-      color: #dc2626;
-    }
+    body.light-mode .bg-card .delete-btn i { color: #dc2626; }
     body.light-mode .text-slate-300 { color: #334155; }
     body.light-mode .text-slate-400 { color: #475569; }
     .bg-card {
@@ -48,9 +46,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    body.is-installed-app .pwa-install-btn {
-      display: none !important;
-    }
+    body.is-installed-app .pwa-install-btn { display: none !important; }
     .typewriter-cursor::after {
       content: "|";
       animation: blinkCursor 0.8s infinite;
@@ -60,9 +56,7 @@
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
-    .fade-in-creator {
-      animation: creatorFade 0.9s ease forwards;
-    }
+    .fade-in-creator { animation: creatorFade 0.9s ease forwards; }
     @keyframes creatorFade {
       0% { opacity: 0; transform: translateY(10px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -85,35 +79,56 @@
       80% { transform: scale(1.05) rotate(-15deg); }
       100% { opacity: 0.92; transform: scale(1) rotate(-14deg); }
     }
-    .animate-stamp {
-      animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .animate-stamp { animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes popupTextBounce {
       0% { opacity: 0; transform: scale(0.5) translateY(20px); }
       60% { opacity: 1; transform: scale(1.06) translateY(-4px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-popup-text {
-      animation: popupTextBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .animate-popup-text { animation: popupTextBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes spinRainbow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
     .story-ring {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
-      padding: 2px;
+      background: conic-gradient(#ff004c, #ff8a00, #ffe600, #00e676, #00b0ff, #9c27b0, #ff004c);
+      padding: 2.5px;
+      animation: spinRainbow 6s linear infinite;
+    }
+    .prism-star-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
 
-  <!-- TYPEWRITER SPLASH SCREEN -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="photobsPrismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff2a85" />
+        <stop offset="30%" stop-color="#ffb800" />
+        <stop offset="60%" stop-color="#00e5ff" />
+        <stop offset="100%" stop-color="#9d4edd" />
+      </linearGradient>
+    </defs>
+    <symbol id="prism-star-symbol" viewBox="0 0 24 24">
+      <polygon points="12,1 14.9,8.4 22.5,7.2 17.2,12.8 21.2,19.8 13.6,17.3 12,23 10.4,17.3 2.8,19.8 6.8,12.8 1.5,7.2 9.1,8.4" fill="url(#photobsPrismGrad)" />
+      <circle cx="12" cy="12" r="2.2" fill="#ffffff" />
+    </symbol>
+  </svg>
+
   <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white px-4 text-center transition-opacity duration-500">
     <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mb-4 shadow-lg object-cover border border-blue-500/30">
     <h1 id="typewriter-welcome" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 typewriter-cursor min-h-[3.2rem]"></h1>
     <p id="creator-fade-text" class="mt-3 text-xs sm:text-sm font-medium tracking-widest uppercase text-slate-400 opacity-0">Created by Souptik Panda Official</p>
   </div>
 
-  <!-- GOOGLE AUTH GATE MODAL -->
   <div id="auth-gate-modal" class="fixed inset-0 z-40 flex items-center justify-center bg-black/80 backdrop-blur-md hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 text-center shadow-2xl">
       <img src="image.png" alt="Photobs" class="w-14 h-14 rounded-2xl mx-auto mb-3 object-cover border border-blue-500/30">
@@ -126,7 +141,6 @@
     </div>
   </div>
 
-  <!-- UPLOAD SUCCESS POPUP OVERLAY -->
   <div id="upload-success-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden px-4 pointer-events-none">
     <div id="upload-success-box" class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-400/40 px-7 py-6 rounded-3xl shadow-2xl text-center max-w-sm w-full">
       <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-3 text-2xl">
@@ -137,7 +151,6 @@
     </div>
   </div>
 
-  <!-- BACKGROUND TUNE SELECTION MODAL -->
   <div id="tune-modal" class="fixed inset-0 z-40 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
       <h3 class="text-lg font-bold mb-1">Choose Upload Celebration Tune</h3>
@@ -178,7 +191,6 @@
     </div>
   </div>
 
-  <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -201,16 +213,13 @@
           <i class="fa-solid fa-desktop"></i>
           <span class="hidden lg:inline">PC App</span>
         </button>
-
         <button id="theme-toggle-btn" title="Toggle Light/Dark Mode" class="w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 flex items-center justify-center text-xs border border-slate-700 transition">
           <i id="theme-icon" class="fa-solid fa-sun text-yellow-400"></i>
         </button>
-
         <button id="google-login-btn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 shadow transition">
           <i class="fa-brands fa-google"></i>
           <span>Sign in</span>
         </button>
-
         <div id="user-profile-nav" class="hidden items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 pl-1.5 pr-2 py-1 rounded-full">
           <img id="nav-user-photo" src="image.png" alt="User" class="w-6 h-6 rounded-full object-cover">
           <span id="nav-user-name" class="text-xs font-semibold max-w-[90px] truncate hidden sm:inline"></span>
@@ -221,12 +230,13 @@
       </div>
     </div>
 
-    <!-- CHANNEL ACTION STRIP -->
     <div id="channel-action-strip" class="border-t border-slate-800/60 bg-slate-900/55">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="window.openMyChannelView()" class="flex items-center gap-2 text-left group">
-            <img id="channel-strip-avatar" src="image.png" alt="Channel" class="w-6 h-6 rounded-full object-cover border border-blue-400/50">
+          <button type="button" onclick="window.handleHeaderAvatarClick()" title="Click profile picture to view Story or open My Channel" class="flex items-center gap-2 text-left group">
+            <span id="channel-strip-avatar-ring" class="w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">
+              <img id="channel-strip-avatar" src="image.png" alt="Channel" class="w-full h-full rounded-full object-cover border border-slate-950">
+            </span>
             <span id="channel-strip-name" class="text-xs font-bold text-white group-hover:text-blue-300 truncate max-w-[140px]">Souptik Panda Official</span>
           </button>
           <div id="channel-strip-links-badge" class="flex items-center gap-1 flex-wrap"></div>
@@ -259,7 +269,6 @@
     </div>
   </header>
 
-  <!-- RETURN FROM CLIDEO BANNER -->
   <div id="clideo-return-banner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3">
     <div class="bg-gradient-to-r from-rose-950/90 via-slate-900 to-indigo-950/90 border border-rose-500/40 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shadow-lg">
       <div class="flex items-center gap-2 text-rose-200">
@@ -277,7 +286,6 @@
     </div>
   </div>
 
-  <!-- SEARCH, FEED MODE & CATEGORY BAR -->
   <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2 space-y-2.5">
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
       <div class="relative flex-1">
@@ -306,12 +314,15 @@
     </div>
   </div>
 
-  <!-- CREATOR CHANNEL PANEL -->
   <section id="creator-channel-panel" class="hidden max-w-7xl mx-auto px-3 sm:px-6 mb-4">
     <div class="bg-gradient-to-r from-slate-900 via-blue-950/50 to-slate-900 border border-blue-500/30 rounded-2xl p-4 shadow-xl space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <img id="view-creator-avatar" src="image.png" alt="Creator Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-blue-400 shrink-0">
+          <button type="button" id="view-creator-avatar-btn" title="Click profile picture to view story" class="rounded-full shrink-0">
+            <span id="view-creator-avatar-ring" class="w-16 h-16 rounded-full inline-flex items-center justify-center shrink-0">
+              <img id="view-creator-avatar" src="image.png" alt="Creator Avatar" class="w-full h-full rounded-full object-cover border-2 border-slate-950">
+            </span>
+          </button>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h2 id="view-creator-name" class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
@@ -342,12 +353,10 @@
         </div>
         <div id="channel-stories-row" class="flex items-center gap-3 overflow-x-auto pb-1"></div>
       </div>
-
       <div id="view-creator-links-row" class="flex flex-wrap gap-2 text-xs pt-1"></div>
     </div>
   </section>
 
-  <!-- FOLLOWING SUMMARY STRIP -->
   <section id="following-summary-strip" class="hidden max-w-7xl mx-auto px-3 sm:px-6 mb-3">
     <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 flex-wrap">
@@ -358,12 +367,10 @@
     </div>
   </section>
 
-  <!-- PHOTO GALLERY GRID -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-2">
     <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
   </main>
 
-  <!-- COMPACT MOBILE BOTTOM NAV -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-3 py-1.5 flex items-center justify-around">
     <button type="button" onclick="window.openMyChannelView()" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-blue-300 px-2 py-0.5">
       <i class="fa-solid fa-tv text-sm"></i>
@@ -382,7 +389,6 @@
     </button>
   </nav>
 
-  <!-- DESKTOP FLOATING BUTTONS -->
   <div class="hidden md:flex fixed bottom-5 right-5 z-20 flex-col items-center gap-2">
     <button id="open-tune-modal-btn" title="Change Background Tune" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-400 border border-slate-700 shadow-lg flex items-center justify-center text-sm transition-transform hover:scale-105">
       <i class="fa-solid fa-headphones"></i>
@@ -392,7 +398,6 @@
     </button>
   </div>
 
-  <!-- CLIDEO PRE-LAUNCH NOTICE MODAL -->
   <div id="clideo-notice-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-rose-500/40 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
       <h3 class="text-base font-bold text-rose-400 mb-2"><i class="fa-solid fa-film mr-1.5"></i>Opening Clideo Video Editor</h3>
@@ -409,7 +414,6 @@
     </div>
   </div>
 
-  <!-- ADD VIDEO STORY MODAL -->
   <div id="story-upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-3">
@@ -433,12 +437,13 @@
     </div>
   </div>
 
-  <!-- VIEW VIDEO STORY MODAL -->
   <div id="story-viewer-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md hidden px-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl text-white relative">
       <div class="flex items-center justify-between p-2.5 bg-slate-950/90 border-b border-slate-800">
         <div class="flex items-center gap-2 min-w-0">
-          <img id="story-viewer-avatar" src="image.png" class="w-7 h-7 rounded-full object-cover border border-pink-400">
+          <span class="w-8 h-8 rounded-full story-ring inline-flex items-center justify-center shrink-0">
+            <img id="story-viewer-avatar" src="image.png" class="w-full h-full rounded-full object-cover border border-slate-950">
+          </span>
           <div class="min-w-0">
             <p id="story-viewer-channel" class="text-xs font-bold text-white truncate"></p>
             <p id="story-viewer-caption" class="text-[11px] text-slate-400 truncate"></p>
@@ -455,7 +460,6 @@
     </div>
   </div>
 
-  <!-- CHANNEL & PROFILE PIC MODAL -->
   <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-3">
@@ -466,8 +470,8 @@
         <div class="flex items-center gap-3">
           <img id="profile-preview-img" src="image.png" class="w-12 h-12 rounded-full object-cover border border-blue-400/50">
           <div class="flex-1">
-            <label class="block text-slate-400 mb-1">Upload Profile Pic from Device</label>
-            <input type="file" id="profile-pic-file" accept="image/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-1.5 text-slate-300">
+            <label class="block text-slate-400 mb-1">Upload Profile Pic (PNG, JPG, JPEG, WEBP, HEIC)</label>
+            <input type="file" id="profile-pic-file" accept="image/*,.heic,.heif" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-1.5 text-slate-300">
           </div>
         </div>
         <div>
@@ -494,20 +498,41 @@
     </div>
   </div>
 
-  <!-- UPLOAD PHOTO MODAL -->
   <div id="upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 bg-card w-full max-w-lg rounded-2xl p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <h3 class="text-lg font-bold mb-3 text-white">Upload New Photo</h3>
       <form id="upload-form" class="space-y-3 text-slate-200 text-xs">
         <div>
-          <label class="block font-semibold uppercase mb-1">Choose Photo</label>
-          <input type="file" id="file-input" accept="image/*" required class="w-full border rounded-lg p-1.5 bg-slate-800 border-slate-700 text-slate-300">
+          <label class="block font-semibold uppercase mb-1">Choose Photo (PNG, JPG, JPEG, WEBP, GIF, BMP, HEIC)</label>
+          <input type="file" id="file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.heic,.heif" required class="w-full border rounded-lg p-1.5 bg-slate-800 border-slate-700 text-slate-300">
         </div>
-        <div>
-          <label class="block font-semibold uppercase mb-1">Add Song / Music from Device (Optional)</label>
-          <input type="file" id="song-file-input" accept="audio/*" class="w-full border rounded-lg p-1.5 bg-slate-800 border-slate-700 text-slate-300">
-          <p id="selected-song-label" class="text-[11px] text-blue-300 mt-1"></p>
+
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-indigo-500/30 space-y-2.5">
+          <div>
+            <label class="block font-semibold uppercase mb-1 text-indigo-300">Add Song / Music from Device (Optional)</label>
+            <input type="file" id="song-file-input" accept="audio/*" class="w-full border rounded-lg p-1.5 bg-slate-800 border-slate-700 text-slate-300">
+            <p id="selected-song-label" class="text-[11px] text-blue-300 mt-1"></p>
+          </div>
+          <div id="song-trim-controls" class="hidden space-y-2 pt-1 border-t border-slate-800">
+            <div class="flex items-center justify-between text-[11px] text-slate-300">
+              <span>Select Song Part (Start Time)</span>
+              <span id="song-start-label" class="font-bold text-emerald-300">0:00</span>
+            </div>
+            <input type="range" id="song-start-range" min="0" max="60" step="1" value="0" class="w-full accent-indigo-500">
+            <div class="flex items-center justify-between text-[11px] text-slate-300">
+              <span>Clip Length (Seconds)</span>
+              <span id="song-duration-label" class="font-bold text-amber-300">15s</span>
+            </div>
+            <input type="range" id="song-duration-range" min="5" max="60" step="1" value="15" class="w-full accent-pink-500">
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span id="song-segment-summary" class="text-[11px] text-indigo-200">Selected: 0:00 to 0:15</span>
+              <button type="button" id="preview-song-part-btn" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px]">
+                <i class="fa-solid fa-play mr-1"></i>Test Part
+              </button>
+            </div>
+          </div>
         </div>
+
         <div>
           <label class="block font-semibold uppercase mb-1">Picture Name</label>
           <input type="text" id="pic-name" placeholder="Photo Title" required class="w-full px-3 py-1.5 border rounded-lg bg-slate-800 border-slate-700 text-white">
@@ -535,86 +560,121 @@
     </div>
   </div>
 
-  <!-- PHOTO STUDIO MODAL -->
-  <div id="editor-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl p-5 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-2">
-        <div>
-          <h3 class="text-lg font-bold text-purple-400"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Photo Studio</h3>
-          <p class="text-xs font-semibold text-purple-200">Edit with AI or Generate new photos with AI</p>
+  <div id="studio-launcher-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-xl rounded-2xl p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base sm:text-lg font-bold text-white">Photo Studio</h3>
+        <button id="close-studio-launcher-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button type="button" id="open-edit-with-ai-window-btn" class="p-4 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-purple-500/40 text-left transition group">
+          <div class="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-400/40 flex items-center justify-center text-purple-300 text-base mb-2.5 group-hover:scale-105 transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <p class="text-sm font-extrabold text-white">Edit with AI</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Upload photo, add description, edit & export</p>
+        </button>
+
+        <button type="button" id="open-made-with-ai-window-btn" class="p-4 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-sky-500/40 text-left transition group">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="prism-star-icon w-6 h-6"><use href="#prism-star-symbol"></use></svg>
+          </div>
+          <p class="text-sm font-extrabold text-white flex items-center gap-1.5">
+            <span>Made with AI</span>
+            <svg class="prism-star-icon"><use href="#prism-star-symbol"></use></svg>
+          </p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Create new photos from prompt & export</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photobs-ai-window-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md hidden px-3 sm:px-4">
+    <div class="bg-black border border-neutral-800 w-full max-w-4xl rounded-2xl p-4 sm:p-5 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-neutral-800">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-neutral-900 border border-neutral-700 text-sm sm:text-base font-black tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300">
+            Photobs
+          </span>
+          <span id="ai-window-mode-title" class="text-xs sm:text-sm font-bold text-neutral-200 flex items-center gap-1.5"></span>
         </div>
-        <button id="close-editor-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button id="close-photobs-ai-window-btn" class="text-neutral-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-        <div class="bg-slate-950 rounded-xl p-3 border border-slate-800 flex flex-col items-center justify-center min-h-[260px]">
-          <canvas id="editor-canvas" class="max-w-full max-h-[300px] rounded-lg"></canvas>
-          <p id="editor-placeholder" class="text-xs text-slate-400 mt-2">Select a photo or generate one to preview</p>
-          <p id="ai-status-text" class="text-[11px] text-purple-300 mt-1"></p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-neutral-950 rounded-2xl p-3 border border-neutral-800 flex flex-col items-center justify-center min-h-[280px] relative">
+          <canvas id="editor-canvas" class="max-w-full max-h-[320px] rounded-xl"></canvas>
+          <p id="editor-placeholder" class="text-xs text-neutral-500 mt-2">Click + or enter description to start</p>
+          <p id="ai-status-text" class="text-[11px] text-cyan-300 mt-1 text-center"></p>
         </div>
 
-        <div class="space-y-2.5 text-xs">
-          <div>
-            <label class="block text-slate-400 mb-1">Select Photo</label>
-            <input type="file" id="editor-file-input" accept="image/*" class="w-full p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+        <div class="space-y-3 text-xs">
+          <div id="edit-ai-panel" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-neutral-200 font-semibold">Photo Upload & Description</label>
+              <label for="editor-file-input" title="Upload Photo" class="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white flex items-center justify-center cursor-pointer transition">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </label>
+            </div>
+            <input type="file" id="editor-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.heic,.heif" class="w-full p-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-200">
+            <div>
+              <label class="block text-neutral-400 mb-1">Description / Edit Details</label>
+              <textarea id="edit-ai-desc-input" rows="4" placeholder="Write detailed description of your photo or how you want to edit it..." class="w-full px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 text-white"></textarea>
+            </div>
+            <button type="button" id="ai-enhance-btn" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-700 font-semibold text-white transition">
+              Edit with AI
+            </button>
           </div>
 
-          <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2">
-            <label class="block text-purple-300 font-semibold">Edit with AI or Generate new photos with AI</label>
-            <input type="text" id="ai-prompt-input" placeholder="Describe what to create or edit (e.g. red rose flower, sunset sky, night stadium)..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white">
-            <div class="flex gap-2">
-              <button type="button" id="ai-enhance-btn" class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 font-semibold text-white">Edit with AI</button>
-              <button type="button" id="ai-generate-btn" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 font-semibold text-white">Generate new photos with AI</button>
+          <div id="made-ai-panel" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-1.5 text-neutral-200 font-semibold">
+                <span>Made with AI</span>
+                <svg class="prism-star-icon"><use href="#prism-star-symbol"></use></svg>
+              </label>
+              <button type="button" id="made-ai-plus-btn" title="New / Reset AI Prompt" class="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </button>
+            </div>
+            <input type="text" id="ai-prompt-input" placeholder="Describe any photo you want to create (e.g. red rose, sunset, neon city)..." class="w-full px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 text-white">
+            <button type="button" id="ai-generate-btn" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 font-semibold text-white transition">
+              Generate with AI
+            </button>
+          </div>
+
+          <div class="pt-1 space-y-2">
+            <div>
+              <label class="flex justify-between text-neutral-400 mb-0.5"><span>Brightness</span><span id="val-bright">100%</span></label>
+              <input type="range" id="ed-bright" min="40" max="180" value="100" class="w-full accent-purple-500">
+            </div>
+            <div>
+              <label class="flex justify-between text-neutral-400 mb-0.5"><span>Contrast</span><span id="val-contrast">100%</span></label>
+              <input type="range" id="ed-contrast" min="40" max="180" value="100" class="w-full accent-purple-500">
+            </div>
+            <div>
+              <label class="flex justify-between text-neutral-400 mb-0.5"><span>Saturation</span><span id="val-sat">100%</span></label>
+              <input type="range" id="ed-sat" min="0" max="220" value="100" class="w-full accent-purple-500">
+            </div>
+            <div>
+              <label class="block text-neutral-400 mb-1">Text Overlay</label>
+              <div class="flex gap-2">
+                <input type="text" id="ed-text" placeholder="Optional caption..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800 text-white">
+                <input type="color" id="ed-text-color" value="#ffffff" class="w-9 h-8 rounded-lg bg-neutral-950 border border-neutral-800 cursor-pointer">
+              </div>
             </div>
           </div>
 
-          <div>
-            <label class="block text-slate-400 mb-1">Quick Presets</label>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="applyEditorPreset('normal')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Normal</button>
-              <button type="button" onclick="applyEditorPreset('vivid')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Vivid</button>
-              <button type="button" onclick="applyEditorPreset('cinema')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Cinema</button>
-              <button type="button" onclick="applyEditorPreset('bw')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">B&W</button>
-              <button type="button" onclick="applyEditorPreset('warm')" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700">Warm</button>
-            </div>
-          </div>
-
-          <div>
-            <label class="flex justify-between text-slate-300 mb-0.5"><span>Brightness</span><span id="val-bright">100%</span></label>
-            <input type="range" id="ed-bright" min="40" max="180" value="100" class="w-full">
-          </div>
-          <div>
-            <label class="flex justify-between text-slate-300 mb-0.5"><span>Contrast</span><span id="val-contrast">100%</span></label>
-            <input type="range" id="ed-contrast" min="40" max="180" value="100" class="w-full">
-          </div>
-          <div>
-            <label class="flex justify-between text-slate-300 mb-0.5"><span>Saturation</span><span id="val-sat">100%</span></label>
-            <input type="range" id="ed-sat" min="0" max="220" value="100" class="w-full">
-          </div>
-          <div>
-            <label class="flex justify-between text-slate-300 mb-0.5"><span>Blur</span><span id="val-blur">0px</span></label>
-            <input type="range" id="ed-blur" min="0" max="10" value="0" class="w-full">
-          </div>
-          <div>
-            <label class="block text-slate-400 mb-1">Optional Text Overlay (Only when you type here)</label>
-            <div class="flex gap-2">
-              <input type="text" id="ed-text" placeholder="Optional caption..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white">
-              <input type="color" id="ed-text-color" value="#ffffff" class="w-9 h-8 rounded bg-slate-800 border border-slate-700 cursor-pointer">
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <button type="button" id="ed-rotate-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-rotate-right mr-1"></i>Rotate</button>
-            <button type="button" id="ed-flip-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"><i class="fa-solid fa-left-right mr-1"></i>Flip</button>
-            <button type="button" id="ed-reset-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Reset</button>
-            <button type="button" id="ed-export-btn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-semibold"><i class="fa-solid fa-file-export mr-1"></i>Export</button>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-neutral-800">
+            <button type="button" id="ed-rotate-btn" class="px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700"><i class="fa-solid fa-rotate-right mr-1"></i>Rotate</button>
+            <button type="button" id="ed-flip-btn" class="px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700"><i class="fa-solid fa-left-right mr-1"></i>Flip</button>
+            <button type="button" id="ed-reset-btn" class="px-2.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700">Reset</button>
+            <button type="button" id="ed-export-btn" class="ml-auto px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-white"><i class="fa-solid fa-file-export mr-1"></i>Export</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ANALYTICS MODAL -->
   <div id="analytics-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-3">
@@ -642,7 +702,6 @@
     </div>
   </div>
 
-  <!-- MESSAGES MODAL -->
   <div id="messages-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-3">
@@ -664,7 +723,6 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 hidden px-4">
     <button id="close-lightbox" class="absolute top-5 right-5 text-white text-3xl hover:text-red-400"><i class="fa-solid fa-xmark"></i></button>
     <img id="lightbox-img" src="" alt="Fullscreen Preview" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
@@ -717,6 +775,7 @@
     let activePreviewAudio = null;
     let activePlayButton = null;
     let activePostAudio = null;
+    let activePostAudioTimer = null;
     let newlyUploadedId = null;
     let feedMode = 'explore';
     let activeCreatorKey = null;
@@ -724,8 +783,92 @@
     let searchQuery = '';
     let uploadedSongDataUrl = "";
     let uploadedSongName = "";
+    let uploadedSongTotalSec = 60;
     let preparedStoryDataUrl = "";
     let clideoWindowRef = null;
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    const triggerInstall = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          document.body.classList.add('is-installed-app');
+        }
+        deferredPrompt = null;
+      } else {
+        alert("Use 'Add to Home Screen' or 'Install App' from your browser menu.");
+      }
+    };
+
+    document.getElementById('install-mobile-btn').addEventListener('click', triggerInstall);
+    document.getElementById('install-pc-btn').addEventListener('click', triggerInstall);
+
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function getStoriesForCreator(creatorKey) {
+      if (!creatorKey) return [];
+      const targetUser = allUsersMap[creatorKey] || {};
+      const targetEmail = (targetUser.email || "").toLowerCase().trim();
+      const targetName = (targetUser.channelName || targetUser.displayName || "").toLowerCase().trim();
+      return allStories.filter(s =>
+        (s.uploaderUid && s.uploaderUid === creatorKey) ||
+        (targetEmail && s.uploaderEmail && s.uploaderEmail.toLowerCase().trim() === targetEmail) ||
+        (targetName && s.channelName && s.channelName.toLowerCase().trim() === targetName)
+      );
+    }
+
+    function hasActiveStoryForCreator(creatorKey) {
+      return getStoriesForCreator(creatorKey).length > 0;
+    }
+
+    function openLatestStoryForCreator(creatorKey) {
+      const list = getStoriesForCreator(creatorKey);
+      if (list.length > 0) {
+        window.openStoryViewer(list[0].id);
+        return true;
+      }
+      return false;
+    }
+
+    window.handleHeaderAvatarClick = () => {
+      if (currentUser && openLatestStoryForCreator(currentUser.uid)) return;
+      window.openMyChannelView();
+    };
+
+    function applyStoryRings() {
+      const myHasStory = currentUser
+        ? hasActiveStoryForCreator(currentUser.uid)
+        : allStories.some(s => s.channelName === (currentChannel.channelName || "Souptik Panda Official"));
+
+      const stripRing = document.getElementById('channel-strip-avatar-ring');
+      if (stripRing) {
+        stripRing.className = `w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 ${myHasStory ? 'story-ring' : 'border border-blue-400/50'}`;
+      }
+
+      if (activeCreatorKey) {
+        const panelRing = document.getElementById('view-creator-avatar-ring');
+        if (panelRing) {
+          const creatorHasStory = hasActiveStoryForCreator(activeCreatorKey);
+          panelRing.className = `w-16 h-16 rounded-full inline-flex items-center justify-center shrink-0 ${creatorHasStory ? 'story-ring' : 'border-2 border-blue-400'}`;
+        }
+      }
+    }
+
+    document.getElementById('view-creator-avatar-btn').addEventListener('click', () => {
+      if (activeCreatorKey && openLatestStoryForCreator(activeCreatorKey)) return;
+      if (activeCreatorKey) window.openCreatorChannelPanel(activeCreatorKey);
+    });
 
     function getActorKey() {
       if (currentUser?.uid) return currentUser.uid;
@@ -740,28 +883,21 @@
     function normalizeUrl(raw) {
       const clean = (raw || "").trim();
       if (!clean) return "";
-      if (/^https?:\/\//i.test(clean)) return clean;
-      return "https://" + clean;
+      return /^https?:\/\//i.test(clean) ? clean : "https://" + clean;
     }
 
     function parseLinksList(input) {
-      if (Array.isArray(input)) {
-        return input.map(normalizeUrl).filter(Boolean);
-      }
+      if (Array.isArray(input)) return input.map(normalizeUrl).filter(Boolean);
       if (!input) return [];
-      return String(input)
-        .split(/[\n,]+/)
-        .map(normalizeUrl)
-        .filter(Boolean);
+      return String(input).split(/[\n,]+/).map(normalizeUrl).filter(Boolean);
     }
 
     function getChannelLinks(ch) {
       if (!ch) return [];
-      const combined = [
+      return Array.from(new Set([
         ...(Array.isArray(ch.socialLinks) ? ch.socialLinks : []),
         ...(ch.socialLink ? parseLinksList(ch.socialLink) : [])
-      ];
-      return Array.from(new Set(combined.map(normalizeUrl).filter(Boolean)));
+      ].map(normalizeUrl).filter(Boolean)));
     }
 
     function belongsToCreator(photo, creatorKey) {
@@ -773,48 +909,30 @@
       const pEmail = (photo.uploaderEmail || "").toLowerCase().trim();
       const pChan = (photo.channelName || "").toLowerCase().trim();
       const pUp = (photo.uploaderName || "").toLowerCase().trim();
-
       if (pUid && pUid === creatorKey) return true;
       if (targetEmail && pEmail && pEmail === targetEmail) return true;
       if (targetName && ((pChan && pChan === targetName) || (pUp && pUp === targetName))) return true;
-      if (!pUid && creatorKey.toLowerCase() === pChan) return true;
-      return false;
+      return !pUid && creatorKey.toLowerCase() === pChan;
     }
 
     function isSelfCreator(itemOrKey) {
       const uid = currentUser?.uid || "";
       const email = (currentUser?.email || "").toLowerCase().trim();
       const actor = getActorKey();
-
       if (typeof itemOrKey === "object" && itemOrKey !== null) {
         if (uid && itemOrKey.uploaderUid && itemOrKey.uploaderUid === uid) return true;
         if (email && itemOrKey.uploaderEmail && itemOrKey.uploaderEmail.toLowerCase().trim() === email) return true;
-        const key = itemOrKey.uploaderUid || itemOrKey.channelName || "";
-        return Boolean(key && key === actor);
+        return Boolean((itemOrKey.uploaderUid || itemOrKey.channelName || "") === actor);
       }
-
       if (!itemOrKey) return false;
-      if (uid && itemOrKey === uid) return true;
-      if (itemOrKey === actor) return true;
+      if ((uid && itemOrKey === uid) || itemOrKey === actor) return true;
       const targetCh = allUsersMap[itemOrKey];
-      if (targetCh && email && (targetCh.email || "").toLowerCase().trim() === email) return true;
-      return false;
+      return Boolean(targetCh && email && (targetCh.email || "").toLowerCase().trim() === email);
     }
 
-    function checkInstalledAppState() {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-        || window.matchMedia('(display-mode: fullscreen)').matches
-        || window.navigator.standalone === true
-        || document.referrer.includes('android-app://');
-
-      if (isStandalone) {
-        document.body.classList.add('is-installed-app');
-      }
-    }
-    checkInstalledAppState();
-    window.addEventListener('appinstalled', () => {
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
       document.body.classList.add('is-installed-app');
-    });
+    }
 
     function runTypewriterSplash() {
       const target = document.getElementById('typewriter-welcome');
@@ -822,11 +940,9 @@
       const splash = document.getElementById('splash-screen');
       const text = "Welcome to Photobs";
       let idx = 0;
-
       function typeStep() {
         if (idx <= text.length) {
-          target.textContent = text.slice(0, idx);
-          idx++;
+          target.textContent = text.slice(0, idx++);
           setTimeout(typeStep, 70);
         } else {
           target.classList.remove('typewriter-cursor');
@@ -835,11 +951,8 @@
             splash.style.opacity = "0";
             setTimeout(() => {
               splash.style.display = "none";
-              if (!currentUser) {
-                document.getElementById('auth-gate-modal').classList.remove('hidden');
-              } else if (!localStorage.getItem('photobs_selected_tune')) {
-                document.getElementById('tune-modal').classList.remove('hidden');
-              }
+              if (!currentUser) document.getElementById('auth-gate-modal').classList.remove('hidden');
+              else if (!localStorage.getItem('photobs_selected_tune')) document.getElementById('tune-modal').classList.remove('hidden');
             }, 400);
           }, 1200);
         }
@@ -853,7 +966,6 @@
 
     function detectSocialPlatform(url) {
       const u = (url || "").toLowerCase();
-      if (!u) return null;
       if (u.includes("youtube.com") || u.includes("youtu.be")) return { label: "YouTube", icon: "fa-brands fa-youtube text-red-500" };
       if (u.includes("instagram.com")) return { label: "Instagram", icon: "fa-brands fa-instagram text-pink-500" };
       if (u.includes("facebook.com") || u.includes("fb.com")) return { label: "Facebook", icon: "fa-brands fa-facebook text-blue-500" };
@@ -864,25 +976,18 @@
 
     function timeAgo(timestamp) {
       if (!timestamp) return 'Just now';
-      const now = new Date();
-      const uploadDate = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-      const seconds = Math.floor((now - uploadDate) / 1000);
-      if (seconds > 31536000) return Math.floor(seconds / 31536000) + 'y ago';
-      if (seconds > 2592000) return Math.floor(seconds / 2592000) + 'mo ago';
-      if (seconds > 86400) return Math.floor(seconds / 86400) + 'd ago';
-      if (seconds > 3600) return Math.floor(seconds / 3600) + 'h ago';
-      if (seconds > 60) return Math.floor(seconds / 60) + 'm ago';
+      const d = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      const sec = Math.floor((Date.now() - d) / 1000);
+      if (sec > 31536000) return Math.floor(sec / 31536000) + 'y ago';
+      if (sec > 2592000) return Math.floor(sec / 2592000) + 'mo ago';
+      if (sec > 86400) return Math.floor(sec / 86400) + 'd ago';
+      if (sec > 3600) return Math.floor(sec / 3600) + 'h ago';
+      if (sec > 60) return Math.floor(sec / 60) + 'm ago';
       return 'Just now';
     }
 
-    document.getElementById('open-video-editor-btn').addEventListener('click', () => {
-      document.getElementById('clideo-notice-modal').classList.remove('hidden');
-    });
-
-    document.getElementById('cancel-clideo-btn').addEventListener('click', () => {
-      document.getElementById('clideo-notice-modal').classList.add('hidden');
-    });
-
+    document.getElementById('open-video-editor-btn').addEventListener('click', () => document.getElementById('clideo-notice-modal').classList.remove('hidden'));
+    document.getElementById('cancel-clideo-btn').addEventListener('click', () => document.getElementById('clideo-notice-modal').classList.add('hidden'));
     document.getElementById('confirm-clideo-btn').addEventListener('click', () => {
       document.getElementById('clideo-notice-modal').classList.add('hidden');
       clideoWindowRef = window.open("https://clideo.com/editor/", "_blank", "noopener,noreferrer");
@@ -893,13 +998,6 @@
           document.getElementById('clideo-return-banner').classList.remove('hidden');
         }
       }, 600);
-    });
-
-    window.addEventListener('focus', () => {
-      if (clideoWindowRef && clideoWindowRef.closed) {
-        document.getElementById('clideo-return-banner').classList.remove('hidden');
-        clideoWindowRef = null;
-      }
     });
 
     window.playTunePreview = (tuneFile, btnElement) => {
@@ -913,33 +1011,29 @@
         }
         return;
       }
-      if (activePreviewAudio) {
-        activePreviewAudio.pause();
-        if (activePlayButton) activePlayButton.innerHTML = '<i class="fa-solid fa-play"></i> Play';
-      }
+      if (activePreviewAudio) activePreviewAudio.pause();
+      if (activePlayButton) activePlayButton.innerHTML = '<i class="fa-solid fa-play"></i> Play';
       activePreviewAudio = new Audio(tuneFile);
       activePlayButton = btnElement;
       activePreviewAudio.play().catch(() => {});
       btnElement.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
-      activePreviewAudio.onended = () => {
-        btnElement.innerHTML = '<i class="fa-solid fa-play"></i> Play';
-      };
+      activePreviewAudio.onended = () => { btnElement.innerHTML = '<i class="fa-solid fa-play"></i> Play'; };
     };
 
     window.playStampSound = function() {
       try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(120, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.15);
-        gainNode.gain.setValueAtTime(0.8, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
-        osc.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
+        osc.frequency.setValueAtTime(120, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.8, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.15);
+        osc.stop(ctx.currentTime + 0.15);
       } catch (e) {}
     };
 
@@ -995,10 +1089,10 @@
       } else {
         currentChannel = { ...snap.data(), uid: user.uid };
       }
-
       document.getElementById('channel-strip-name').textContent = currentChannel.channelName || defaultName;
       document.getElementById('channel-strip-avatar').src = currentChannel.avatar || user.photoURL || "image.png";
       renderHeaderLinks(currentChannel);
+      applyStoryRings();
       document.getElementById('head-badge-top').classList.toggle('hidden', !isHeadAdmin());
     }
 
@@ -1021,9 +1115,7 @@
         loginBtn.classList.remove('hidden');
         userNav.classList.add('hidden');
         userNav.classList.remove('flex');
-        if (splashHidden) {
-          authGate.classList.remove('hidden');
-        }
+        if (splashHidden) authGate.classList.remove('hidden');
       }
       renderFilteredPhotos();
     });
@@ -1044,77 +1136,9 @@
         renderHeaderLinks(currentChannel);
       }
       if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
+      applyStoryRings();
       renderFilteredPhotos();
     });
-
-    async function compressVideoTo12MB(file) {
-      const statusEl = document.getElementById('story-compress-status');
-      if (file.size <= MAX_STORY_BYTES) {
-        statusEl.textContent = `File ready (${(file.size / (1024 * 1024)).toFixed(2)} MB / 12 MB limit).`;
-        return await fileToDataUrl(file);
-      }
-
-      statusEl.textContent = "Compressing video automatically to stay under 12 MB...";
-      const videoUrl = URL.createObjectURL(file);
-      const vid = document.createElement('video');
-      vid.src = videoUrl;
-      vid.muted = true;
-      vid.playsInline = true;
-
-      await new Promise((res, rej) => {
-        vid.onloadedmetadata = res;
-        vid.onerror = rej;
-      });
-
-      const scale = Math.min(1, Math.sqrt(MAX_STORY_BYTES / file.size) * 0.85);
-      const w = Math.max(240, Math.round((vid.videoWidth || 480) * scale));
-      const h = Math.max(240, Math.round((vid.videoHeight || 640) * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-
-      const stream = canvas.captureStream(20);
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 900000 });
-      const chunks = [];
-
-      recorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-      };
-
-      const donePromise = new Promise((resolve) => {
-        recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
-      });
-
-      recorder.start();
-      vid.currentTime = 0;
-      await vid.play();
-
-      function drawLoop() {
-        ctx.drawImage(vid, 0, 0, w, h);
-        if (!vid.paused && !vid.ended) {
-          requestAnimationFrame(drawLoop);
-        } else if (recorder.state === 'recording') {
-          recorder.stop();
-        }
-      }
-      drawLoop();
-
-      vid.onended = () => {
-        if (recorder.state === 'recording') recorder.stop();
-      };
-
-      const compressedBlob = await donePromise;
-      URL.revokeObjectURL(videoUrl);
-
-      if (compressedBlob.size > MAX_STORY_BYTES) {
-        throw new Error(`Compressed video is ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB, still above 12 MB. Please trim the video.`);
-      }
-
-      statusEl.textContent = `Compressed to ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB (under 12 MB).`;
-      return await fileToDataUrl(compressedBlob);
-    }
 
     function fileToDataUrl(blobOrFile) {
       return new Promise((resolve, reject) => {
@@ -1125,15 +1149,80 @@
       });
     }
 
+    async function normalizeImageFileToDataUrl(file, maxW = 960, quality = 0.72) {
+      let working = file;
+      const lower = (working.name || "").toLowerCase();
+      if (lower.endsWith('.heic') || lower.endsWith('.heif') || working.type === 'image/heic' || working.type === 'image/heif') {
+        const converted = await heic2any({ blob: working, toType: 'image/jpeg', quality: 0.82 });
+        working = Array.isArray(converted) ? converted[0] : converted;
+      }
+      const rawUrl = await fileToDataUrl(working);
+      return await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          let w = img.width || 600, h = img.height || 400;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.src = rawUrl;
+      });
+    }
+
+    async function compressVideoTo12MB(file) {
+      const statusEl = document.getElementById('story-compress-status');
+      if (file.size <= MAX_STORY_BYTES) {
+        statusEl.textContent = `File ready (${(file.size / (1024 * 1024)).toFixed(2)} MB / 12 MB limit).`;
+        return await fileToDataUrl(file);
+      }
+      statusEl.textContent = "Compressing video automatically to stay under 12 MB...";
+      const videoUrl = URL.createObjectURL(file);
+      const vid = document.createElement('video');
+      vid.src = videoUrl; vid.muted = true; vid.playsInline = true;
+      await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
+
+      const scale = Math.min(1, Math.sqrt(MAX_STORY_BYTES / file.size) * 0.85);
+      const w = Math.max(240, Math.round((vid.videoWidth || 480) * scale));
+      const h = Math.max(240, Math.round((vid.videoHeight || 640) * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(20);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 900000 });
+      const chunks = [];
+      recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      const donePromise = new Promise((resolve) => { recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType })); });
+
+      recorder.start();
+      vid.currentTime = 0;
+      await vid.play();
+      function drawLoop() {
+        ctx.drawImage(vid, 0, 0, w, h);
+        if (!vid.paused && !vid.ended) requestAnimationFrame(drawLoop);
+        else if (recorder.state === 'recording') recorder.stop();
+      }
+      drawLoop();
+      vid.onended = () => { if (recorder.state === 'recording') recorder.stop(); };
+
+      const compressedBlob = await donePromise;
+      URL.revokeObjectURL(videoUrl);
+      if (compressedBlob.size > MAX_STORY_BYTES) {
+        throw new Error(`Compressed video is ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB, still above 12 MB.`);
+      }
+      statusEl.textContent = `Compressed to ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB (under 12 MB).`;
+      return await fileToDataUrl(compressedBlob);
+    }
+
     document.getElementById('story-video-file').addEventListener('change', async (e) => {
       const f = e.target.files[0];
       preparedStoryDataUrl = "";
       if (!f) return;
-      try {
-        preparedStoryDataUrl = await compressVideoTo12MB(f);
-      } catch (err) {
-        document.getElementById('story-compress-status').textContent = err.message;
-      }
+      try { preparedStoryDataUrl = await compressVideoTo12MB(f); }
+      catch (err) { document.getElementById('story-compress-status').textContent = err.message; }
     });
 
     document.getElementById('add-story-trigger-btn').addEventListener('click', () => {
@@ -1143,20 +1232,15 @@
       document.getElementById('story-upload-modal').classList.remove('hidden');
     });
 
-    document.getElementById('close-story-upload-btn').addEventListener('click', () => {
-      document.getElementById('story-upload-modal').classList.add('hidden');
-    });
+    document.getElementById('close-story-upload-btn').addEventListener('click', () => document.getElementById('story-upload-modal').classList.add('hidden'));
 
     document.getElementById('publish-story-btn').addEventListener('click', async () => {
       if (!currentUser) return alert("Sign in required!");
       const file = document.getElementById('story-video-file').files[0];
       const caption = document.getElementById('story-caption-input').value.trim();
       if (!file) return alert("Please select a video file!");
-
       const btn = document.getElementById('publish-story-btn');
-      btn.disabled = true;
-      btn.textContent = "Processing...";
-
+      btn.disabled = true; btn.textContent = "Processing...";
       try {
         const dataUrl = preparedStoryDataUrl || await compressVideoTo12MB(file);
         await addDoc(collection(db, "stories"), {
@@ -1168,19 +1252,18 @@
           caption: caption || "Channel Story",
           createdAt: Date.now()
         });
-
         document.getElementById('story-video-file').value = "";
         document.getElementById('story-caption-input').value = "";
         document.getElementById('story-compress-status').textContent = "";
         preparedStoryDataUrl = "";
         document.getElementById('story-upload-modal').classList.add('hidden');
+        applyStoryRings();
         if (activeCreatorKey) renderChannelStoriesRow(activeCreatorKey);
         alert("Video story posted to your channel!");
       } catch (err) {
         alert("Story upload failed: " + err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Post Story";
+        btn.disabled = false; btn.textContent = "Post Story";
       }
     });
 
@@ -1190,39 +1273,33 @@
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         allStories = list;
+        applyStoryRings();
         if (activeCreatorKey) renderChannelStoriesRow(activeCreatorKey);
+        renderFilteredPhotos();
       });
     }
 
     function renderChannelStoriesRow(creatorKey) {
       const container = document.getElementById('channel-stories-row');
       if (!container) return;
-
-      const chStories = allStories.filter(s => s.uploaderUid === creatorKey || s.channelName === creatorKey);
+      const chStories = getStoriesForCreator(creatorKey);
       const addMiniHtml = isSelfCreator(creatorKey)
         ? `<button type="button" onclick="document.getElementById('add-story-trigger-btn').click()" class="flex flex-col items-center gap-1 shrink-0 group">
-             <div class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-dashed border-pink-400/60 flex items-center justify-center text-pink-300 text-xs transition">
-               <i class="fa-solid fa-plus"></i>
-             </div>
+             <div class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-dashed border-pink-400/60 flex items-center justify-center text-pink-300 text-xs transition"><i class="fa-solid fa-plus"></i></div>
              <span class="text-[10px] text-slate-300">New</span>
-           </button>`
-        : "";
-
+           </button>` : "";
       if (!chStories.length) {
         container.innerHTML = addMiniHtml + `<span class="text-[11px] text-slate-400">No video stories yet.</span>`;
         return;
       }
-
-      const itemsHtml = chStories.map((st, idx) => `
+      container.innerHTML = addMiniHtml + chStories.map((st, idx) => `
         <button type="button" onclick="window.openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0 group max-w-[64px]">
-          <div class="w-10 h-10 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
+          <div class="w-11 h-11 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
             <img src="${st.avatar || 'image.png'}" class="w-full h-full rounded-full object-cover border border-slate-950">
           </div>
           <span class="text-[10px] text-slate-200 truncate w-full text-center">${st.caption || `Story ${idx + 1}`}</span>
         </button>
       `).join("");
-
-      container.innerHTML = addMiniHtml + itemsHtml;
     }
 
     window.openStoryViewer = (storyId) => {
@@ -1236,7 +1313,6 @@
       const vid = document.getElementById('story-viewer-video');
       vid.src = st.videoUrl;
       vid.play().catch(() => {});
-
       const canDel = currentUser && (isHeadAdmin() || st.uploaderUid === currentUser.uid);
       document.getElementById('delete-story-btn').classList.toggle('hidden', !canDel);
       document.getElementById('story-viewer-modal').classList.remove('hidden');
@@ -1244,15 +1320,12 @@
 
     document.getElementById('close-story-viewer-btn').addEventListener('click', () => {
       const vid = document.getElementById('story-viewer-video');
-      vid.pause();
-      vid.src = "";
-      activeViewingStory = null;
+      vid.pause(); vid.src = ""; activeViewingStory = null;
       document.getElementById('story-viewer-modal').classList.add('hidden');
     });
 
     document.getElementById('delete-story-btn').addEventListener('click', async () => {
-      if (!activeViewingStory) return;
-      if (!confirm("Delete this video story?")) return;
+      if (!activeViewingStory || !confirm("Delete this video story?")) return;
       await deleteDoc(doc(db, "stories", activeViewingStory.id));
       document.getElementById('close-story-viewer-btn').click();
     });
@@ -1260,49 +1333,32 @@
     document.getElementById('open-profile-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in first!");
       const av = currentChannel.avatar || currentUser.photoURL || "image.png";
-      const links = getChannelLinks(currentChannel);
       document.getElementById('profile-channel-name').value = currentChannel.channelName || "";
       document.getElementById('profile-avatar-url').value = av;
       document.getElementById('profile-preview-img').src = av;
       document.getElementById('profile-bio').value = currentChannel.bio || "";
-      document.getElementById('profile-social-links').value = links.join("\n");
+      document.getElementById('profile-social-links').value = getChannelLinks(currentChannel).join("\n");
       updateLinksPreview();
       document.getElementById('profile-modal').classList.remove('hidden');
     });
 
-    document.getElementById('close-profile-btn').addEventListener('click', () => {
-      document.getElementById('profile-modal').classList.add('hidden');
-    });
+    document.getElementById('close-profile-btn').addEventListener('click', () => document.getElementById('profile-modal').classList.add('hidden'));
 
-    document.getElementById('profile-pic-file').addEventListener('change', (e) => {
+    document.getElementById('profile-pic-file').addEventListener('change', async (e) => {
       const f = e.target.files[0];
       if (!f) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.src = ev.target.result;
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = 256; c.height = 256;
-          c.getContext('2d').drawImage(img, 0, 0, 256, 256);
-          const dataUrl = c.toDataURL('image/jpeg', 0.8);
-          document.getElementById('profile-avatar-url').value = dataUrl;
-          document.getElementById('profile-preview-img').src = dataUrl;
-        };
-      };
-      reader.readAsDataURL(f);
+      const dataUrl = await normalizeImageFileToDataUrl(f, 256, 0.8);
+      document.getElementById('profile-avatar-url').value = dataUrl;
+      document.getElementById('profile-preview-img').src = dataUrl;
     });
 
     document.getElementById('profile-avatar-url').addEventListener('input', (e) => {
-      if (e.target.value.trim()) {
-        document.getElementById('profile-preview-img').src = e.target.value.trim();
-      }
+      if (e.target.value.trim()) document.getElementById('profile-preview-img').src = e.target.value.trim();
     });
 
     function updateLinksPreview() {
       const links = parseLinksList(document.getElementById('profile-social-links').value);
-      const box = document.getElementById('detected-links-preview');
-      box.innerHTML = links.map(u => {
+      document.getElementById('detected-links-preview').innerHTML = links.map(u => {
         const info = detectSocialPlatform(u);
         return `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 inline-flex items-center gap-1"><i class="${info.icon}"></i><span>${info.label}</span></span>`;
       }).join("");
@@ -1315,15 +1371,7 @@
       const avatar = document.getElementById('profile-avatar-url').value.trim() || currentUser.photoURL || "image.png";
       const bio = document.getElementById('profile-bio').value.trim();
       const socialLinks = parseLinksList(document.getElementById('profile-social-links').value);
-
-      await setDoc(doc(db, "channels", currentUser.uid), {
-        channelName,
-        avatar,
-        bio,
-        socialLinks,
-        socialLink: socialLinks[0] || ""
-      }, { merge: true });
-
+      await setDoc(doc(db, "channels", currentUser.uid), { channelName, avatar, bio, socialLinks, socialLink: socialLinks[0] || "" }, { merge: true });
       await syncUserChannel(currentUser);
       document.getElementById('profile-modal').classList.add('hidden');
       alert("Channel & Profile Pic updated!");
@@ -1336,14 +1384,12 @@
         logo.onload = () => resolve(logo);
         logo.onerror = () => {
           if (src !== "image.png") {
-            const fallback = new Image();
-            fallback.crossOrigin = "anonymous";
-            fallback.onload = () => resolve(fallback);
-            fallback.onerror = () => resolve(null);
-            fallback.src = "image.png";
-          } else {
-            resolve(null);
-          }
+            const fb = new Image();
+            fb.crossOrigin = "anonymous";
+            fb.onload = () => resolve(fb);
+            fb.onerror = () => resolve(null);
+            fb.src = "image.png";
+          } else resolve(null);
         };
         logo.src = src || "image.png";
       });
@@ -1354,51 +1400,31 @@
       img.crossOrigin = "anonymous";
       img.onload = async () => {
         const canvas = document.createElement('canvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
+        canvas.width = img.width; canvas.height = img.height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0);
-
         const logoImg = await loadLogoImage(logoSrc);
         const fontSize = Math.max(18, Math.round(canvas.width / 26));
         const logoSize = Math.max(24, Math.round(fontSize * 1.35));
         const gap = Math.max(8, Math.round(fontSize * 0.4));
-        const padX = Math.round(canvas.width * 0.03);
-        const padY = Math.round(canvas.height * 0.03);
-
+        const padX = Math.round(canvas.width * 0.03), padY = Math.round(canvas.height * 0.03);
         ctx.save();
         ctx.font = `bold ${fontSize}px sans-serif`;
         const textWidth = ctx.measureText(watermarkText).width;
         const badgeW = (logoImg ? logoSize + gap : 0) + textWidth + gap * 2;
         const badgeH = Math.max(logoSize, fontSize) + gap * 1.4;
-        const xStart = canvas.width - padX - badgeW;
-        const yStart = canvas.height - padY - badgeH;
-
+        const xStart = canvas.width - padX - badgeW, yStart = canvas.height - padY - badgeH;
         ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
-        ctx.beginPath();
-        ctx.roundRect(xStart, yStart, badgeW, badgeH, badgeH / 2);
-        ctx.fill();
-
+        ctx.beginPath(); ctx.roundRect(xStart, yStart, badgeW, badgeH, badgeH / 2); ctx.fill();
         let cursorX = xStart + gap;
         const centerY = yStart + badgeH / 2;
-
         if (logoImg) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cursorX + logoSize / 2, centerY, logoSize / 2, 0, Math.PI * 2);
-          ctx.closePath();
-          ctx.clip();
-          ctx.drawImage(logoImg, cursorX, centerY - logoSize / 2, logoSize, logoSize);
-          ctx.restore();
+          ctx.save(); ctx.beginPath(); ctx.arc(cursorX + logoSize / 2, centerY, logoSize / 2, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(logoImg, cursorX, centerY - logoSize / 2, logoSize, logoSize); ctx.restore();
           cursorX += logoSize + gap;
         }
-
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-        ctx.fillText(watermarkText, cursorX, centerY + 1);
-        ctx.restore();
-
+        ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.fillText(watermarkText, cursorX, centerY + 1); ctx.restore();
         const a = document.createElement('a');
         a.download = `${fileName || 'photobs'}-watermarked.jpg`;
         a.href = canvas.toDataURL('image/jpeg', 0.92);
@@ -1408,8 +1434,7 @@
     }
 
     window.setFeedMode = (mode) => {
-      feedMode = mode;
-      activeCreatorKey = null;
+      feedMode = mode; activeCreatorKey = null;
       document.getElementById('creator-channel-panel').classList.add('hidden');
       if (mode === 'explore') {
         document.getElementById('following-summary-strip').classList.add('hidden');
@@ -1424,30 +1449,19 @@
 
     window.openMyChannelView = () => {
       if (!currentUser) return alert("Please sign in first!");
-      window.openCreatorChannelPanel(
-        currentUser.uid,
-        currentChannel.channelName || currentUser.displayName || "My Channel",
-        currentChannel.avatar || currentUser.photoURL || "image.png",
-        currentChannel.bio || "Photobs Creator Channel"
-      );
+      window.openCreatorChannelPanel(currentUser.uid, currentChannel.channelName || currentUser.displayName || "My Channel", currentChannel.avatar || currentUser.photoURL || "image.png", currentChannel.bio || "Photobs Creator Channel");
     };
 
     window.openCreatorChannelPanel = (creatorKey, fallbackName, fallbackAvatar, fallbackBio) => {
       if (!creatorKey) return;
       activeCreatorKey = creatorKey;
       if (!allUsersMap[creatorKey]) {
-        allUsersMap[creatorKey] = {
-          id: creatorKey,
-          channelName: fallbackName || "Channel",
-          avatar: fallbackAvatar || "image.png",
-          bio: fallbackBio || "Photobs Creator Channel",
-          socialLinks: [],
-          followers: []
-        };
+        allUsersMap[creatorKey] = { id: creatorKey, channelName: fallbackName || "Channel", avatar: fallbackAvatar || "image.png", bio: fallbackBio || "Photobs Creator Channel", socialLinks: [], followers: [] };
       }
       document.getElementById('creator-channel-panel').classList.remove('hidden');
       updateCreatorChannelPanel(creatorKey);
       renderChannelStoriesRow(creatorKey);
+      applyStoryRings();
       renderFilteredPhotos();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1477,23 +1491,17 @@
         <span><strong class="text-white">${followers.length}</strong> followers</span>
         <span><strong class="text-white">${followingCount}</strong> following</span>
       `;
-
-      const linksRow = document.getElementById('view-creator-links-row');
-      const links = getChannelLinks(ch);
-      linksRow.innerHTML = links.map(url => {
+      applyStoryRings();
+      document.getElementById('view-creator-links-row').innerHTML = getChannelLinks(ch).map(url => {
         const plat = detectSocialPlatform(url);
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-blue-300 border border-slate-700">
-          <i class="${plat.icon}"></i><span>${plat.label}</span>
-        </a>`;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-blue-300 border border-slate-700"><i class="${plat.icon}"></i><span>${plat.label}</span></a>`;
       }).join("");
-
       document.getElementById('view-creator-edit-btn').classList.toggle('hidden', !selfUser);
       document.getElementById('view-creator-add-story-btn').classList.toggle('hidden', !selfUser);
 
       const fBtn = document.getElementById('view-creator-follow-btn');
-      if (selfUser) {
-        fBtn.classList.add('hidden');
-      } else {
+      if (selfUser) fBtn.classList.add('hidden');
+      else {
         fBtn.classList.remove('hidden');
         fBtn.textContent = isFollowing ? "following" : "follow";
         fBtn.className = `px-3 py-1 rounded-lg text-xs font-bold transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}`;
@@ -1504,78 +1512,30 @@
     window.handleFollowClick = async (targetKey, fallbackName, fallbackAvatar) => {
       if (!targetKey || isSelfCreator(targetKey)) return;
       const actor = getActorKey();
-
       if (!allUsersMap[targetKey]) {
-        allUsersMap[targetKey] = {
-          id: targetKey,
-          channelName: fallbackName || "Channel",
-          avatar: fallbackAvatar || "image.png",
-          followers: []
-        };
+        allUsersMap[targetKey] = { id: targetKey, channelName: fallbackName || "Channel", avatar: fallbackAvatar || "image.png", followers: [] };
       }
-
-      const currentFollowers = new Set(allUsersMap[targetKey].followers || []);
-      const alreadyFollowing = currentFollowers.has(actor);
-      if (alreadyFollowing) {
-        currentFollowers.delete(actor);
-      } else {
-        currentFollowers.add(actor);
-      }
-      allUsersMap[targetKey].followers = Array.from(currentFollowers);
-
+      const setF = new Set(allUsersMap[targetKey].followers || []);
+      const already = setF.has(actor);
+      if (already) setF.delete(actor); else setF.add(actor);
+      allUsersMap[targetKey].followers = Array.from(setF);
       if (activeCreatorKey === targetKey) updateCreatorChannelPanel(targetKey);
       renderFilteredPhotos();
-
       try {
-        await setDoc(doc(db, "channels", targetKey), {
-          id: targetKey,
-          channelName: allUsersMap[targetKey].channelName,
-          avatar: allUsersMap[targetKey].avatar,
-          followers: alreadyFollowing ? arrayRemove(actor) : arrayUnion(actor)
-        }, { merge: true });
+        await setDoc(doc(db, "channels", targetKey), { id: targetKey, channelName: allUsersMap[targetKey].channelName, avatar: allUsersMap[targetKey].avatar, followers: already ? arrayRemove(actor) : arrayUnion(actor) }, { merge: true });
       } catch (e) {}
     };
 
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
-    const isMobileDevice = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const triggerInstall = async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice.outcome === 'accepted') {
-          document.body.classList.add('is-installed-app');
-        }
-        deferredPrompt = null;
-      } else {
-        alert("Use 'Add to Home Screen' or 'Install App' from your browser menu.");
-      }
-    };
-
-    document.getElementById('install-mobile-btn').addEventListener('click', async () => {
-      if (!isMobileDevice) return alert("This is not a mobile device. Please try on mobile.");
-      await triggerInstall();
-    });
-
-    document.getElementById('install-pc-btn').addEventListener('click', async () => {
-      if (isMobileDevice) return alert("This is not a PC. Please try on a computer.");
-      await triggerInstall();
-    });
-
     document.getElementById('open-tune-modal-btn').addEventListener('click', () => {
       const saved = localStorage.getItem('photobs_selected_tune') || 'tune1.mp3';
-      const radio = document.querySelector(`input[name="tune-choice"][value="${saved}"]`);
-      if (radio) radio.checked = true;
+      const r = document.querySelector(`input[name="tune-choice"][value="${saved}"]`);
+      if (r) r.checked = true;
       document.getElementById('tune-modal').classList.remove('hidden');
     });
 
     document.getElementById('save-tune-btn').addEventListener('click', () => {
-      const selected = document.querySelector('input[name="tune-choice"]:checked');
-      localStorage.setItem('photobs_selected_tune', selected ? selected.value : 'tune1.mp3');
+      const s = document.querySelector('input[name="tune-choice"]:checked');
+      localStorage.setItem('photobs_selected_tune', s ? s.value : 'tune1.mp3');
       if (activePreviewAudio) activePreviewAudio.pause();
       document.getElementById('tune-modal').classList.add('hidden');
     });
@@ -1588,10 +1548,38 @@
 
     document.getElementById('theme-toggle-btn').addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
-      const icon = document.getElementById('theme-icon');
-      icon.className = document.body.classList.contains('light-mode')
-        ? "fa-solid fa-moon text-indigo-600"
-        : "fa-solid fa-sun text-yellow-400";
+      document.getElementById('theme-icon').className = document.body.classList.contains('light-mode') ? "fa-solid fa-moon text-indigo-600" : "fa-solid fa-sun text-yellow-400";
+    });
+
+    const songStartRange = document.getElementById('song-start-range');
+    const songDurationRange = document.getElementById('song-duration-range');
+
+    function updateSongTrimUI() {
+      const start = Number(songStartRange.value) || 0;
+      const dur = Number(songDurationRange.value) || 15;
+      const maxStart = Math.max(0, Math.floor(uploadedSongTotalSec) - 1);
+      songStartRange.max = String(maxStart);
+      const safeStart = Math.min(start, maxStart);
+      songStartRange.value = String(safeStart);
+      const endSec = Math.min(Math.floor(uploadedSongTotalSec), safeStart + dur);
+      document.getElementById('song-start-label').textContent = formatSec(safeStart);
+      document.getElementById('song-duration-label').textContent = `${dur}s`;
+      document.getElementById('song-segment-summary').textContent = `Selected: ${formatSec(safeStart)} to ${formatSec(endSec)}`;
+    }
+
+    songStartRange.addEventListener('input', updateSongTrimUI);
+    songDurationRange.addEventListener('input', updateSongTrimUI);
+
+    document.getElementById('preview-song-part-btn').addEventListener('click', () => {
+      if (!uploadedSongDataUrl) return;
+      const start = Number(songStartRange.value) || 0;
+      const dur = Number(songDurationRange.value) || 15;
+      if (activePreviewAudio) activePreviewAudio.pause();
+      const clipAudio = new Audio(uploadedSongDataUrl);
+      activePreviewAudio = clipAudio;
+      clipAudio.currentTime = start;
+      clipAudio.play().catch(() => {});
+      setTimeout(() => { if (!clipAudio.paused) clipAudio.pause(); }, dur * 1000);
     });
 
     const uploadModal = document.getElementById('upload-modal');
@@ -1604,15 +1592,30 @@
     document.getElementById('song-file-input').addEventListener('change', (e) => {
       const sFile = e.target.files[0];
       if (!sFile) {
-        uploadedSongDataUrl = "";
-        uploadedSongName = "";
+        uploadedSongDataUrl = ""; uploadedSongName = "";
         document.getElementById('selected-song-label').textContent = "";
+        document.getElementById('song-trim-controls').classList.add('hidden');
         return;
       }
       uploadedSongName = sFile.name;
       document.getElementById('selected-song-label').textContent = `Selected song: ${sFile.name}`;
       const r = new FileReader();
-      r.onload = (ev) => { uploadedSongDataUrl = ev.target.result; };
+      r.onload = (ev) => {
+        uploadedSongDataUrl = ev.target.result;
+        const probe = new Audio(uploadedSongDataUrl);
+        probe.onloadedmetadata = () => {
+          uploadedSongTotalSec = Number.isFinite(probe.duration) && probe.duration > 1 ? Math.floor(probe.duration) : 60;
+          songStartRange.value = "0";
+          songDurationRange.value = String(Math.min(15, uploadedSongTotalSec));
+          document.getElementById('song-trim-controls').classList.remove('hidden');
+          updateSongTrimUI();
+        };
+        probe.onerror = () => {
+          uploadedSongTotalSec = 60;
+          document.getElementById('song-trim-controls').classList.remove('hidden');
+          updateSongTrimUI();
+        };
+      };
       r.readAsDataURL(sFile);
     });
 
@@ -1623,70 +1626,43 @@
     document.getElementById('upload-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentUser) return alert("Sign in required!");
-
       const fileInput = document.getElementById('file-input');
       const picName = document.getElementById('pic-name').value.trim();
       const picCategory = document.getElementById('pic-category').value;
       const picDesc = document.getElementById('pic-desc').value.trim();
       const addBtn = document.getElementById('add-photo-btn');
-
       if (!fileInput.files.length) return alert("Please select a photo!");
-      let file = fileInput.files[0];
 
-      addBtn.textContent = "Optimizing...";
+      addBtn.textContent = "Fast Uploading...";
       addBtn.disabled = true;
 
       try {
-        if (file.name.toLowerCase().endsWith('.heic') || file.name.toLowerCase().endsWith('.heif')) {
-          const blob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.8 });
-          file = Array.isArray(blob) ? blob[0] : blob;
-        }
-
-        const base64String = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onerror = reject;
-            img.src = ev.target.result;
-            img.onload = () => {
-              const c = document.createElement('canvas');
-              const maxW = 960;
-              let w = img.width, h = img.height;
-              if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
-              c.width = w; c.height = h;
-              c.getContext('2d').drawImage(img, 0, 0, w, h);
-              resolve(c.toDataURL('image/jpeg', 0.72));
-            };
-          };
-        });
-
+        const base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 960, 0.72);
+        const songStartSec = uploadedSongDataUrl ? (Number(songStartRange.value) || 0) : 0;
+        const songDurationSec = uploadedSongDataUrl ? (Number(songDurationRange.value) || 15) : 0;
         const mid = Math.floor(base64String.length / 2);
+
         const docRef = await addDoc(collection(db, "photos"), {
           imagePart1: base64String.substring(0, mid),
           imagePart2: base64String.substring(mid),
           songDataUrl: uploadedSongDataUrl || "",
           songName: uploadedSongName || "",
+          songStartSec,
+          songDurationSec,
           uploaderUid: currentUser.uid,
           uploaderName: currentUser.displayName || "User",
           channelName: currentChannel.channelName || currentUser.displayName || "Channel",
           channelAvatar: currentChannel.avatar || currentUser.photoURL || "image.png",
           uploaderEmail: (currentUser.email || "").toLowerCase(),
-          picName,
-          picCategory,
-          picDesc,
-          likes: 0,
-          likedBy: [],
-          views: 1,
-          comments: [],
+          picName, picCategory, picDesc,
+          likes: 0, likedBy: [], views: 1, comments: [],
           timestamp: new Date()
         });
 
         newlyUploadedId = docRef.id;
-        uploadedSongDataUrl = "";
-        uploadedSongName = "";
+        uploadedSongDataUrl = ""; uploadedSongName = "";
         document.getElementById('selected-song-label').textContent = "";
+        document.getElementById('song-trim-controls').classList.add('hidden');
         e.target.reset();
         uploadModal.classList.add('hidden');
 
@@ -1695,14 +1671,8 @@
         document.getElementById('success-msg-title').textContent = `Thank you ${currentChannel.channelName || currentUser.displayName} for uploading photo!`;
         overlay.classList.remove('hidden');
         box.classList.add('animate-popup-text');
-
-        const chosenTune = localStorage.getItem('photobs_selected_tune') || 'tune1.mp3';
-        new Audio(chosenTune).play().catch(() => {});
-
-        setTimeout(() => {
-          overlay.classList.add('hidden');
-          box.classList.remove('animate-popup-text');
-        }, 3000);
+        new Audio(localStorage.getItem('photobs_selected_tune') || 'tune1.mp3').play().catch(() => {});
+        setTimeout(() => { overlay.classList.add('hidden'); box.classList.remove('animate-popup-text'); }, 3000);
       } catch (err) {
         alert(err.message || "Upload failed");
       } finally {
@@ -1713,44 +1683,74 @@
 
     function renderFollowingStrip() {
       const strip = document.getElementById('following-summary-strip');
-      if (feedMode !== 'following') {
-        strip.classList.add('hidden');
-        return;
-      }
+      if (feedMode !== 'following') { strip.classList.add('hidden'); return; }
       strip.classList.remove('hidden');
-
       const actor = getActorKey();
       const allCh = Object.values(allUsersMap);
       const iFollow = allCh.filter(u => !isSelfCreator(u.id) && (u.followers || []).includes(actor));
       const followingMe = currentUser ? allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id)) : [];
-
       document.getElementById('following-summary-counts').textContent = `Following ${iFollow.length} • ${followingMe.length} Followers`;
-      const chipsRow = document.getElementById('following-chips-row');
-      chipsRow.innerHTML = iFollow.length
+      document.getElementById('following-chips-row').innerHTML = iFollow.length
         ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-2.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName || u.id}</button>`).join("")
         : '<span class="text-slate-400">You are not following anyone yet. Tap follow on any photo card.</span>';
+    }
+
+    function togglePhotoSong(photo, songBtn) {
+      if (!photo.songDataUrl) return;
+      const songStart = Number(photo.songStartSec) || 0;
+      const songDur = Number(photo.songDurationSec) || 0;
+
+      if (activePostAudioTimer) {
+        clearTimeout(activePostAudioTimer);
+        activePostAudioTimer = null;
+      }
+      if (activePostAudio && !activePostAudio.paused && activePostAudio.dataset.photoId === photo.id) {
+        activePostAudio.pause();
+        if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-music";
+        return;
+      }
+      if (activePostAudio) {
+        activePostAudio.pause();
+        document.querySelectorAll('.play-song-btn i').forEach(ic => { ic.className = "fa-solid fa-music"; });
+      }
+      activePostAudio = new Audio(photo.songDataUrl);
+      activePostAudio.dataset.photoId = photo.id;
+      activePostAudio.onloadedmetadata = () => {
+        if (songStart > 0 && songStart < activePostAudio.duration) activePostAudio.currentTime = songStart;
+        activePostAudio.play().catch(() => {});
+      };
+      activePostAudio.play().catch(() => {});
+      if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-pause";
+
+      if (songDur > 0) {
+        activePostAudioTimer = setTimeout(() => {
+          if (activePostAudio && activePostAudio.dataset.photoId === photo.id) {
+            activePostAudio.pause();
+            if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-music";
+          }
+        }, songDur * 1000);
+      }
+      activePostAudio.onended = () => {
+        if (activePostAudioTimer) clearTimeout(activePostAudioTimer);
+        if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-music";
+      };
     }
 
     function renderFilteredPhotos() {
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
-
       renderFollowingStrip();
 
       const actor = getActorKey();
       const followedKeys = new Set(
-        Object.values(allUsersMap)
-          .filter(u => !isSelfCreator(u.id) && (u.followers || []).includes(actor))
-          .map(u => u.id)
+        Object.values(allUsersMap).filter(u => !isSelfCreator(u.id) && (u.followers || []).includes(actor)).map(u => u.id)
       );
 
       const filtered = allPhotos.filter(photo => {
         if (activeCreatorKey && !belongsToCreator(photo, activeCreatorKey)) return false;
         if (!activeCreatorKey && feedMode === 'following') {
-          const matchedFollowed = Array.from(followedKeys).some(k => belongsToCreator(photo, k));
-          if (!matchedFollowed) return false;
+          if (!Array.from(followedKeys).some(k => belongsToCreator(photo, k))) return false;
         }
-
         const matchCat = currentCategory === 'all' || photo.picCategory === currentCategory;
         const matchSearch =
           (photo.picName && photo.picName.toLowerCase().includes(searchQuery)) ||
@@ -1760,12 +1760,9 @@
         return matchCat && matchSearch;
       });
 
-      grid.className = activeCreatorKey
-        ? "grid grid-cols-2 sm:grid-cols-3 gap-3"
-        : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
-
+      grid.className = activeCreatorKey ? "grid grid-cols-2 sm:grid-cols-3 gap-3" : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
       grid.innerHTML = "";
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-8 text-xs">${feedMode === 'following' ? 'No photos from followed accounts yet.' : 'No photos found!'}</p>`;
         return;
       }
@@ -1775,28 +1772,30 @@
         const ownerData = allUsersMap[creatorKey] || {};
         const channelName = ownerData.channelName || photo.channelName || photo.uploaderName || "Channel";
         const avatar = ownerData.avatar || photo.channelAvatar || "image.png";
+        const creatorHasStory = hasActiveStoryForCreator(creatorKey);
         const isOwnerHead = (photo.uploaderEmail || "").toLowerCase() === HEAD_EMAIL;
         const likedBy = photo.likedBy || [];
         const hasLiked = currentUser ? likedBy.includes(currentUser.uid) : false;
-        const followers = ownerData.followers || [];
-        const isFollowing = followers.includes(actor);
+        const isFollowing = (ownerData.followers || []).includes(actor);
         const selfCard = isSelfCreator(photo) || isSelfCreator(creatorKey);
         const isJustUploaded = photo.id === newlyUploadedId;
-
         const safeName = encodeURIComponent(channelName);
         const safeAvatar = encodeURIComponent(avatar);
 
-        const followButtonHtml = selfCard
-          ? ''
-          : `<button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
-               ${isFollowing ? 'following' : 'follow'}
-             </button>`;
+        const followButtonHtml = selfCard ? '' : `
+          <button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
+            ${isFollowing ? 'following' : 'follow'}
+          </button>`;
+
+        const songStart = Number(photo.songStartSec) || 0;
+        const songDur = Number(photo.songDurationSec) || 0;
+        const songRangeText = songDur > 0 ? `${formatSec(songStart)} - ${formatSec(songStart + songDur)}` : "";
 
         const card = document.createElement('div');
         card.className = "bg-card rounded-xl overflow-hidden shadow-lg border border-slate-700/50 flex flex-col relative";
         card.innerHTML = `
-          <div class="relative group ${activeCreatorKey ? 'h-40 sm:h-48' : 'h-44'} overflow-hidden bg-slate-950 cursor-pointer">
-            <img src="${photo.imageUrl}" alt="${photo.picName}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 preview-trigger">
+          <div class="relative group ${activeCreatorKey ? 'h-40 sm:h-48' : 'h-44'} overflow-hidden bg-slate-950 cursor-pointer photo-click-area">
+            <img src="${photo.imageUrl}" alt="${photo.picName}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <span class="absolute top-2 right-2 px-2 py-0.5 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${photo.picCategory}</span>
             <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] bg-black/40 backdrop-blur-md rounded-full text-slate-300 border border-white/10">
               <i class="fa-regular fa-clock mr-1"></i>${timeAgo(photo.timestamp)}
@@ -1808,8 +1807,10 @@
             <div>
               ${activeCreatorKey ? '' : `
                 <div class="flex items-center gap-1.5 mb-1.5">
-                  <button type="button" onclick="window.openCreatorChannelPanel('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="flex items-center gap-1.5 min-w-0 text-left group">
-                    <img src="${avatar}" class="w-6 h-6 rounded-full object-cover border border-blue-400/40 shrink-0">
+                  <button type="button" class="creator-avatar-story-trigger flex items-center gap-1.5 min-w-0 text-left group">
+                    <span class="w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 ${creatorHasStory ? 'story-ring' : 'border border-blue-400/40'}">
+                      <img src="${avatar}" class="w-full h-full rounded-full object-cover border border-slate-950">
+                    </span>
                     <span class="text-xs font-bold text-white group-hover:text-blue-300 truncate flex items-center gap-1">
                       <span class="truncate">${channelName}</span>
                       ${isOwnerHead ? '<span class="px-1 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
@@ -1829,7 +1830,7 @@
 
               ${photo.songDataUrl ? `
                 <button type="button" class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[10px] text-indigo-200 play-song-btn">
-                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[130px]">${photo.songName || 'Play Song'}</span>
+                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[155px]">${photo.songName || 'Play Song'}${songRangeText ? ` (${songRangeText})` : ''}</span>
                 </button>
               ` : ''}
             </div>
@@ -1861,53 +1862,46 @@
           </div>
         `;
 
-        card.querySelector('.preview-trigger').addEventListener('click', async () => {
+        const songBtn = card.querySelector('.play-song-btn');
+
+        const creatorStoryTrigger = card.querySelector('.creator-avatar-story-trigger');
+        if (creatorStoryTrigger) {
+          creatorStoryTrigger.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (openLatestStoryForCreator(creatorKey)) return;
+            window.openCreatorChannelPanel(creatorKey, channelName, avatar);
+          });
+        }
+
+        card.querySelector('.photo-click-area').addEventListener('click', async () => {
+          if (photo.songDataUrl) {
+            togglePhotoSong(photo, songBtn);
+          }
           lightboxImg.src = photo.imageUrl;
           lightboxModal.classList.remove('hidden');
-          try {
-            await updateDoc(doc(db, "photos", photo.id), { views: increment(1) });
-          } catch (e) {}
+          try { await updateDoc(doc(db, "photos", photo.id), { views: increment(1) }); } catch (e) {}
         });
 
-        const songBtn = card.querySelector('.play-song-btn');
         if (songBtn) {
-          songBtn.addEventListener('click', () => {
-            if (activePostAudio && !activePostAudio.paused && activePostAudio.dataset.photoId === photo.id) {
-              activePostAudio.pause();
-              songBtn.querySelector('i').className = "fa-solid fa-music";
-              return;
-            }
-            if (activePostAudio) activePostAudio.pause();
-            activePostAudio = new Audio(photo.songDataUrl);
-            activePostAudio.dataset.photoId = photo.id;
-            activePostAudio.play().catch(() => {});
-            songBtn.querySelector('i').className = "fa-solid fa-pause";
-            activePostAudio.onended = () => {
-              songBtn.querySelector('i').className = "fa-solid fa-music";
-            };
+          songBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            togglePhotoSong(photo, songBtn);
           });
         }
 
         card.querySelector('.like-btn').addEventListener('click', async () => {
           if (!currentUser) return alert("Sign in with Google to like!");
-          const docRef = doc(db, "photos", photo.id);
-          await updateDoc(docRef, {
-            likedBy: hasLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
-          });
+          await updateDoc(doc(db, "photos", photo.id), { likedBy: hasLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
         });
 
-        card.querySelector('.toggle-comment-btn').addEventListener('click', () => {
-          card.querySelector('.comment-section').classList.toggle('hidden');
-        });
+        card.querySelector('.toggle-comment-btn').addEventListener('click', () => card.querySelector('.comment-section').classList.toggle('hidden'));
 
         card.querySelector('.send-comment-btn').addEventListener('click', async () => {
           if (!currentUser) return alert("Sign in first!");
           const input = card.querySelector('.comment-input');
           const text = input.value.trim();
           if (!text) return;
-          await updateDoc(doc(db, "photos", photo.id), {
-            comments: arrayUnion({ user: currentChannel.channelName || currentUser.displayName || "User", text })
-          });
+          await updateDoc(doc(db, "photos", photo.id), { comments: arrayUnion({ user: currentChannel.channelName || currentUser.displayName || "User", text }) });
           input.value = "";
         });
 
@@ -1920,24 +1914,13 @@
           const userEmail = (currentUser.email || "").toLowerCase().trim();
           const ownerEmail = (photo.uploaderEmail || "").toLowerCase().trim();
           const canDelete = (userEmail === HEAD_EMAIL) || (currentUser.uid === photo.uploaderUid) || (userEmail && userEmail === ownerEmail);
-
-          if (!canDelete) {
-            alert("Error: You do not have permission to delete this photo. Only Head (souptikpanda16@gmail.com) or the photo owner can delete it.");
-            return;
-          }
-
-          if (confirm("Are you sure you want to delete this photo?")) {
-            await deleteDoc(doc(db, "photos", photo.id));
-          }
+          if (!canDelete) return alert("Error: You do not have permission to delete this photo.");
+          if (confirm("Are you sure you want to delete this photo?")) await deleteDoc(doc(db, "photos", photo.id));
         });
 
         card.querySelector('.share-btn').addEventListener('click', () => {
-          if (navigator.share) {
-            navigator.share({ title: photo.picName, url: window.location.href });
-          } else {
-            navigator.clipboard.writeText(window.location.href);
-            alert("Link copied!");
-          }
+          if (navigator.share) navigator.share({ title: photo.picName, url: window.location.href });
+          else { navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
         });
 
         grid.appendChild(card);
@@ -1954,11 +1937,7 @@
           const imageUrl = (data.imagePart1 && data.imagePart2) ? (data.imagePart1 + data.imagePart2) : (data.imageUrl || "");
           list.push({ id: d.id, ...data, imageUrl });
         });
-        list.sort((a, b) => {
-          const ta = a.timestamp?.toDate ? a.timestamp.toDate().getTime() : 0;
-          const tb = b.timestamp?.toDate ? b.timestamp.toDate().getTime() : 0;
-          return tb - ta;
-        });
+        list.sort((a, b) => (b.timestamp?.toDate ? b.timestamp.toDate().getTime() : 0) - (a.timestamp?.toDate ? a.timestamp.toDate().getTime() : 0));
         allPhotos = list;
         if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
         renderFilteredPhotos();
@@ -1972,7 +1951,6 @@
       if (!currentUser) return alert("Sign in first!");
       const cutoff = Date.now() - (28 * 24 * 60 * 60 * 1000);
       const myPhotos = allPhotos.filter(p => belongsToCreator(p, currentUser.uid));
-
       let likes28 = 0, views28 = 0;
       myPhotos.forEach(p => {
         const t = p.timestamp?.toDate ? p.timestamp.toDate().getTime() : Date.now();
@@ -1981,7 +1959,6 @@
           views28 += (p.views || 1);
         }
       });
-
       document.getElementById('stat-28-likes').textContent = likes28;
       document.getElementById('stat-28-views').textContent = views28;
       document.getElementById('stat-total-posts').textContent = myPhotos.length;
@@ -1989,28 +1966,20 @@
       document.getElementById('analytics-modal').classList.remove('hidden');
     });
 
-    document.getElementById('close-analytics-btn').addEventListener('click', () => {
-      document.getElementById('analytics-modal').classList.add('hidden');
-    });
+    document.getElementById('close-analytics-btn').addEventListener('click', () => document.getElementById('analytics-modal').classList.add('hidden'));
 
     function canChatWith(otherUser) {
       if (!currentUser || !otherUser || otherUser.id === currentUser.uid) return false;
       const myEmail = (currentUser.email || "").toLowerCase();
       const otherEmail = (otherUser.email || "").toLowerCase();
       if (myEmail === HEAD_EMAIL || otherEmail === HEAD_EMAIL) return true;
-      const otherFollowers = otherUser.followers || [];
-      const myFollowers = currentChannel.followers || [];
-      return otherFollowers.includes(currentUser.uid) && myFollowers.includes(otherUser.id);
+      return (otherUser.followers || []).includes(currentUser.uid) && (currentChannel.followers || []).includes(otherUser.id);
     }
 
     window.deleteChatMessage = async (msgId) => {
-      if (!currentUser || !activeChatId || !msgId) return;
-      if (!confirm("Delete this message?")) return;
-      try {
-        await deleteDoc(doc(db, "chats", activeChatId, "messages", msgId));
-      } catch (e) {
-        alert("Could not delete message: " + e.message);
-      }
+      if (!currentUser || !activeChatId || !msgId || !confirm("Delete this message?")) return;
+      try { await deleteDoc(doc(db, "chats", activeChatId, "messages", msgId)); }
+      catch (e) { alert("Could not delete message: " + e.message); }
     };
 
     document.getElementById('open-messages-btn').addEventListener('click', () => {
@@ -2019,15 +1988,11 @@
       listEl.innerHTML = "";
       const users = Object.values(allUsersMap).filter(u => u.id !== currentUser.uid);
       if (!users.length) listEl.innerHTML = '<p class="text-xs text-slate-500">No other channels found yet.</p>';
-
       users.forEach(u => {
         const allowed = canChatWith(u);
         const btn = document.createElement('button');
         btn.className = `w-full text-left p-2 rounded-lg text-xs flex items-center justify-between ${allowed ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-900 text-slate-500 cursor-not-allowed'}`;
-        btn.innerHTML = `
-          <span class="truncate font-semibold">${u.channelName || u.displayName || 'User'}</span>
-          <span class="text-[10px]">${(u.email || '').toLowerCase() === HEAD_EMAIL ? 'Head' : (allowed ? 'Chat' : 'Follow')}</span>
-        `;
+        btn.innerHTML = `<span class="truncate font-semibold">${u.channelName || u.displayName || 'User'}</span><span class="text-[10px]">${(u.email || '').toLowerCase() === HEAD_EMAIL ? 'Head' : (allowed ? 'Chat' : 'Follow')}</span>`;
         if (allowed) btn.addEventListener('click', () => openChatWithUser(u));
         listEl.appendChild(btn);
       });
@@ -2044,7 +2009,6 @@
       activeChatId = [currentUser.uid, otherUser.id].sort().join("_");
       document.getElementById('chat-active-header').textContent = `Chat with ${otherUser.channelName || otherUser.displayName}`;
       if (unsubscribeMessages) unsubscribeMessages();
-
       unsubscribeMessages = onSnapshot(collection(db, "chats", activeChatId, "messages"), (snap) => {
         const box = document.getElementById('chat-messages-box');
         const msgs = [];
@@ -2056,12 +2020,9 @@
           return `
             <div class="flex items-center gap-1.5 ${isMine ? 'justify-end' : 'justify-start'}">
               ${canDeleteMsg && isMine ? `<button type="button" onclick="window.deleteChatMessage('${m.id}')" title="Delete message" class="text-[11px] text-rose-400 hover:text-rose-300 px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
-              <div class="p-2 rounded-lg max-w-[78%] ${isMine ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-200'}">
-                ${m.text}
-              </div>
+              <div class="p-2 rounded-lg max-w-[78%] ${isMine ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-200'}">${m.text}</div>
               ${canDeleteMsg && !isMine ? `<button type="button" onclick="window.deleteChatMessage('${m.id}')" title="Delete message" class="text-[11px] text-rose-400 hover:text-rose-300 px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
-            </div>
-          `;
+            </div>`;
         }).join("") || '<p class="text-slate-500">Say hi!</p>';
         box.scrollTop = box.scrollHeight;
       });
@@ -2072,169 +2033,67 @@
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
-      await addDoc(collection(db, "chats", activeChatId, "messages"), {
-        senderUid: currentUser.uid, text, createdAt: Date.now()
-      });
+      await addDoc(collection(db, "chats", activeChatId, "messages"), { senderUid: currentUser.uid, text, createdAt: Date.now() });
       input.value = "";
     });
 
     const edCanvas = document.getElementById('editor-canvas');
     const edCtx = edCanvas.getContext('2d');
     let edImg = new Image();
-    let edRotation = 0;
-    let edFlipX = 1;
+    let edRotation = 0, edFlipX = 1;
 
-    function drawFlowerScene(ctx, w, h, promptText) {
-      const p = promptText.toLowerCase();
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      skyGrad.addColorStop(0, p.includes("night") ? "#0f172a" : "#bae6fd");
-      skyGrad.addColorStop(0.65, p.includes("night") ? "#1e293b" : "#dcfce7");
-      skyGrad.addColorStop(1, "#14532d");
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      const sunGrad = ctx.createRadialGradient(w * 0.78, h * 0.22, 10, w * 0.78, h * 0.22, Math.min(w, h) * 0.25);
-      sunGrad.addColorStop(0, "rgba(254, 240, 138, 0.95)");
-      sunGrad.addColorStop(1, "rgba(254, 240, 138, 0)");
-      ctx.fillStyle = sunGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = "#166534";
-      ctx.fillRect(0, h * 0.72, w, h * 0.28);
-
-      const petalColor = p.includes("blue") ? "#3b82f6"
-        : p.includes("pink") ? "#ec4899"
-        : p.includes("yellow") || p.includes("sunflower") ? "#facc15"
-        : p.includes("purple") || p.includes("violet") ? "#a855f7"
-        : "#f43f5e";
-
-      const flowers = [
-        { x: w * 0.5, y: h * 0.48, r: Math.min(w, h) * 0.12 },
-        { x: w * 0.26, y: h * 0.58, r: Math.min(w, h) * 0.085 },
-        { x: w * 0.74, y: h * 0.57, r: Math.min(w, h) * 0.085 }
-      ];
-
-      flowers.forEach(fl => {
-        ctx.strokeStyle = "#15803d";
-        ctx.lineWidth = Math.max(4, fl.r * 0.14);
-        ctx.beginPath();
-        ctx.moveTo(fl.x, fl.y + fl.r * 0.4);
-        ctx.lineTo(fl.x, h * 0.82);
-        ctx.stroke();
-
-        ctx.fillStyle = "#22c55e";
-        ctx.beginPath();
-        ctx.ellipse(fl.x - fl.r * 0.45, fl.y + fl.r * 1.1, fl.r * 0.42, fl.r * 0.18, -0.4, 0, Math.PI * 2);
+    function drawFlowerScene(ctx, w, h, p) {
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, p.includes("night") ? "#0f172a" : "#bae6fd");
+      sky.addColorStop(0.65, p.includes("night") ? "#1e293b" : "#dcfce7");
+      sky.addColorStop(1, "#14532d");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+      const petal = p.includes("blue") ? "#3b82f6" : p.includes("pink") ? "#ec4899" : p.includes("yellow") ? "#facc15" : "#f43f5e";
+      const fl = { x: w * 0.5, y: h * 0.5, r: Math.min(w, h) * 0.13 };
+      ctx.strokeStyle = "#15803d"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(fl.x, fl.y); ctx.lineTo(fl.x, h * 0.85); ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI * 2) / 8;
+        ctx.fillStyle = petal; ctx.beginPath();
+        ctx.ellipse(fl.x + Math.cos(ang) * fl.r * 0.85, fl.y + Math.sin(ang) * fl.r * 0.85, fl.r * 0.55, fl.r * 0.32, ang, 0, Math.PI * 2);
         ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(fl.x + fl.r * 0.45, fl.y + fl.r * 1.25, fl.r * 0.42, fl.r * 0.18, 0.4, 0, Math.PI * 2);
-        ctx.fill();
-
-        const petals = 8;
-        for (let i = 0; i < petals; i++) {
-          const angle = (i * Math.PI * 2) / petals;
-          const px = fl.x + Math.cos(angle) * fl.r * 0.85;
-          const py = fl.y + Math.sin(angle) * fl.r * 0.85;
-          ctx.fillStyle = petalColor;
-          ctx.beginPath();
-          ctx.ellipse(px, py, fl.r * 0.55, fl.r * 0.32, angle, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = "#f59e0b";
-        ctx.beginPath();
-        ctx.arc(fl.x, fl.y, fl.r * 0.36, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      }
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r * 0.36, 0, Math.PI * 2); ctx.fill();
     }
 
-    function drawSunsetScene(ctx, w, h, promptText) {
-      const p = promptText.toLowerCase();
+    function drawSunsetScene(ctx, w, h, p) {
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, p.includes("night") || p.includes("neon") ? "#090d16" : "#f97316");
-      grad.addColorStop(0.55, p.includes("night") || p.includes("neon") ? "#312e81" : "#ec4899");
+      grad.addColorStop(0, p.includes("night") ? "#090d16" : "#f97316");
+      grad.addColorStop(0.55, p.includes("night") ? "#312e81" : "#ec4899");
       grad.addColorStop(1, "#0f172a");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = "#fde047";
-      ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.58, Math.min(w, h) * 0.14, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#090d16";
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h * 0.68);
-      ctx.quadraticCurveTo(w * 0.25, h * 0.56, w * 0.5, h * 0.68);
-      ctx.quadraticCurveTo(w * 0.75, h * 0.54, w, h * 0.68);
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fill();
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.58, Math.min(w, h) * 0.14, 0, Math.PI * 2); ctx.fill();
     }
 
     function drawCreativeSceneByDescription(prompt) {
-      const genCanvas = document.createElement('canvas');
-      genCanvas.width = 640;
-      genCanvas.height = 420;
-      const gCtx = genCanvas.getContext('2d');
+      const gen = document.createElement('canvas');
+      gen.width = 640; gen.height = 420;
+      const gCtx = gen.getContext('2d');
       const p = (prompt || "").toLowerCase();
-
-      if (p.includes("flower") || p.includes("rose") || p.includes("lotus") || p.includes("garden") || p.includes("ful")) {
-        drawFlowerScene(gCtx, 640, 420, p);
-      } else if (p.includes("sunset") || p.includes("sky") || p.includes("stadium") || p.includes("night")) {
-        drawSunsetScene(gCtx, 640, 420, p);
-      } else {
+      if (p.includes("flower") || p.includes("rose") || p.includes("lotus") || p.includes("ful")) drawFlowerScene(gCtx, 640, 420, p);
+      else if (p.includes("sunset") || p.includes("sky") || p.includes("night")) drawSunsetScene(gCtx, 640, 420, p);
+      else {
         const g = gCtx.createLinearGradient(0, 0, 640, 420);
-        g.addColorStop(0, "#0f172a");
-        g.addColorStop(0.5, "#1d4ed8");
-        g.addColorStop(1, "#7e22ce");
-        gCtx.fillStyle = g;
-        gCtx.fillRect(0, 0, 640, 420);
-
-        for (let i = 0; i < 12; i++) {
-          const r = 25 + ((i * 19) % 75);
-          const x = 60 + ((i * 53) % 520);
-          const y = 60 + ((i * 41) % 300);
-          const rg = gCtx.createRadialGradient(x, y, 2, x, y, r);
-          rg.addColorStop(0, i % 2 === 0 ? "rgba(56, 189, 248, 0.75)" : "rgba(244, 114, 182, 0.7)");
-          rg.addColorStop(1, "rgba(0,0,0,0)");
-          gCtx.fillStyle = rg;
-          gCtx.beginPath();
-          gCtx.arc(x, y, r, 0, Math.PI * 2);
-          gCtx.fill();
-        }
+        g.addColorStop(0, "#0f172a"); g.addColorStop(0.5, "#1d4ed8"); g.addColorStop(1, "#7e22ce");
+        gCtx.fillStyle = g; gCtx.fillRect(0, 0, 640, 420);
       }
-
-      return genCanvas.toDataURL("image/jpeg", 0.92);
+      return gen.toDataURL("image/jpeg", 0.92);
     }
-
-    window.applyEditorPreset = (preset) => {
-      const b = document.getElementById('ed-bright');
-      const c = document.getElementById('ed-contrast');
-      const s = document.getElementById('ed-sat');
-      const bl = document.getElementById('ed-blur');
-      if (preset === 'normal') { b.value = 100; c.value = 100; s.value = 100; bl.value = 0; }
-      if (preset === 'vivid') { b.value = 108; c.value = 122; s.value = 155; }
-      if (preset === 'cinema') { b.value = 95; c.value = 125; s.value = 85; }
-      if (preset === 'bw') { b.value = 105; c.value = 120; s.value = 0; }
-      if (preset === 'warm') { b.value = 106; c.value = 108; s.value = 130; }
-      renderEditorCanvas();
-    };
 
     function renderEditorCanvas() {
       if (!edImg.src) return;
       const b = document.getElementById('ed-bright').value;
       const c = document.getElementById('ed-contrast').value;
       const s = document.getElementById('ed-sat').value;
-      const bl = document.getElementById('ed-blur').value;
       const txt = document.getElementById('ed-text').value;
       const txtColor = document.getElementById('ed-text-color').value;
-
       document.getElementById('val-bright').textContent = b + "%";
       document.getElementById('val-contrast').textContent = c + "%";
       document.getElementById('val-sat').textContent = s + "%";
-      document.getElementById('val-blur').textContent = bl + "px";
 
       const maxDim = 650;
       let w = edImg.width, h = edImg.height;
@@ -2242,177 +2101,128 @@
         if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
         else { w = Math.round((w * maxDim) / h); h = maxDim; }
       }
-
       const swap = (edRotation % 180 !== 0);
-      edCanvas.width = swap ? h : w;
-      edCanvas.height = swap ? w : h;
-
-      edCtx.save();
-      edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
+      edCanvas.width = swap ? h : w; edCanvas.height = swap ? w : h;
+      edCtx.save(); edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
       edCtx.translate(edCanvas.width / 2, edCanvas.height / 2);
       edCtx.rotate((edRotation * Math.PI) / 180);
       edCtx.scale(edFlipX, 1);
-      edCtx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px)`;
+      edCtx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
       edCtx.drawImage(edImg, -w / 2, -h / 2, w, h);
       edCtx.restore();
 
       if (txt.trim()) {
-        edCtx.save();
-        edCtx.font = "bold 24px sans-serif";
-        edCtx.fillStyle = txtColor;
-        edCtx.strokeStyle = "rgba(0,0,0,0.75)";
-        edCtx.lineWidth = 4;
-        edCtx.textAlign = "center";
+        edCtx.save(); edCtx.font = "bold 24px sans-serif"; edCtx.fillStyle = txtColor;
+        edCtx.strokeStyle = "rgba(0,0,0,0.75)"; edCtx.lineWidth = 4; edCtx.textAlign = "center";
         edCtx.strokeText(txt, edCanvas.width / 2, edCanvas.height - 24);
-        edCtx.fillText(txt, edCanvas.width / 2, edCanvas.height - 24);
-        edCtx.restore();
+        edCtx.fillText(txt, edCanvas.width / 2, edCanvas.height - 24); edCtx.restore();
       }
       document.getElementById('editor-placeholder').classList.add('hidden');
     }
 
-    document.getElementById('ai-enhance-btn').addEventListener('click', () => {
-      if (!edImg.src) return alert("Select or generate a photo first to edit with AI!");
-      const p = document.getElementById('ai-prompt-input').value.toLowerCase();
-      const statusEl = document.getElementById('ai-status-text');
-
-      if (p.includes("bw") || p.includes("black") || p.includes("mono")) {
-        document.getElementById('ed-sat').value = 0;
-        document.getElementById('ed-contrast').value = 122;
-        document.getElementById('ed-blur').value = 0;
-        statusEl.textContent = "Applied AI Black & White look.";
-      } else if (p.includes("blur") || p.includes("soft")) {
-        document.getElementById('ed-blur').value = 3;
-        document.getElementById('ed-bright').value = 105;
-        statusEl.textContent = "Applied AI soft blur look.";
-      } else if (p.includes("warm") || p.includes("sun") || p.includes("gold")) {
-        document.getElementById('ed-bright').value = 108;
-        document.getElementById('ed-contrast').value = 114;
-        document.getElementById('ed-sat').value = 140;
-        statusEl.textContent = "Applied AI warm golden look.";
+    function openPhotobsAiWindow(mode) {
+      document.getElementById('studio-launcher-modal').classList.add('hidden');
+      document.getElementById('photobs-ai-window-modal').classList.remove('hidden');
+      const editPanel = document.getElementById('edit-ai-panel');
+      const madePanel = document.getElementById('made-ai-panel');
+      const modeTitle = document.getElementById('ai-window-mode-title');
+      if (mode === 'edit') {
+        editPanel.classList.remove('hidden'); madePanel.classList.add('hidden');
+        modeTitle.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i><span>Edit with AI</span>`;
       } else {
-        document.getElementById('ed-bright').value = 108;
-        document.getElementById('ed-contrast').value = 120;
-        document.getElementById('ed-sat').value = 135;
-        statusEl.textContent = "Applied AI color & contrast enhancement.";
+        editPanel.classList.add('hidden'); madePanel.classList.remove('hidden');
+        modeTitle.innerHTML = `<span>Made with AI</span><svg class="prism-star-icon"><use href="#prism-star-symbol"></use></svg>`;
       }
+    }
+
+    document.getElementById('open-editor-btn').addEventListener('click', () => document.getElementById('studio-launcher-modal').classList.remove('hidden'));
+    document.getElementById('close-studio-launcher-btn').addEventListener('click', () => document.getElementById('studio-launcher-modal').classList.add('hidden'));
+    document.getElementById('open-edit-with-ai-window-btn').addEventListener('click', () => openPhotobsAiWindow('edit'));
+    document.getElementById('open-made-with-ai-window-btn').addEventListener('click', () => openPhotobsAiWindow('made'));
+    document.getElementById('close-photobs-ai-window-btn').addEventListener('click', () => document.getElementById('photobs-ai-window-modal').classList.add('hidden'));
+
+    document.getElementById('editor-file-input').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const dataUrl = await normalizeImageFileToDataUrl(f, 900, 0.85);
+      edImg.onload = () => { edRotation = 0; edFlipX = 1; renderEditorCanvas(); };
+      edImg.src = dataUrl;
+    });
+
+    document.getElementById('ai-enhance-btn').addEventListener('click', () => {
+      if (!edImg.src) return alert("Upload a photo first to edit with AI!");
+      const desc = (document.getElementById('edit-ai-desc-input').value || "").toLowerCase();
+      document.getElementById('ed-bright').value = desc.includes("bright") ? 122 : 108;
+      document.getElementById('ed-contrast').value = desc.includes("dramatic") || desc.includes("high") ? 132 : 115;
+      document.getElementById('ed-sat').value = desc.includes("vivid") || desc.includes("color") ? 145 : 120;
       renderEditorCanvas();
+      document.getElementById('ai-status-text').textContent = "Applied AI edit based on your description.";
+    });
+
+    document.getElementById('made-ai-plus-btn').addEventListener('click', () => {
+      document.getElementById('ai-prompt-input').value = "";
+      document.getElementById('ai-status-text').textContent = "Ready for new AI photo description.";
+      document.getElementById('ai-prompt-input').focus();
     });
 
     document.getElementById('ai-generate-btn').addEventListener('click', () => {
-      const prompt = document.getElementById('ai-prompt-input').value.trim() || "flower";
-      const statusEl = document.getElementById('ai-status-text');
-      statusEl.textContent = "Generating photo from description...";
-
-      const localSceneUrl = drawCreativeSceneByDescription(prompt);
-      edImg = new Image();
+      const prompt = document.getElementById('ai-prompt-input').value.trim();
+      if (!prompt) return alert("Enter a description first!");
+      document.getElementById('ai-status-text').textContent = "Generating AI image...";
+      const genUrl = drawCreativeSceneByDescription(prompt);
       edImg.onload = () => {
-        edRotation = 0;
-        edFlipX = 1;
+        edRotation = 0; edFlipX = 1;
+        document.getElementById('ed-bright').value = 100;
+        document.getElementById('ed-contrast').value = 100;
+        document.getElementById('ed-sat').value = 100;
         renderEditorCanvas();
+        document.getElementById('ai-status-text').textContent = `Generated with AI: "${prompt}"`;
       };
-      edImg.src = localSceneUrl;
-
-      const remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=640&height=420&nologo=true&seed=${Date.now()}`;
-      const remoteImg = new Image();
-      remoteImg.crossOrigin = "anonymous";
-      remoteImg.onload = () => {
-        edImg = remoteImg;
-        edRotation = 0;
-        edFlipX = 1;
-        renderEditorCanvas();
-        statusEl.textContent = "Generated AI photo from description.";
-      };
-      remoteImg.onerror = () => {
-        statusEl.textContent = "Generated scene from description.";
-      };
-      remoteImg.src = remoteUrl;
+      edImg.src = genUrl;
     });
 
-    document.getElementById('open-editor-btn').addEventListener('click', () => {
-      document.getElementById('editor-modal').classList.remove('hidden');
-    });
-
-    document.getElementById('close-editor-btn').addEventListener('click', () => {
-      document.getElementById('editor-modal').classList.add('hidden');
-    });
-
-    document.getElementById('editor-file-input').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        edImg = new Image();
-        edImg.onload = () => {
-          edRotation = 0;
-          edFlipX = 1;
-          document.getElementById('ai-status-text').textContent = "";
-          renderEditorCanvas();
-        };
-        edImg.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    ['ed-bright', 'ed-contrast', 'ed-sat', 'ed-blur', 'ed-text', 'ed-text-color'].forEach(id => {
+    ['ed-bright', 'ed-contrast', 'ed-sat', 'ed-text', 'ed-text-color'].forEach(id => {
       document.getElementById(id).addEventListener('input', renderEditorCanvas);
     });
-
-    document.getElementById('ed-rotate-btn').addEventListener('click', () => {
-      edRotation = (edRotation + 90) % 360;
-      renderEditorCanvas();
-    });
-
-    document.getElementById('ed-flip-btn').addEventListener('click', () => {
-      edFlipX = edFlipX === 1 ? -1 : 1;
-      renderEditorCanvas();
-    });
-
+    document.getElementById('ed-rotate-btn').addEventListener('click', () => { edRotation = (edRotation + 90) % 360; renderEditorCanvas(); });
+    document.getElementById('ed-flip-btn').addEventListener('click', () => { edFlipX *= -1; renderEditorCanvas(); });
     document.getElementById('ed-reset-btn').addEventListener('click', () => {
+      edRotation = 0; edFlipX = 1;
       document.getElementById('ed-bright').value = 100;
       document.getElementById('ed-contrast').value = 100;
       document.getElementById('ed-sat').value = 100;
-      document.getElementById('ed-blur').value = 0;
       document.getElementById('ed-text').value = "";
-      document.getElementById('ed-text-color').value = "#ffffff";
-      document.getElementById('ai-prompt-input').value = "";
-      document.getElementById('ai-status-text').textContent = "";
-      edRotation = 0;
-      edFlipX = 1;
       renderEditorCanvas();
     });
-
     document.getElementById('ed-export-btn').addEventListener('click', () => {
-      if (!edImg.src) return alert("Select or generate a photo first!");
-      const link = document.createElement('a');
-      link.download = "photobs-studio.jpg";
-      link.href = edCanvas.toDataURL("image/jpeg", 0.94);
-      link.click();
+      if (!edCanvas.width) return alert("Nothing to export!");
+      const a = document.createElement('a');
+      a.download = `photobs-studio-${Date.now()}.jpg`;
+      a.href = edCanvas.toDataURL('image/jpeg', 0.92);
+      a.click();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderFilteredPhotos();
     });
 
     document.querySelectorAll('.category-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', () => {
         document.querySelectorAll('.category-btn').forEach(b => {
-          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.remove('active', 'bg-blue-600', 'text-white');
           b.classList.add('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
         });
-        const target = e.currentTarget;
-        target.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
-        target.classList.add('bg-blue-600', 'text-white');
-        currentCategory = target.getAttribute('data-cat');
+        btn.classList.add('active', 'bg-blue-600', 'text-white');
+        btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+        currentCategory = btn.dataset.cat;
         renderFilteredPhotos();
       });
     });
 
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      renderFilteredPhotos();
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      runTypewriterSplash();
-      listenPhotosRealtime();
-      listenStoriesRealtime();
-    });
+    runTypewriterSplash();
+    listenPhotosRealtime();
+    listenStoriesRealtime();
   </script>
 </body>
 </html>
