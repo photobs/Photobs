@@ -9,6 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <style>
     body {
       background: linear-gradient(135deg, #090d16 0%, #111827 50%, #0b1120 100%);
@@ -417,12 +418,12 @@
   <div id="story-upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-1.5"></i>Post Channel Video Story (Max 12 MB)</h3>
+        <h3 class="text-base font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-1.5"></i>Post Channel Video Story (Max 50 MB)</h3>
         <button id="close-story-upload-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 mb-1">Choose Video (Auto-compressed to fit under 12 MB)</label>
+          <label class="block text-slate-400 mb-1">Choose Video (Direct upload, up to 50 MB)</label>
           <input type="file" id="story-video-file" accept="video/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-2 text-slate-300">
           <p id="story-compress-status" class="text-[11px] text-emerald-300 mt-1"></p>
         </div>
@@ -749,7 +750,39 @@
     };
 
     const HEAD_EMAIL = "souptikpanda16@gmail.com";
-    const MAX_STORY_BYTES = 12 * 1024 * 1024;
+    const MAX_STORY_BYTES = 50 * 1024 * 1024;
+    const CLOUD_NAME = "";    // Cloudinary cloud name boshan
+    const UPLOAD_PRESET = ""; // Cloudinary unsigned upload preset boshan
+    let photosLoaded = false;
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.cssText = "position:fixed;left:16px;right:16px;bottom:90px;margin:auto;max-width:380px;z-index:99;background:#1e293b;color:#fff;border:1px solid #3b82f6;border-radius:12px;padding:12px;font-size:13px;text-align:center";
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 4000);
+    }
+
+    // Gaaner sudhu selected part ta chhoto MP3 banay (Firestore doc limit 1 MB)
+    async function trimSong(file, start, dur) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const audio = await ctx.decodeAudioData(await file.arrayBuffer());
+      ctx.close();
+      const rate = 22050;
+      const from = Math.min(start, Math.max(0, audio.duration - 1));
+      const len = Math.min(dur, audio.duration - from);
+      const off = new OfflineAudioContext(1, Math.ceil(len * rate), rate);
+      const src = off.createBufferSource();
+      src.buffer = audio; src.connect(off.destination); src.start(0, from, len);
+      const data = (await off.startRendering()).getChannelData(0);
+      const pcm = Int16Array.from(data, v => Math.max(-1, Math.min(1, v)) * 32767);
+      const enc = new lamejs.Mp3Encoder(1, rate, 48);
+      const parts = [];
+      for (let i = 0; i < pcm.length; i += 1152) parts.push(new Int8Array(enc.encodeBuffer(pcm.subarray(i, i + 1152))));
+      parts.push(new Int8Array(enc.flush()));
+      return await fileToDataUrl(new Blob(parts, { type: "audio/mpeg" }));
+    }
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -806,8 +839,9 @@
       }
     };
 
-    document.getElementById('install-mobile-btn').addEventListener('click', triggerInstall);
-    document.getElementById('install-pc-btn').addEventListener('click', triggerInstall);
+    const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    document.getElementById('install-mobile-btn').addEventListener('click', () => isMobileDevice ? triggerInstall() : toast("Mobile App is for phones. On this PC, use 'PC App'."));
+    document.getElementById('install-pc-btn').addEventListener('click', () => isMobileDevice ? toast("PC App is for computers. On this phone, use 'Mobile App'.") : triggerInstall());
 
     function formatSec(sec) {
       const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -1062,7 +1096,7 @@
       }
       container.innerHTML = links.map(url => {
         const plat = detectSocialPlatform(url);
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-300 text-[11px] border border-slate-700">
+        return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-blue-300 text-[11px] border border-slate-700">
           <i class="${plat.icon}"></i><span>${plat.label}</span>
         </a>`;
       }).join("");
@@ -1172,58 +1206,25 @@
       });
     }
 
-    async function compressVideoTo12MB(file) {
-      const statusEl = document.getElementById('story-compress-status');
-      if (file.size <= MAX_STORY_BYTES) {
-        statusEl.textContent = `File ready (${(file.size / (1024 * 1024)).toFixed(2)} MB / 12 MB limit).`;
-        return await fileToDataUrl(file);
+    async function uploadStoryVideo(file) {
+      const status = document.getElementById('story-compress-status');
+      if (file.size > MAX_STORY_BYTES) throw new Error("Video is over 50 MB.");
+      if (!CLOUD_NAME || !UPLOAD_PRESET) {
+        if (file.size > 700 * 1024) throw new Error("Set CLOUD_NAME and UPLOAD_PRESET in the code to post videos over 700 KB.");
+        return fileToDataUrl(file);
       }
-      statusEl.textContent = "Compressing video automatically to stay under 12 MB...";
-      const videoUrl = URL.createObjectURL(file);
-      const vid = document.createElement('video');
-      vid.src = videoUrl; vid.muted = true; vid.playsInline = true;
-      await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
-
-      const scale = Math.min(1, Math.sqrt(MAX_STORY_BYTES / file.size) * 0.85);
-      const w = Math.max(240, Math.round((vid.videoWidth || 480) * scale));
-      const h = Math.max(240, Math.round((vid.videoHeight || 640) * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      const stream = canvas.captureStream(20);
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 900000 });
-      const chunks = [];
-      recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-      const donePromise = new Promise((resolve) => { recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType })); });
-
-      recorder.start();
-      vid.currentTime = 0;
-      await vid.play();
-      function drawLoop() {
-        ctx.drawImage(vid, 0, 0, w, h);
-        if (!vid.paused && !vid.ended) requestAnimationFrame(drawLoop);
-        else if (recorder.state === 'recording') recorder.stop();
-      }
-      drawLoop();
-      vid.onended = () => { if (recorder.state === 'recording') recorder.stop(); };
-
-      const compressedBlob = await donePromise;
-      URL.revokeObjectURL(videoUrl);
-      if (compressedBlob.size > MAX_STORY_BYTES) {
-        throw new Error(`Compressed video is ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB, still above 12 MB.`);
-      }
-      statusEl.textContent = `Compressed to ${(compressedBlob.size / (1024 * 1024)).toFixed(2)} MB (under 12 MB).`;
-      return await fileToDataUrl(compressedBlob);
+      return new Promise((resolve, reject) => {
+        const form = new FormData();
+        form.append('file', file);
+        form.append('upload_preset', UPLOAD_PRESET);
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+        xhr.upload.onprogress = e => status.textContent = `Uploading ${Math.round(e.loaded / e.total * 100)}%`;
+        xhr.onload = () => { const r = JSON.parse(xhr.responseText); r.secure_url ? resolve(r.secure_url) : reject(new Error(r.error?.message || "Upload failed")); };
+        xhr.onerror = () => reject(new Error("Network error"));
+        xhr.send(form);
+      });
     }
-
-    document.getElementById('story-video-file').addEventListener('change', async (e) => {
-      const f = e.target.files[0];
-      preparedStoryDataUrl = "";
-      if (!f) return;
-      try { preparedStoryDataUrl = await compressVideoTo12MB(f); }
-      catch (err) { document.getElementById('story-compress-status').textContent = err.message; }
-    });
 
     document.getElementById('add-story-trigger-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in with Google first!");
@@ -1242,7 +1243,7 @@
       const btn = document.getElementById('publish-story-btn');
       btn.disabled = true; btn.textContent = "Processing...";
       try {
-        const dataUrl = preparedStoryDataUrl || await compressVideoTo12MB(file);
+        const dataUrl = await uploadStoryVideo(file);
         await addDoc(collection(db, "stories"), {
           uploaderUid: currentUser.uid,
           uploaderEmail: (currentUser.email || "").toLowerCase(),
@@ -1297,7 +1298,7 @@
           <div class="w-11 h-11 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
             <img src="${st.avatar || 'image.png'}" class="w-full h-full rounded-full object-cover border border-slate-950">
           </div>
-          <span class="text-[10px] text-slate-200 truncate w-full text-center">${st.caption || `Story ${idx + 1}`}</span>
+          <span class="text-[10px] text-slate-200 truncate w-full text-center">${esc(st.caption || `Story ${idx + 1}`)}</span>
         </button>
       `).join("");
     }
@@ -1494,7 +1495,7 @@
       applyStoryRings();
       document.getElementById('view-creator-links-row').innerHTML = getChannelLinks(ch).map(url => {
         const plat = detectSocialPlatform(url);
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-blue-300 border border-slate-700"><i class="${plat.icon}"></i><span>${plat.label}</span></a>`;
+        return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-blue-300 border border-slate-700"><i class="${plat.icon}"></i><span>${plat.label}</span></a>`;
       }).join("");
       document.getElementById('view-creator-edit-btn').classList.toggle('hidden', !selfUser);
       document.getElementById('view-creator-add-story-btn').classList.toggle('hidden', !selfUser);
@@ -1621,7 +1622,7 @@
 
     const lightboxModal = document.getElementById('lightbox-modal');
     const lightboxImg = document.getElementById('lightbox-img');
-    document.getElementById('close-lightbox').addEventListener('click', () => lightboxModal.classList.add('hidden'));
+    document.getElementById('close-lightbox').addEventListener('click', () => { lightboxModal.classList.add('hidden'); activePostAudio?.pause(); document.querySelectorAll('.play-song-btn i').forEach(i => i.className = "fa-solid fa-music"); });
 
     document.getElementById('upload-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1637,16 +1638,19 @@
       addBtn.disabled = true;
 
       try {
-        const base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 960, 0.72);
-        const songStartSec = uploadedSongDataUrl ? (Number(songStartRange.value) || 0) : 0;
-        const songDurationSec = uploadedSongDataUrl ? (Number(songDurationRange.value) || 15) : 0;
+        const songFile = document.getElementById('song-file-input').files[0];
+        const songDurationSec = songFile ? (Number(songDurationRange.value) || 15) : 0;
+        const songStartSec = 0;
+        const songDataUrl = songFile ? await trimSong(songFile, Number(songStartRange.value) || 0, songDurationSec) : "";
+        let base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 960, 0.72);
+        if (base64String.length + songDataUrl.length > 950000) base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 640, 0.6);
         const mid = Math.floor(base64String.length / 2);
 
         const docRef = await addDoc(collection(db, "photos"), {
           imagePart1: base64String.substring(0, mid),
           imagePart2: base64String.substring(mid),
-          songDataUrl: uploadedSongDataUrl || "",
-          songName: uploadedSongName || "",
+          songDataUrl,
+          songName: songFile?.name || "",
           songStartSec,
           songDurationSec,
           uploaderUid: currentUser.uid,
@@ -1691,7 +1695,7 @@
       const followingMe = currentUser ? allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id)) : [];
       document.getElementById('following-summary-counts').textContent = `Following ${iFollow.length} • ${followingMe.length} Followers`;
       document.getElementById('following-chips-row').innerHTML = iFollow.length
-        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-2.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${u.channelName || u.displayName || u.id}</button>`).join("")
+        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-2.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${esc(u.channelName || u.displayName || u.id)}</button>`).join("")
         : '<span class="text-slate-400">You are not following anyone yet. Tap follow on any photo card.</span>';
     }
 
@@ -1740,6 +1744,7 @@
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
       renderFollowingStrip();
+      if (!photosLoaded) return;
 
       const actor = getActorKey();
       const followedKeys = new Set(
@@ -1752,7 +1757,7 @@
           if (!Array.from(followedKeys).some(k => belongsToCreator(photo, k))) return false;
         }
         const matchCat = currentCategory === 'all' || photo.picCategory === currentCategory;
-        const matchSearch =
+        const matchSearch = !searchQuery ||
           (photo.picName && photo.picName.toLowerCase().includes(searchQuery)) ||
           (photo.channelName && photo.channelName.toLowerCase().includes(searchQuery)) ||
           (photo.picCategory && photo.picCategory.toLowerCase().includes(searchQuery)) ||
@@ -1779,8 +1784,8 @@
         const isFollowing = (ownerData.followers || []).includes(actor);
         const selfCard = isSelfCreator(photo) || isSelfCreator(creatorKey);
         const isJustUploaded = photo.id === newlyUploadedId;
-        const safeName = encodeURIComponent(channelName);
-        const safeAvatar = encodeURIComponent(avatar);
+        const safeName = encodeURIComponent(channelName).replace(/'/g, "%27");
+        const safeAvatar = encodeURIComponent(avatar).replace(/'/g, "%27");
 
         const followButtonHtml = selfCard ? '' : `
           <button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
@@ -1795,7 +1800,7 @@
         card.className = "bg-card rounded-xl overflow-hidden shadow-lg border border-slate-700/50 flex flex-col relative";
         card.innerHTML = `
           <div class="relative group ${activeCreatorKey ? 'h-40 sm:h-48' : 'h-44'} overflow-hidden bg-slate-950 cursor-pointer photo-click-area">
-            <img src="${photo.imageUrl}" alt="${photo.picName}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <img src="${photo.imageUrl}" alt="${esc(photo.picName)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <span class="absolute top-2 right-2 px-2 py-0.5 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${photo.picCategory}</span>
             <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] bg-black/40 backdrop-blur-md rounded-full text-slate-300 border border-white/10">
               <i class="fa-regular fa-clock mr-1"></i>${timeAgo(photo.timestamp)}
@@ -1809,10 +1814,10 @@
                 <div class="flex items-center gap-1.5 mb-1.5">
                   <button type="button" class="creator-avatar-story-trigger flex items-center gap-1.5 min-w-0 text-left group">
                     <span class="w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 ${creatorHasStory ? 'story-ring' : 'border border-blue-400/40'}">
-                      <img src="${avatar}" class="w-full h-full rounded-full object-cover border border-slate-950">
+                      <img src="${esc(avatar)}" class="w-full h-full rounded-full object-cover border border-slate-950">
                     </span>
                     <span class="text-xs font-bold text-white group-hover:text-blue-300 truncate flex items-center gap-1">
-                      <span class="truncate">${channelName}</span>
+                      <span class="truncate">${esc(channelName)}</span>
                       ${isOwnerHead ? '<span class="px-1 py-0.2 text-[9px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Head</span>' : ''}
                     </span>
                   </button>
@@ -1821,23 +1826,23 @@
               `}
 
               <div class="flex items-start justify-between gap-2">
-                <h4 class="font-bold text-xs sm:text-sm text-white truncate">${photo.picName}</h4>
+                <h4 class="font-bold text-xs sm:text-sm text-white truncate">${esc(photo.picName)}</h4>
                 <button class="text-xs text-red-400 hover:text-red-300 delete-btn" title="Delete Photo">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>
-              <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">${photo.picDesc || 'No description'}</p>
+              <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">${esc(photo.picDesc || 'No description')}</p>
 
               ${photo.songDataUrl ? `
                 <button type="button" class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[10px] text-indigo-200 play-song-btn">
-                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[155px]">${photo.songName || 'Play Song'}${songRangeText ? ` (${songRangeText})` : ''}</span>
+                  <i class="fa-solid fa-music"></i> <span class="truncate max-w-[155px]">${esc(photo.songName || 'Play Song')}${songRangeText ? ` (${songRangeText})` : ''}</span>
                 </button>
               ` : ''}
             </div>
 
             <div class="comment-section hidden space-y-1.5 pt-1.5 border-t border-slate-700/50">
               <div class="max-h-20 overflow-y-auto space-y-1 text-[11px] text-slate-300 comment-list">
-                ${(photo.comments || []).map(c => `<p class="bg-slate-800/80 p-1 rounded"><strong>${c.user}:</strong> ${c.text}</p>`).join('') || '<p class="text-slate-500">No comments yet.</p>'}
+                ${(photo.comments || []).map(c => `<p class="bg-slate-800/80 p-1 rounded"><strong>${esc(c.user)}:</strong> ${esc(c.text)}</p>`).join('') || '<p class="text-slate-500">No comments yet.</p>'}
               </div>
               <div class="flex gap-1">
                 <input type="text" placeholder="Write comment..." class="flex-1 px-2 py-1 text-[11px] rounded bg-slate-800 border border-slate-700 text-white comment-input">
@@ -1938,12 +1943,13 @@
           list.push({ id: d.id, ...data, imageUrl });
         });
         list.sort((a, b) => (b.timestamp?.toDate ? b.timestamp.toDate().getTime() : 0) - (a.timestamp?.toDate ? a.timestamp.toDate().getTime() : 0));
-        allPhotos = list;
+        allPhotos = list; photosLoaded = true;
         if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
         renderFilteredPhotos();
         newlyUploadedId = null;
       }, (err) => {
         grid.innerHTML = `<p class="col-span-full text-center text-red-400 text-xs">Error: ${err.message}</p>`;
+        setTimeout(listenPhotosRealtime, 5000);
       });
     }
 
@@ -1992,7 +1998,7 @@
         const allowed = canChatWith(u);
         const btn = document.createElement('button');
         btn.className = `w-full text-left p-2 rounded-lg text-xs flex items-center justify-between ${allowed ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-900 text-slate-500 cursor-not-allowed'}`;
-        btn.innerHTML = `<span class="truncate font-semibold">${u.channelName || u.displayName || 'User'}</span><span class="text-[10px]">${(u.email || '').toLowerCase() === HEAD_EMAIL ? 'Head' : (allowed ? 'Chat' : 'Follow')}</span>`;
+        btn.innerHTML = `<span class="truncate font-semibold">${esc(u.channelName || u.displayName || 'User')}</span><span class="text-[10px]">${(u.email || '').toLowerCase() === HEAD_EMAIL ? 'Head' : (allowed ? 'Chat' : 'Follow')}</span>`;
         if (allowed) btn.addEventListener('click', () => openChatWithUser(u));
         listEl.appendChild(btn);
       });
@@ -2020,7 +2026,7 @@
           return `
             <div class="flex items-center gap-1.5 ${isMine ? 'justify-end' : 'justify-start'}">
               ${canDeleteMsg && isMine ? `<button type="button" onclick="window.deleteChatMessage('${m.id}')" title="Delete message" class="text-[11px] text-rose-400 hover:text-rose-300 px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
-              <div class="p-2 rounded-lg max-w-[78%] ${isMine ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-200'}">${m.text}</div>
+              <div class="p-2 rounded-lg max-w-[78%] ${isMine ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-200'}">${esc(m.text)}</div>
               ${canDeleteMsg && !isMine ? `<button type="button" onclick="window.deleteChatMessage('${m.id}')" title="Delete message" class="text-[11px] text-rose-400 hover:text-rose-300 px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
             </div>`;
         }).join("") || '<p class="text-slate-500">Say hi!</p>';
