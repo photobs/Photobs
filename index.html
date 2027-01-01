@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <script>
-    // Module script load howar age-i ei event chole aste pare, tai ekhanei dhore rakha
+    // This event can fire before the module script loads, so capture it here
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.deferredInstallPrompt = e; });
     window.addEventListener('appinstalled', () => { window.deferredInstallPrompt = null; });
   </script>
@@ -430,7 +430,7 @@
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 mb-1">Choose Video (12 MB er kom hole sorasori upload hobe)</label>
+          <label class="block text-slate-400 mb-1">Choose Video (files under 12 MB upload directly)</label>
           <input type="file" id="story-video-file" accept="video/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-2 text-slate-300">
           <p id="story-compress-status" class="text-[11px] text-emerald-300 mt-1"></p>
         </div>
@@ -761,7 +761,7 @@
     const HEAD_EMAIL = "souptikpanda16@gmail.com";
     const MAX_STORY_BYTES = 12 * 1024 * 1024;
     const MAX_STORY_SECONDS = 90;
-    const CHUNK_BYTES = 900 * 1000;          // Firestore er 1 document limit 1 MiB
+    const CHUNK_BYTES = 900 * 1000;          // Firestore limits one document to 1 MiB
     const MAX_IMAGE_CHARS = 300000;
 
     const app = initializeApp(firebaseConfig);
@@ -829,10 +829,10 @@
     async function triggerInstall(target) {
       const { isIOS, isMobile } = deviceType();
       if (target === 'mobile' && !isMobile) {
-        return showToast("Eta Mobile App. Install korte apnar phone-e Photobs khule 'Mobile App' button chapun.");
+        return showToast("This is the Mobile App. To install it, open Photobs on your phone and tap 'Mobile App'.");
       }
       if (target === 'pc' && isMobile) {
-        return showToast("Eta PC App. Install korte computer-e Photobs khule 'PC App' button chapun.");
+        return showToast("This is the PC App. To install it, open Photobs on your computer and click 'PC App'.");
       }
       const prompt = window.deferredInstallPrompt;
       if (prompt) {
@@ -841,16 +841,16 @@
         const choice = await prompt.userChoice;
         if (choice.outcome === 'accepted') document.body.classList.add('is-installed-app');
       } else if (isIOS) {
-        showToast("iPhone/iPad: Share button chapun, tarpor 'Add to Home Screen'.");
+        showToast("iPhone/iPad: tap the Share button, then 'Add to Home Screen'.");
       } else {
-        showToast("Browser menu theke 'Install app' ba 'Add to Home screen' chapun.");
+        showToast("Choose 'Install app' or 'Add to Home screen' from your browser menu.");
       }
     }
 
     document.getElementById('install-mobile-btn').addEventListener('click', () => triggerInstall('mobile'));
     document.getElementById('install-pc-btn').addEventListener('click', () => triggerInstall('pc'));
 
-    // User er lekha HTML hisebe cholte na dewar jonno
+    // Stop user text from running as HTML
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
@@ -1214,7 +1214,7 @@
           c.width = w; c.height = h;
           c.getContext('2d').drawImage(img, 0, 0, w, h);
           let q = quality, out = c.toDataURL('image/jpeg', q);
-          // Gaan-er jonno jayga rakhte chobi chhoto rakha
+          // Keep the image small to leave room for the song
           while (out.length > MAX_IMAGE_CHARS && c.width > 200) {
             if (q > 0.5) q -= 0.1;
             else {
@@ -1234,12 +1234,12 @@
         const v = document.createElement('video');
         v.preload = 'metadata'; v.playsInline = true;
         v.onloadedmetadata = () => res(v);
-        v.onerror = () => rej(new Error("Ei video format browser porte parche na. MP4 try korun."));
+        v.onerror = () => rej(new Error("Your browser cannot read this video format. Please try MP4."));
         v.src = url;
       });
     }
 
-    // 12 MB er kom hole kono compression nei (tai deri hoy na). Boro hole compress, sound soho.
+    // No compression under 12 MB (no delay). Larger files are compressed with sound.
     async function prepareStoryVideo(file) {
       const statusEl = document.getElementById('story-compress-status');
       const url = URL.createObjectURL(file);
@@ -1248,14 +1248,14 @@
         const vid = await loadVideoMeta(url);
         const duration = vid.duration;
         if (Number.isFinite(duration) && duration > MAX_STORY_SECONDS + 1) {
-          throw new Error(`Video ${Math.round(duration)} sec. Story ${MAX_STORY_SECONDS} sec porjonto hote pare.`);
+          throw new Error(`Video ${Math.round(duration)} sec long. Stories can be up to ${MAX_STORY_SECONDS} sec.`);
         }
         if (file.size <= MAX_STORY_BYTES) {
-          statusEl.textContent = `Ready (${(file.size / 1048576).toFixed(2)} MB). Post Story chapun.`;
+          statusEl.textContent = `Ready (${(file.size / 1048576).toFixed(2)} MB). Tap Post Story.`;
           return file;
         }
-        if (!Number.isFinite(duration)) throw new Error("Video er length bojha jacche na. 12 MB er chhoto file din.");
-        if (!window.MediaRecorder) throw new Error("Ei browser compress korte parena. 12 MB er chhoto video din.");
+        if (!Number.isFinite(duration)) throw new Error("Could not read the video length. Please choose a file under 12 MB.");
+        if (!window.MediaRecorder) throw new Error("This browser cannot compress video. Please choose a video under 12 MB.");
 
         const scale = Math.min(1, 720 / Math.max(vid.videoWidth, vid.videoHeight));
         const w = Math.round(vid.videoWidth * scale / 2) * 2 || 480;
@@ -1287,13 +1287,13 @@
         (function draw() {
           if (vid.ended) return stop();
           ctx.drawImage(vid, 0, 0, w, h);
-          statusEl.textContent = `Compressing ${Math.min(99, Math.round(vid.currentTime / duration * 100))}% (ei tab khola rakhun)`;
+          statusEl.textContent = `Compressing ${Math.min(99, Math.round(vid.currentTime / duration * 100))}% (keep this tab open)`;
           requestAnimationFrame(draw);
         })();
 
         const blob = await done;
-        if (blob.size > MAX_STORY_BYTES) throw new Error("Compress korar poreo 12 MB er beshi. Chhoto video din.");
-        statusEl.textContent = `Ready (${(blob.size / 1048576).toFixed(2)} MB). Post Story chapun.`;
+        if (blob.size > MAX_STORY_BYTES) throw new Error("Still over 12 MB after compression. Please choose a shorter video.");
+        statusEl.textContent = `Ready (${(blob.size / 1048576).toFixed(2)} MB). Tap Post Story.`;
         return blob;
       } finally {
         URL.revokeObjectURL(url);
@@ -1311,7 +1311,7 @@
       return promise;
     }
 
-    // Video ke chhoto chhoto tukro kore alada document e rakha (3 ta kore ekshathe)
+    // Store the video as chunks in separate documents (3 in parallel)
     async function uploadStory(blob, info) {
       const statusEl = document.getElementById('story-compress-status');
       const bytes = new Uint8Array(await blob.arrayBuffer());
@@ -1330,14 +1330,14 @@
         }
       }
       await Promise.all([worker(), worker(), worker()]);
-      // Sob tukro pouchanor porei story dekha jabe
+      // The story appears only after every chunk is saved
       await setDoc(storyRef, { ...info, chunkCount: total, mimeType: blob.type || 'video/mp4' });
     }
 
     document.getElementById('story-video-file').addEventListener('change', (e) => {
       const f = e.target.files[0];
       preparedStory = null;
-      document.getElementById('story-compress-status').textContent = f ? "Video check kora hocche..." : "";
+      document.getElementById('story-compress-status').textContent = f ? "Checking video..." : "";
       if (f) startStoryPrepare(f);
     });
 
@@ -1436,7 +1436,7 @@
 
       const vid = document.getElementById('story-viewer-video');
       try {
-        let src = st.videoUrl;                       // purono story
+        let src = st.videoUrl;                       // old story format
         if (!src) {
           document.getElementById('story-viewer-caption').textContent = "Loading...";
           const snap = await getDocs(collection(db, "stories", st.id, "chunks"));
@@ -1450,7 +1450,7 @@
         vid.src = src;
         vid.play().catch(() => {});
       } catch (e) {
-        if (token === storyViewToken) document.getElementById('story-viewer-caption').textContent = "Story load holo na. Abar try korun.";
+        if (token === storyViewToken) document.getElementById('story-viewer-caption').textContent = "Could not load the story. Please try again.";
       }
     };
 
@@ -1763,14 +1763,14 @@
       probe.onerror = () => show(60);
     });
 
-    // Sudhu bachai kora ongsho-tuku MP3 (mono, 48 kbps) banano, jate 1 MiB limit e dhore
+    // Encode only the selected part as MP3 (mono, 48 kbps) to fit the 1 MiB limit
     async function makeSongClip(file, start, dur) {
-      if (!window.lamejs) throw new Error("Song encoder load hoyni. Page reload korun.");
+      if (!window.lamejs) throw new Error("The song encoder did not load. Please reload the page.");
       const AC = window.AudioContext || window.webkitAudioContext;
       const ctx = new AC();
       let decoded;
       try { decoded = await ctx.decodeAudioData(await file.arrayBuffer()); }
-      catch (e) { throw new Error("Ei gaan-er format porha gelo na. MP3 ba M4A din."); }
+      catch (e) { throw new Error("Could not read this song format. Please use MP3 or M4A."); }
       finally { ctx.close(); }
 
       const rate = 44100;
@@ -1816,7 +1816,7 @@
         const base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 960, 0.72);
         let songDataUrl = "", songStartSec = 0, songDurationSec = 0, songFromSec = 0;
         if (uploadedSongFile) {
-          addBtn.textContent = "Gaan ready hocche...";
+          addBtn.textContent = "Preparing song...";
           songFromSec = Number(songStartRange.value) || 0;
           songDurationSec = Math.min(Number(songDurationRange.value) || 15, Math.max(1, uploadedSongTotalSec - songFromSec));
           songDataUrl = await makeSongClip(uploadedSongFile, songFromSec, songDurationSec);
@@ -1895,14 +1895,14 @@
       if (!photo.songDataUrl) return;
       stopPostSong();
       if (activePreviewAudio) activePreviewAudio.pause();
-      const start = Number(photo.songStartSec) || 0;   // shudhu purono post e > 0
+      const start = Number(photo.songStartSec) || 0;   // above 0 only for old posts
       const dur = Number(photo.songDurationSec) || 0;
       const audio = new Audio(photo.songDataUrl);
       audio.dataset.photoId = photo.id;
       if (start > 0) audio.onloadedmetadata = () => { if (start < audio.duration) audio.currentTime = start; };
       activePostAudio = audio;
       audio.onplay = audio.onpause = audio.onended = syncSongIcons;
-      audio.play().catch(() => showToast("Gaan bajate gaaner button-e tap korun."));
+      audio.play().catch(() => showToast("Tap the song button to play the music."));
       if (dur > 0) activePostAudioTimer = setTimeout(() => audio.pause(), dur * 1000);
     }
 
@@ -2115,7 +2115,7 @@
       const grid = document.getElementById('photo-grid');
       grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8 text-xs">Loading photos...</p>';
       onSnapshot(collection(db, "photos"), { includeMetadataChanges: true }, (snap) => {
-        // Offline cache khali thakle "not found" na dekhiye server er jonno opekkha
+        // If the offline cache is empty, wait for the server instead of showing "not found"
         if (snap.empty && snap.metadata.fromCache) return;
         const changed = !photosLoaded || snap.docChanges().length > 0;
         photosLoaded = true;
