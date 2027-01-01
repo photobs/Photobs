@@ -10,6 +10,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <script>
+    // Module script load howar age-i ei event chole aste pare, tai ekhanei dhore rakha
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.deferredInstallPrompt = e; });
+    window.addEventListener('appinstalled', () => { window.deferredInstallPrompt = null; });
+  </script>
   <style>
     body {
       background: linear-gradient(135deg, #090d16 0%, #111827 50%, #0b1120 100%);
@@ -123,6 +128,8 @@
       <circle cx="12" cy="12" r="2.2" fill="#ffffff" />
     </symbol>
   </svg>
+
+  <div id="toast" role="status" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-sm bg-slate-800 text-white text-xs sm:text-sm border border-blue-500/50 rounded-xl px-4 py-3 shadow-2xl text-center"></div>
 
   <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white px-4 text-center transition-opacity duration-500">
     <img src="image.png" alt="Photobs Logo" class="w-16 h-16 rounded-2xl mb-4 shadow-lg object-cover border border-blue-500/30">
@@ -418,12 +425,12 @@
   <div id="story-upload-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-1.5"></i>Post Channel Video Story (Max 50 MB)</h3>
+        <h3 class="text-base font-bold text-pink-400"><i class="fa-solid fa-clapperboard mr-1.5"></i>Post Channel Video Story (Max 90 sec)</h3>
         <button id="close-story-upload-btn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 mb-1">Choose Video (Direct upload, up to 50 MB)</label>
+          <label class="block text-slate-400 mb-1">Choose Video (12 MB er kom hole sorasori upload hobe)</label>
           <input type="file" id="story-video-file" accept="video/*" class="w-full text-xs rounded-lg bg-slate-800 border border-slate-700 p-2 text-slate-300">
           <p id="story-compress-status" class="text-[11px] text-emerald-300 mt-1"></p>
         </div>
@@ -733,7 +740,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import {
       getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc,
-      updateDoc, setDoc, getDoc, arrayUnion, arrayRemove, increment
+      updateDoc, setDoc, getDoc, arrayUnion, arrayRemove, increment,
+      initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+      getDocs, writeBatch, query, where, Bytes
     } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import {
       getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
@@ -750,42 +759,18 @@
     };
 
     const HEAD_EMAIL = "souptikpanda16@gmail.com";
-    const MAX_STORY_BYTES = 50 * 1024 * 1024;
-    const CLOUD_NAME = "";    // Cloudinary cloud name boshan
-    const UPLOAD_PRESET = ""; // Cloudinary unsigned upload preset boshan
-    let photosLoaded = false;
-    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-
-    function toast(msg) {
-      const t = document.createElement('div');
-      t.textContent = msg;
-      t.style.cssText = "position:fixed;left:16px;right:16px;bottom:90px;margin:auto;max-width:380px;z-index:99;background:#1e293b;color:#fff;border:1px solid #3b82f6;border-radius:12px;padding:12px;font-size:13px;text-align:center";
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 4000);
-    }
-
-    // Gaaner sudhu selected part ta chhoto MP3 banay (Firestore doc limit 1 MB)
-    async function trimSong(file, start, dur) {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const audio = await ctx.decodeAudioData(await file.arrayBuffer());
-      ctx.close();
-      const rate = 22050;
-      const from = Math.min(start, Math.max(0, audio.duration - 1));
-      const len = Math.min(dur, audio.duration - from);
-      const off = new OfflineAudioContext(1, Math.ceil(len * rate), rate);
-      const src = off.createBufferSource();
-      src.buffer = audio; src.connect(off.destination); src.start(0, from, len);
-      const data = (await off.startRendering()).getChannelData(0);
-      const pcm = Int16Array.from(data, v => Math.max(-1, Math.min(1, v)) * 32767);
-      const enc = new lamejs.Mp3Encoder(1, rate, 48);
-      const parts = [];
-      for (let i = 0; i < pcm.length; i += 1152) parts.push(new Int8Array(enc.encodeBuffer(pcm.subarray(i, i + 1152))));
-      parts.push(new Int8Array(enc.flush()));
-      return await fileToDataUrl(new Blob(parts, { type: "audio/mpeg" }));
-    }
+    const MAX_STORY_BYTES = 12 * 1024 * 1024;
+    const MAX_STORY_SECONDS = 90;
+    const CHUNK_BYTES = 900 * 1000;          // Firestore er 1 document limit 1 MiB
+    const MAX_IMAGE_CHARS = 300000;
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    let db;
+    try {
+      db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+    } catch (e) {
+      db = getFirestore(app);
+    }
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
 
@@ -814,34 +799,62 @@
     let activeCreatorKey = null;
     let currentCategory = 'all';
     let searchQuery = '';
-    let uploadedSongDataUrl = "";
+    let uploadedSongFile = null;
+    let uploadedSongUrl = "";
     let uploadedSongName = "";
     let uploadedSongTotalSec = 60;
-    let preparedStoryDataUrl = "";
+    let preparedStory = null;                // { file, promise }
+    let storyViewToken = 0;
+    let storyObjectUrl = "";
+    let photosLoaded = false;
+    let photosError = "";
+    let previewTimer = null;
     let clideoWindowRef = null;
-    let deferredPrompt = null;
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 5000);
+    }
 
-    const triggerInstall = async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice.outcome === 'accepted') {
-          document.body.classList.add('is-installed-app');
-        }
-        deferredPrompt = null;
-      } else {
-        alert("Use 'Add to Home Screen' or 'Install App' from your browser menu.");
+    function deviceType() {
+      const ua = navigator.userAgent;
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      return { isIOS, isMobile: isIOS || /Android|Mobi/i.test(ua) };
+    }
+
+    async function triggerInstall(target) {
+      const { isIOS, isMobile } = deviceType();
+      if (target === 'mobile' && !isMobile) {
+        return showToast("Eta Mobile App. Install korte apnar phone-e Photobs khule 'Mobile App' button chapun.");
       }
-    };
+      if (target === 'pc' && isMobile) {
+        return showToast("Eta PC App. Install korte computer-e Photobs khule 'PC App' button chapun.");
+      }
+      const prompt = window.deferredInstallPrompt;
+      if (prompt) {
+        window.deferredInstallPrompt = null;
+        prompt.prompt();
+        const choice = await prompt.userChoice;
+        if (choice.outcome === 'accepted') document.body.classList.add('is-installed-app');
+      } else if (isIOS) {
+        showToast("iPhone/iPad: Share button chapun, tarpor 'Add to Home Screen'.");
+      } else {
+        showToast("Browser menu theke 'Install app' ba 'Add to Home screen' chapun.");
+      }
+    }
 
-    const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    document.getElementById('install-mobile-btn').addEventListener('click', () => isMobileDevice ? triggerInstall() : toast("Mobile App is for phones. On this PC, use 'PC App'."));
-    document.getElementById('install-pc-btn').addEventListener('click', () => isMobileDevice ? toast("PC App is for computers. On this phone, use 'Mobile App'.") : triggerInstall());
+    document.getElementById('install-mobile-btn').addEventListener('click', () => triggerInstall('mobile'));
+    document.getElementById('install-pc-btn').addEventListener('click', () => triggerInstall('pc'));
+
+    // User er lekha HTML hisebe cholte na dewar jonno
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function encArg(v) { return encodeURIComponent(v).replace(/'/g, '%27'); }
 
     function formatSec(sec) {
       const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -1162,7 +1175,7 @@
           id: d.id,
           ...existing,
           ...remote,
-          followers: Array.from(new Set([...(remote.followers || []), ...(existing.followers || [])]))
+          followers: remote.followers || []
         };
       });
       if (currentUser && allUsersMap[currentUser.uid]) {
@@ -1200,36 +1213,136 @@
           if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
           c.width = w; c.height = h;
           c.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve(c.toDataURL('image/jpeg', quality));
+          let q = quality, out = c.toDataURL('image/jpeg', q);
+          // Gaan-er jonno jayga rakhte chobi chhoto rakha
+          while (out.length > MAX_IMAGE_CHARS && c.width > 200) {
+            if (q > 0.5) q -= 0.1;
+            else {
+              c.width = Math.round(c.width * 0.85); c.height = Math.round(c.height * 0.85);
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            }
+            out = c.toDataURL('image/jpeg', q);
+          }
+          resolve(out);
         };
         img.src = rawUrl;
       });
     }
 
-    async function uploadStoryVideo(file) {
-      const status = document.getElementById('story-compress-status');
-      if (file.size > MAX_STORY_BYTES) throw new Error("Video is over 50 MB.");
-      if (!CLOUD_NAME || !UPLOAD_PRESET) {
-        if (file.size > 700 * 1024) throw new Error("Set CLOUD_NAME and UPLOAD_PRESET in the code to post videos over 700 KB.");
-        return fileToDataUrl(file);
-      }
-      return new Promise((resolve, reject) => {
-        const form = new FormData();
-        form.append('file', file);
-        form.append('upload_preset', UPLOAD_PRESET);
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
-        xhr.upload.onprogress = e => status.textContent = `Uploading ${Math.round(e.loaded / e.total * 100)}%`;
-        xhr.onload = () => { const r = JSON.parse(xhr.responseText); r.secure_url ? resolve(r.secure_url) : reject(new Error(r.error?.message || "Upload failed")); };
-        xhr.onerror = () => reject(new Error("Network error"));
-        xhr.send(form);
+    function loadVideoMeta(url) {
+      return new Promise((res, rej) => {
+        const v = document.createElement('video');
+        v.preload = 'metadata'; v.playsInline = true;
+        v.onloadedmetadata = () => res(v);
+        v.onerror = () => rej(new Error("Ei video format browser porte parche na. MP4 try korun."));
+        v.src = url;
       });
     }
 
+    // 12 MB er kom hole kono compression nei (tai deri hoy na). Boro hole compress, sound soho.
+    async function prepareStoryVideo(file) {
+      const statusEl = document.getElementById('story-compress-status');
+      const url = URL.createObjectURL(file);
+      let audioCtx = null;
+      try {
+        const vid = await loadVideoMeta(url);
+        const duration = vid.duration;
+        if (Number.isFinite(duration) && duration > MAX_STORY_SECONDS + 1) {
+          throw new Error(`Video ${Math.round(duration)} sec. Story ${MAX_STORY_SECONDS} sec porjonto hote pare.`);
+        }
+        if (file.size <= MAX_STORY_BYTES) {
+          statusEl.textContent = `Ready (${(file.size / 1048576).toFixed(2)} MB). Post Story chapun.`;
+          return file;
+        }
+        if (!Number.isFinite(duration)) throw new Error("Video er length bojha jacche na. 12 MB er chhoto file din.");
+        if (!window.MediaRecorder) throw new Error("Ei browser compress korte parena. 12 MB er chhoto video din.");
+
+        const scale = Math.min(1, 720 / Math.max(vid.videoWidth, vid.videoHeight));
+        const w = Math.round(vid.videoWidth * scale / 2) * 2 || 480;
+        const h = Math.round(vid.videoHeight * scale / 2) * 2 || 640;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const stream = canvas.captureStream(24);
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          await audioCtx.resume();
+          const dest = audioCtx.createMediaStreamDestination();
+          audioCtx.createMediaElementSource(vid).connect(dest);
+          dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        } catch (e) {}
+
+        const mimeType = ['video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+        const videoBitsPerSecond = Math.floor(Math.min(1500000, (MAX_STORY_BYTES * 8 * 0.85) / duration - 96000));
+        const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond, audioBitsPerSecond: 96000 });
+        const chunks = [];
+        recorder.ondataavailable = ev => { if (ev.data.size) chunks.push(ev.data); };
+        const done = new Promise(res => { recorder.onstop = () => res(new Blob(chunks, { type: recorder.mimeType })); });
+        const stop = () => { if (recorder.state === 'recording') recorder.stop(); };
+        vid.onended = stop;
+
+        try { await vid.play(); }
+        catch (e) { vid.muted = true; await vid.play(); }
+        recorder.start(1000);
+        (function draw() {
+          if (vid.ended) return stop();
+          ctx.drawImage(vid, 0, 0, w, h);
+          statusEl.textContent = `Compressing ${Math.min(99, Math.round(vid.currentTime / duration * 100))}% (ei tab khola rakhun)`;
+          requestAnimationFrame(draw);
+        })();
+
+        const blob = await done;
+        if (blob.size > MAX_STORY_BYTES) throw new Error("Compress korar poreo 12 MB er beshi. Chhoto video din.");
+        statusEl.textContent = `Ready (${(blob.size / 1048576).toFixed(2)} MB). Post Story chapun.`;
+        return blob;
+      } finally {
+        URL.revokeObjectURL(url);
+        if (audioCtx) audioCtx.close();
+      }
+    }
+
+    function startStoryPrepare(file) {
+      const promise = prepareStoryVideo(file);
+      preparedStory = { file, promise };
+      promise.catch(err => {
+        document.getElementById('story-compress-status').textContent = err.message;
+        if (preparedStory?.promise === promise) preparedStory = null;
+      });
+      return promise;
+    }
+
+    // Video ke chhoto chhoto tukro kore alada document e rakha (3 ta kore ekshathe)
+    async function uploadStory(blob, info) {
+      const statusEl = document.getElementById('story-compress-status');
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const total = Math.ceil(bytes.length / CHUNK_BYTES);
+      const storyRef = doc(collection(db, "stories"));
+      let next = 0, finished = 0;
+      async function worker() {
+        while (next < total) {
+          const i = next++;
+          await setDoc(doc(db, "stories", storyRef.id, "chunks", String(i)), {
+            uid: info.uploaderUid,
+            index: i,
+            data: Bytes.fromUint8Array(bytes.subarray(i * CHUNK_BYTES, (i + 1) * CHUNK_BYTES))
+          });
+          statusEl.textContent = `Uploading ${Math.round(++finished / total * 100)}%`;
+        }
+      }
+      await Promise.all([worker(), worker(), worker()]);
+      // Sob tukro pouchanor porei story dekha jabe
+      await setDoc(storyRef, { ...info, chunkCount: total, mimeType: blob.type || 'video/mp4' });
+    }
+
+    document.getElementById('story-video-file').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      preparedStory = null;
+      document.getElementById('story-compress-status').textContent = f ? "Video check kora hocche..." : "";
+      if (f) startStoryPrepare(f);
+    });
+
     document.getElementById('add-story-trigger-btn').addEventListener('click', () => {
       if (!currentUser) return alert("Please sign in with Google first!");
-      document.getElementById('story-compress-status').textContent = "";
-      preparedStoryDataUrl = "";
       document.getElementById('story-upload-modal').classList.remove('hidden');
     });
 
@@ -1243,24 +1356,21 @@
       const btn = document.getElementById('publish-story-btn');
       btn.disabled = true; btn.textContent = "Processing...";
       try {
-        const dataUrl = await uploadStoryVideo(file);
-        await addDoc(collection(db, "stories"), {
+        const blob = await (preparedStory?.file === file ? preparedStory.promise : startStoryPrepare(file));
+        await uploadStory(blob, {
           uploaderUid: currentUser.uid,
           uploaderEmail: (currentUser.email || "").toLowerCase(),
           channelName: currentChannel.channelName || currentUser.displayName || "Channel",
           avatar: currentChannel.avatar || currentUser.photoURL || "image.png",
-          videoUrl: dataUrl,
           caption: caption || "Channel Story",
           createdAt: Date.now()
         });
         document.getElementById('story-video-file').value = "";
         document.getElementById('story-caption-input').value = "";
         document.getElementById('story-compress-status').textContent = "";
-        preparedStoryDataUrl = "";
+        preparedStory = null;
         document.getElementById('story-upload-modal').classList.add('hidden');
-        applyStoryRings();
-        if (activeCreatorKey) renderChannelStoriesRow(activeCreatorKey);
-        alert("Video story posted to your channel!");
+        showToast("Video story posted to your channel!");
       } catch (err) {
         alert("Story upload failed: " + err.message);
       } finally {
@@ -1296,39 +1406,69 @@
       container.innerHTML = addMiniHtml + chStories.map((st, idx) => `
         <button type="button" onclick="window.openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0 group max-w-[64px]">
           <div class="w-11 h-11 rounded-full story-ring flex items-center justify-center group-hover:scale-105 transition">
-            <img src="${st.avatar || 'image.png'}" class="w-full h-full rounded-full object-cover border border-slate-950">
+            <img src="${esc(st.avatar || 'image.png')}" class="w-full h-full rounded-full object-cover border border-slate-950">
           </div>
           <span class="text-[10px] text-slate-200 truncate w-full text-center">${esc(st.caption || `Story ${idx + 1}`)}</span>
         </button>
       `).join("");
     }
 
-    window.openStoryViewer = (storyId) => {
+    function clearStoryVideo() {
+      const vid = document.getElementById('story-viewer-video');
+      vid.pause(); vid.removeAttribute('src'); vid.load();
+      if (storyObjectUrl) { URL.revokeObjectURL(storyObjectUrl); storyObjectUrl = ""; }
+    }
+
+    window.openStoryViewer = async (storyId) => {
       const st = allStories.find(s => s.id === storyId);
       if (!st) return;
+      const token = ++storyViewToken;
       activeViewingStory = st;
+      stopPostSong();
+      clearStoryVideo();
       const ch = allUsersMap[st.uploaderUid] || {};
       document.getElementById('story-viewer-avatar').src = ch.avatar || st.avatar || "image.png";
       document.getElementById('story-viewer-channel').textContent = ch.channelName || st.channelName || "Channel";
       document.getElementById('story-viewer-caption').textContent = st.caption || "";
-      const vid = document.getElementById('story-viewer-video');
-      vid.src = st.videoUrl;
-      vid.play().catch(() => {});
       const canDel = currentUser && (isHeadAdmin() || st.uploaderUid === currentUser.uid);
       document.getElementById('delete-story-btn').classList.toggle('hidden', !canDel);
       document.getElementById('story-viewer-modal').classList.remove('hidden');
+
+      const vid = document.getElementById('story-viewer-video');
+      try {
+        let src = st.videoUrl;                       // purono story
+        if (!src) {
+          document.getElementById('story-viewer-caption').textContent = "Loading...";
+          const snap = await getDocs(collection(db, "stories", st.id, "chunks"));
+          if (token !== storyViewToken) return;
+          const parts = snap.docs.map(d => d.data()).sort((a, b) => a.index - b.index);
+          if (parts.length < st.chunkCount) throw new Error("incomplete");
+          storyObjectUrl = URL.createObjectURL(new Blob(parts.slice(0, st.chunkCount).map(p => p.data.toUint8Array()), { type: st.mimeType }));
+          src = storyObjectUrl;
+          document.getElementById('story-viewer-caption').textContent = st.caption || "";
+        }
+        vid.src = src;
+        vid.play().catch(() => {});
+      } catch (e) {
+        if (token === storyViewToken) document.getElementById('story-viewer-caption').textContent = "Story load holo na. Abar try korun.";
+      }
     };
 
     document.getElementById('close-story-viewer-btn').addEventListener('click', () => {
-      const vid = document.getElementById('story-viewer-video');
-      vid.pause(); vid.src = ""; activeViewingStory = null;
+      storyViewToken++;
+      clearStoryVideo();
+      activeViewingStory = null;
       document.getElementById('story-viewer-modal').classList.add('hidden');
     });
 
     document.getElementById('delete-story-btn').addEventListener('click', async () => {
-      if (!activeViewingStory || !confirm("Delete this video story?")) return;
-      await deleteDoc(doc(db, "stories", activeViewingStory.id));
-      document.getElementById('close-story-viewer-btn').click();
+      const st = activeViewingStory;
+      if (!st || !confirm("Delete this video story?")) return;
+      try {
+        for (let i = 0; i < (st.chunkCount || 0); i++) await deleteDoc(doc(db, "stories", st.id, "chunks", String(i)));
+        await deleteDoc(doc(db, "stories", st.id));
+        document.getElementById('close-story-viewer-btn').click();
+      } catch (e) { alert("Delete failed: " + e.message); }
     });
 
     document.getElementById('open-profile-btn').addEventListener('click', () => {
@@ -1512,6 +1652,7 @@
 
     window.handleFollowClick = async (targetKey, fallbackName, fallbackAvatar) => {
       if (!targetKey || isSelfCreator(targetKey)) return;
+      if (!currentUser) return alert("Sign in with Google to follow!");
       const actor = getActorKey();
       if (!allUsersMap[targetKey]) {
         allUsersMap[targetKey] = { id: targetKey, channelName: fallbackName || "Channel", avatar: fallbackAvatar || "image.png", followers: [] };
@@ -1523,7 +1664,7 @@
       if (activeCreatorKey === targetKey) updateCreatorChannelPanel(targetKey);
       renderFilteredPhotos();
       try {
-        await setDoc(doc(db, "channels", targetKey), { id: targetKey, channelName: allUsersMap[targetKey].channelName, avatar: allUsersMap[targetKey].avatar, followers: already ? arrayRemove(actor) : arrayUnion(actor) }, { merge: true });
+        await setDoc(doc(db, "channels", targetKey), { id: targetKey, followers: already ? arrayRemove(actor) : arrayUnion(actor) }, { merge: true });
       } catch (e) {}
     };
 
@@ -1572,15 +1713,17 @@
     songDurationRange.addEventListener('input', updateSongTrimUI);
 
     document.getElementById('preview-song-part-btn').addEventListener('click', () => {
-      if (!uploadedSongDataUrl) return;
+      if (!uploadedSongUrl) return;
       const start = Number(songStartRange.value) || 0;
       const dur = Number(songDurationRange.value) || 15;
       if (activePreviewAudio) activePreviewAudio.pause();
-      const clipAudio = new Audio(uploadedSongDataUrl);
+      stopPostSong();
+      clearTimeout(previewTimer);
+      const clipAudio = new Audio(uploadedSongUrl);
       activePreviewAudio = clipAudio;
-      clipAudio.currentTime = start;
+      clipAudio.onloadedmetadata = () => { clipAudio.currentTime = start; };
       clipAudio.play().catch(() => {});
-      setTimeout(() => { if (!clipAudio.paused) clipAudio.pause(); }, dur * 1000);
+      previewTimer = setTimeout(() => clipAudio.pause(), dur * 1000);
     });
 
     const uploadModal = document.getElementById('upload-modal');
@@ -1590,39 +1733,71 @@
     });
     document.getElementById('close-upload-modal-btn').addEventListener('click', () => uploadModal.classList.add('hidden'));
 
+    function resetSong() {
+      if (uploadedSongUrl) URL.revokeObjectURL(uploadedSongUrl);
+      uploadedSongFile = null; uploadedSongUrl = ""; uploadedSongName = "";
+      clearTimeout(previewTimer);
+      if (activePreviewAudio) activePreviewAudio.pause();
+      document.getElementById('selected-song-label').textContent = "";
+      document.getElementById('song-trim-controls').classList.add('hidden');
+    }
+
     document.getElementById('song-file-input').addEventListener('change', (e) => {
       const sFile = e.target.files[0];
-      if (!sFile) {
-        uploadedSongDataUrl = ""; uploadedSongName = "";
-        document.getElementById('selected-song-label').textContent = "";
-        document.getElementById('song-trim-controls').classList.add('hidden');
-        return;
-      }
+      resetSong();
+      if (!sFile) return;
+      uploadedSongFile = sFile;
       uploadedSongName = sFile.name;
+      uploadedSongUrl = URL.createObjectURL(sFile);
       document.getElementById('selected-song-label').textContent = `Selected song: ${sFile.name}`;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        uploadedSongDataUrl = ev.target.result;
-        const probe = new Audio(uploadedSongDataUrl);
-        probe.onloadedmetadata = () => {
-          uploadedSongTotalSec = Number.isFinite(probe.duration) && probe.duration > 1 ? Math.floor(probe.duration) : 60;
-          songStartRange.value = "0";
-          songDurationRange.value = String(Math.min(15, uploadedSongTotalSec));
-          document.getElementById('song-trim-controls').classList.remove('hidden');
-          updateSongTrimUI();
-        };
-        probe.onerror = () => {
-          uploadedSongTotalSec = 60;
-          document.getElementById('song-trim-controls').classList.remove('hidden');
-          updateSongTrimUI();
-        };
+      const show = (seconds) => {
+        uploadedSongTotalSec = seconds;
+        songStartRange.max = String(Math.max(0, seconds - 1));
+        songStartRange.value = "0";
+        songDurationRange.value = String(Math.min(15, seconds));
+        document.getElementById('song-trim-controls').classList.remove('hidden');
+        updateSongTrimUI();
       };
-      r.readAsDataURL(sFile);
+      const probe = new Audio(uploadedSongUrl);
+      probe.onloadedmetadata = () => show(Number.isFinite(probe.duration) && probe.duration > 1 ? Math.floor(probe.duration) : 60);
+      probe.onerror = () => show(60);
     });
+
+    // Sudhu bachai kora ongsho-tuku MP3 (mono, 48 kbps) banano, jate 1 MiB limit e dhore
+    async function makeSongClip(file, start, dur) {
+      if (!window.lamejs) throw new Error("Song encoder load hoyni. Page reload korun.");
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      let decoded;
+      try { decoded = await ctx.decodeAudioData(await file.arrayBuffer()); }
+      catch (e) { throw new Error("Ei gaan-er format porha gelo na. MP3 ba M4A din."); }
+      finally { ctx.close(); }
+
+      const rate = 44100;
+      const from = Math.min(start, Math.max(0, decoded.duration - 1));
+      const len = Math.min(dur, decoded.duration - from);
+      const off = new OfflineAudioContext(1, Math.max(1, Math.floor(len * rate)), rate);
+      const source = off.createBufferSource();
+      source.buffer = decoded;
+      source.connect(off.destination);
+      source.start(0, from, len);
+      const pcm = (await off.startRendering()).getChannelData(0);
+      const samples = new Int16Array(pcm.length);
+      for (let i = 0; i < pcm.length; i++) samples[i] = Math.max(-1, Math.min(1, pcm[i])) * 32767;
+
+      const encoder = new lamejs.Mp3Encoder(1, rate, 48);
+      const out = [];
+      for (let i = 0; i < samples.length; i += 1152) {
+        const block = encoder.encodeBuffer(samples.subarray(i, i + 1152));
+        if (block.length) out.push(new Uint8Array(block));
+      }
+      out.push(new Uint8Array(encoder.flush()));
+      return await fileToDataUrl(new Blob(out, { type: 'audio/mpeg' }));
+    }
 
     const lightboxModal = document.getElementById('lightbox-modal');
     const lightboxImg = document.getElementById('lightbox-img');
-    document.getElementById('close-lightbox').addEventListener('click', () => { lightboxModal.classList.add('hidden'); activePostAudio?.pause(); document.querySelectorAll('.play-song-btn i').forEach(i => i.className = "fa-solid fa-music"); });
+    document.getElementById('close-lightbox').addEventListener('click', () => { lightboxModal.classList.add('hidden'); stopPostSong(); });
 
     document.getElementById('upload-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1634,23 +1809,29 @@
       const addBtn = document.getElementById('add-photo-btn');
       if (!fileInput.files.length) return alert("Please select a photo!");
 
-      addBtn.textContent = "Fast Uploading...";
+      addBtn.textContent = "Uploading...";
       addBtn.disabled = true;
 
       try {
-        const songFile = document.getElementById('song-file-input').files[0];
-        const songDurationSec = songFile ? (Number(songDurationRange.value) || 15) : 0;
-        const songStartSec = 0;
-        const songDataUrl = songFile ? await trimSong(songFile, Number(songStartRange.value) || 0, songDurationSec) : "";
-        let base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 960, 0.72);
-        if (base64String.length + songDataUrl.length > 950000) base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 640, 0.6);
+        const base64String = await normalizeImageFileToDataUrl(fileInput.files[0], 960, 0.72);
+        let songDataUrl = "", songStartSec = 0, songDurationSec = 0, songFromSec = 0;
+        if (uploadedSongFile) {
+          addBtn.textContent = "Gaan ready hocche...";
+          songFromSec = Number(songStartRange.value) || 0;
+          songDurationSec = Math.min(Number(songDurationRange.value) || 15, Math.max(1, uploadedSongTotalSec - songFromSec));
+          songDataUrl = await makeSongClip(uploadedSongFile, songFromSec, songDurationSec);
+          addBtn.textContent = "Uploading...";
+        }
         const mid = Math.floor(base64String.length / 2);
 
-        const docRef = await addDoc(collection(db, "photos"), {
+        const docRef = doc(collection(db, "photos"));
+        newlyUploadedId = docRef.id;
+        await setDoc(docRef, {
           imagePart1: base64String.substring(0, mid),
           imagePart2: base64String.substring(mid),
           songDataUrl,
-          songName: songFile?.name || "",
+          songFromSec,
+          songName: uploadedSongName || "",
           songStartSec,
           songDurationSec,
           uploaderUid: currentUser.uid,
@@ -1663,10 +1844,7 @@
           timestamp: new Date()
         });
 
-        newlyUploadedId = docRef.id;
-        uploadedSongDataUrl = ""; uploadedSongName = "";
-        document.getElementById('selected-song-label').textContent = "";
-        document.getElementById('song-trim-controls').classList.add('hidden');
+        resetSong();
         e.target.reset();
         uploadModal.classList.add('hidden');
 
@@ -1695,56 +1873,48 @@
       const followingMe = currentUser ? allCh.filter(u => u.id !== currentUser.uid && (currentChannel.followers || []).includes(u.id)) : [];
       document.getElementById('following-summary-counts').textContent = `Following ${iFollow.length} • ${followingMe.length} Followers`;
       document.getElementById('following-chips-row').innerHTML = iFollow.length
-        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel('${u.id}', '${encodeURIComponent(u.channelName || u.displayName || 'Channel')}')" class="px-2.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${esc(u.channelName || u.displayName || u.id)}</button>`).join("")
+        ? iFollow.map(u => `<button type="button" onclick="window.openCreatorChannelPanel(decodeURIComponent('${encArg(u.id)}'), decodeURIComponent('${encArg(u.channelName || u.displayName || 'Channel')}'))" class="px-2.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-200 font-semibold hover:bg-blue-600/30">${esc(u.channelName || u.displayName || u.id)}</button>`).join("")
         : '<span class="text-slate-400">You are not following anyone yet. Tap follow on any photo card.</span>';
     }
 
-    function togglePhotoSong(photo, songBtn) {
+    function syncSongIcons() {
+      document.querySelectorAll('.play-song-btn').forEach(btn => {
+        const on = activePostAudio && !activePostAudio.paused && activePostAudio.dataset.photoId === btn.dataset.photoId;
+        btn.querySelector('i').className = on ? "fa-solid fa-pause" : "fa-solid fa-music";
+      });
+    }
+
+    function stopPostSong() {
+      clearTimeout(activePostAudioTimer);
+      if (activePostAudio) activePostAudio.pause();
+      activePostAudio = null;
+      syncSongIcons();
+    }
+
+    function playPhotoSong(photo) {
       if (!photo.songDataUrl) return;
-      const songStart = Number(photo.songStartSec) || 0;
-      const songDur = Number(photo.songDurationSec) || 0;
+      stopPostSong();
+      if (activePreviewAudio) activePreviewAudio.pause();
+      const start = Number(photo.songStartSec) || 0;   // shudhu purono post e > 0
+      const dur = Number(photo.songDurationSec) || 0;
+      const audio = new Audio(photo.songDataUrl);
+      audio.dataset.photoId = photo.id;
+      if (start > 0) audio.onloadedmetadata = () => { if (start < audio.duration) audio.currentTime = start; };
+      activePostAudio = audio;
+      audio.onplay = audio.onpause = audio.onended = syncSongIcons;
+      audio.play().catch(() => showToast("Gaan bajate gaaner button-e tap korun."));
+      if (dur > 0) activePostAudioTimer = setTimeout(() => audio.pause(), dur * 1000);
+    }
 
-      if (activePostAudioTimer) {
-        clearTimeout(activePostAudioTimer);
-        activePostAudioTimer = null;
-      }
-      if (activePostAudio && !activePostAudio.paused && activePostAudio.dataset.photoId === photo.id) {
-        activePostAudio.pause();
-        if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-music";
-        return;
-      }
-      if (activePostAudio) {
-        activePostAudio.pause();
-        document.querySelectorAll('.play-song-btn i').forEach(ic => { ic.className = "fa-solid fa-music"; });
-      }
-      activePostAudio = new Audio(photo.songDataUrl);
-      activePostAudio.dataset.photoId = photo.id;
-      activePostAudio.onloadedmetadata = () => {
-        if (songStart > 0 && songStart < activePostAudio.duration) activePostAudio.currentTime = songStart;
-        activePostAudio.play().catch(() => {});
-      };
-      activePostAudio.play().catch(() => {});
-      if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-pause";
-
-      if (songDur > 0) {
-        activePostAudioTimer = setTimeout(() => {
-          if (activePostAudio && activePostAudio.dataset.photoId === photo.id) {
-            activePostAudio.pause();
-            if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-music";
-          }
-        }, songDur * 1000);
-      }
-      activePostAudio.onended = () => {
-        if (activePostAudioTimer) clearTimeout(activePostAudioTimer);
-        if (songBtn) songBtn.querySelector('i').className = "fa-solid fa-music";
-      };
+    function togglePhotoSong(photo) {
+      if (activePostAudio && !activePostAudio.paused && activePostAudio.dataset.photoId === photo.id) stopPostSong();
+      else playPhotoSong(photo);
     }
 
     function renderFilteredPhotos() {
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
       renderFollowingStrip();
-      if (!photosLoaded) return;
 
       const actor = getActorKey();
       const followedKeys = new Set(
@@ -1767,6 +1937,14 @@
 
       grid.className = activeCreatorKey ? "grid grid-cols-2 sm:grid-cols-3 gap-3" : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
       grid.innerHTML = "";
+      if (!filtered.length && photosError) {
+        grid.innerHTML = `<p class="col-span-full text-center text-red-400 py-8 text-xs">Error: ${esc(photosError)}</p>`;
+        return;
+      }
+      if (!filtered.length && !photosLoaded) {
+        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8 text-xs">Loading photos...</p>';
+        return;
+      }
       if (!filtered.length) {
         grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-8 text-xs">${feedMode === 'following' ? 'No photos from followed accounts yet.' : 'No photos found!'}</p>`;
         return;
@@ -1784,15 +1962,15 @@
         const isFollowing = (ownerData.followers || []).includes(actor);
         const selfCard = isSelfCreator(photo) || isSelfCreator(creatorKey);
         const isJustUploaded = photo.id === newlyUploadedId;
-        const safeName = encodeURIComponent(channelName).replace(/'/g, "%27");
-        const safeAvatar = encodeURIComponent(avatar).replace(/'/g, "%27");
+        const safeName = encArg(channelName);
+        const safeAvatar = encArg(avatar);
 
         const followButtonHtml = selfCard ? '' : `
-          <button type="button" onclick="window.handleFollowClick('${creatorKey}', decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
+          <button type="button" onclick="window.handleFollowClick(decodeURIComponent('${encArg(creatorKey)}'), decodeURIComponent('${safeName}'), decodeURIComponent('${safeAvatar}'))" class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 transition ${isFollowing ? 'bg-emerald-600 text-white' : 'bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/40'}">
             ${isFollowing ? 'following' : 'follow'}
           </button>`;
 
-        const songStart = Number(photo.songStartSec) || 0;
+        const songStart = Number(photo.songFromSec ?? photo.songStartSec) || 0;
         const songDur = Number(photo.songDurationSec) || 0;
         const songRangeText = songDur > 0 ? `${formatSec(songStart)} - ${formatSec(songStart + songDur)}` : "";
 
@@ -1800,8 +1978,8 @@
         card.className = "bg-card rounded-xl overflow-hidden shadow-lg border border-slate-700/50 flex flex-col relative";
         card.innerHTML = `
           <div class="relative group ${activeCreatorKey ? 'h-40 sm:h-48' : 'h-44'} overflow-hidden bg-slate-950 cursor-pointer photo-click-area">
-            <img src="${photo.imageUrl}" alt="${esc(photo.picName)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-            <span class="absolute top-2 right-2 px-2 py-0.5 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${photo.picCategory}</span>
+            <img src="${esc(photo.imageUrl)}" alt="${esc(photo.picName)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <span class="absolute top-2 right-2 px-2 py-0.5 text-[10px] uppercase font-bold bg-black/60 backdrop-blur-md rounded-full text-blue-300">${esc(photo.picCategory)}</span>
             <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] bg-black/40 backdrop-blur-md rounded-full text-slate-300 border border-white/10">
               <i class="fa-regular fa-clock mr-1"></i>${timeAgo(photo.timestamp)}
             </span>
@@ -1834,7 +2012,7 @@
               <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">${esc(photo.picDesc || 'No description')}</p>
 
               ${photo.songDataUrl ? `
-                <button type="button" class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[10px] text-indigo-200 play-song-btn">
+                <button type="button" class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-[10px] text-indigo-200 play-song-btn" data-photo-id="${photo.id}">
                   <i class="fa-solid fa-music"></i> <span class="truncate max-w-[155px]">${esc(photo.songName || 'Play Song')}${songRangeText ? ` (${songRangeText})` : ''}</span>
                 </button>
               ` : ''}
@@ -1880,7 +2058,7 @@
 
         card.querySelector('.photo-click-area').addEventListener('click', async () => {
           if (photo.songDataUrl) {
-            togglePhotoSong(photo, songBtn);
+            playPhotoSong(photo);
           }
           lightboxImg.src = photo.imageUrl;
           lightboxModal.classList.remove('hidden');
@@ -1890,7 +2068,7 @@
         if (songBtn) {
           songBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            togglePhotoSong(photo, songBtn);
+            togglePhotoSong(photo);
           });
         }
 
@@ -1906,7 +2084,7 @@
           const input = card.querySelector('.comment-input');
           const text = input.value.trim();
           if (!text) return;
-          await updateDoc(doc(db, "photos", photo.id), { comments: arrayUnion({ user: currentChannel.channelName || currentUser.displayName || "User", text }) });
+          await updateDoc(doc(db, "photos", photo.id), { comments: arrayUnion({ user: currentChannel.channelName || currentUser.displayName || "User", text, at: Date.now() }) });
           input.value = "";
         });
 
@@ -1930,12 +2108,19 @@
 
         grid.appendChild(card);
       });
+      syncSongIcons();
     }
 
     function listenPhotosRealtime() {
       const grid = document.getElementById('photo-grid');
       grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8 text-xs">Loading photos...</p>';
-      onSnapshot(collection(db, "photos"), (snap) => {
+      onSnapshot(collection(db, "photos"), { includeMetadataChanges: true }, (snap) => {
+        // Offline cache khali thakle "not found" na dekhiye server er jonno opekkha
+        if (snap.empty && snap.metadata.fromCache) return;
+        const changed = !photosLoaded || snap.docChanges().length > 0;
+        photosLoaded = true;
+        photosError = "";
+        if (!changed) return;
         const list = [];
         snap.forEach(d => {
           const data = d.data();
@@ -1943,13 +2128,13 @@
           list.push({ id: d.id, ...data, imageUrl });
         });
         list.sort((a, b) => (b.timestamp?.toDate ? b.timestamp.toDate().getTime() : 0) - (a.timestamp?.toDate ? a.timestamp.toDate().getTime() : 0));
-        allPhotos = list; photosLoaded = true;
+        allPhotos = list;
         if (activeCreatorKey) updateCreatorChannelPanel(activeCreatorKey);
         renderFilteredPhotos();
-        newlyUploadedId = null;
+        if (list.some(p => p.id === newlyUploadedId)) newlyUploadedId = null;
       }, (err) => {
-        grid.innerHTML = `<p class="col-span-full text-center text-red-400 text-xs">Error: ${err.message}</p>`;
-        setTimeout(listenPhotosRealtime, 5000);
+        photosError = err.message;
+        renderFilteredPhotos();
       });
     }
 
